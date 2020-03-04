@@ -1,0 +1,57 @@
+import { DropdownItemProps } from "semantic-ui-react";
+
+export type TypeComparisionData = {
+	columns: string[];
+	index: string[];
+	values: number[][];
+	kegg_id: string[];
+};
+
+export type TypeInfoData = {
+	columns: string[];
+	index: string[];
+	series0_values: number[];
+	series1_values: number[];
+};
+
+export type TypeRouterProps = {
+	comparisionType: TypeComparision;
+	tumorType: TypeTumorLists;
+	pathwayId: string;
+};
+
+export type TypeTumorLists =
+	| "HNSC"
+	| "LGG"
+	| "LUAD"
+	| "KIRP"
+	| "OV"
+	| "LUSC"
+	| "KIRC"
+	| "BLCA"
+	| "GBM"
+	| "UCEC"
+	| "STAD"
+	| "THCA"
+	| "ESCA"
+	| "BRCA"
+	| "PAAD"
+	| "PRAD"
+	| "CRC"
+	| "SKCM"
+	| "LIHC"
+	| "CESC";
+
+export type TypeComparision = "cs" | "cn" | "cc";
+
+export const URL_NAVBAR_LOGO = "https://react.semantic-ui.com/logo.png";
+export const URL_API = "http://localhost:5000";
+
+export const ROUTE_HOME = "/";
+export const ROUTE_INFO = "/image/:comparisionType/:pathwayId/:tumorType";
+
+export const OPTIONS: DropdownItemProps[] = [
+	{ text: "Cancer v/s Stroma", key: "cs", value: "Cancer v/s Stroma" },
+	{ text: "Cancer v/s Normal", key: "cn", value: "Cancer v/s Normal" },
+	{ text: "Cancer v/s CCLE", key: "cc", value: "Cancer v/s Cell-line" }
+];

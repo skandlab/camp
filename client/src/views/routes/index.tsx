@@ -1,0 +1,24 @@
+import React from "react";
+import { Grid } from "semantic-ui-react";
+import { Router, Switch, Route } from "react-router-dom";
+
+import { Home } from "./homepage";
+import { PathwayImage } from "./imagepage";
+import { Navbar } from "../components/navbar";
+
+import { createBrowserHistory } from "history";
+import { ROUTE_HOME, ROUTE_INFO } from "../../utils/constants";
+
+export const history = createBrowserHistory();
+
+export const AppRouter = () => (
+	<Grid>
+		<Navbar />
+		<Router history={history}>
+			<Switch>
+				<Route exact path={ROUTE_HOME} component={Home} />
+				<Route path={ROUTE_INFO} component={PathwayImage} />
+			</Switch>
+		</Router>
+	</Grid>
+);

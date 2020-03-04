@@ -1,0 +1,7 @@
+.vscode
+.venv
+data
+node_modules
+__pycache__
+source
+server/static

@@ -1,0 +1,55 @@
+import { AxiosRequestConfig } from "axios";
+import { URL_API, TypeRouterProps } from "./constants";
+
+export const urlComparisionData = (
+	comparisionType: string
+): AxiosRequestConfig => {
+	return {
+		method: "GET",
+		url: URL_API + "/pathway/compare/" + comparisionType
+	};
+};
+
+export const urlPathwayImageGenerate = (
+	comparisionType: string,
+	pathwayId: string,
+	tumorType: string
+): AxiosRequestConfig => {
+	return {
+		method: "GET",
+		url:
+			URL_API +
+			"/pathway/image/" +
+			[comparisionType, pathwayId, tumorType].join("/")
+	};
+};
+
+export const urlPathwayInfoData = (props: {
+	comparisionType: string;
+	pathwayId: string;
+	tumorType: string;
+}): AxiosRequestConfig => {
+	return {
+		method: "GET",
+		url:
+			URL_API +
+			"/pathway/info/" +
+			[props.comparisionType, props.pathwayId, props.tumorType].join("/")
+	};
+};
+
+export const urlPathwayImage = (props: TypeRouterProps) =>
+	URL_API +
+	"/static/hsa" +
+	props.pathwayId +
+	"." +
+	props.comparisionType +
+	"_" +
+	props.tumorType +
+	".png";
+
+export const routeInfo = (
+	comparisionType: string,
+	pathwayId: string,
+	tumorType: string
+) => "image/" + [comparisionType, pathwayId, tumorType].join("/");

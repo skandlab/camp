@@ -1,0 +1,70 @@
+{
+	"heatmap": {
+		"data": {
+			"type": "heatmap",
+			"colorscale": "Reds",
+			"xgap": 2,
+			"ygap": 2,
+			"hovertemplate": "tumor: %{x}<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
+		},
+		"layout": {
+			"height": 1920,
+			"yaxis": {
+				"automargin": true,
+				"autorange": "reversed"
+			},
+			"xaxis": {
+				"side": "top"
+			},
+			"margin": {
+				"l": 50,
+				"r": 50,
+				"b": 20,
+				"t": 50,
+				"pad": 4
+			}
+		},
+		"config": {
+			"displaylogo": false,
+			"modeBarButtonsToRemove": [
+				"pan2d",
+				"zoom2d",
+				"toggleSpikelines",
+				"hoverCompareCartesian",
+				"hoverClosestCartesian",
+				"resetScale2d"
+			]
+		}
+	},
+	"bar": {
+		"data": {
+			"type": "bar",
+			"orientation": "h"
+		},
+		"layout": {
+			"height": 960,
+			"yaxis": {
+				"automargin": true,
+				"autorange": "reversed"
+			},
+			"margin": {
+				"l": 50,
+				"r": 50,
+				"b": 20,
+				"t": 50,
+				"pad": 4
+			}
+		},
+		"config": {
+			"displaylogo": false,
+			"modeBarButtonsToRemove": [
+				"pan2d",
+				"zoom2d",
+				"toggleSpikelines",
+				"hoverCompareCartesian",
+				"hoverClosestCartesian",
+				"resetScale2d"
+			]
+		}
+	}
+}
