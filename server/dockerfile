@@ -1,0 +1,21 @@
+FROM python:3.8
+
+ARG USER="camp_user"
+ARG PORT="5000"
+ARG LOG_LEVEL="info"
+ARG RUN_COMMAND="run:app"
+
+# install pip
+RUN curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py" && \
+    python get-pip.py && \
+    useradd ${USER}
+
+# copy source code
+COPY src /home/$USER
+COPY requirements.txt /home/$USER
+COPY run.py /home/$USER
+
+WORKDIR /home/$USER
+RUN pip install -r requirements.txt
+
+ENTRYPOINT ["gunicorn", "-b", "0.0.0.0:$PORT", "--timeout=500", "--capture-output", "--log-level", $LOG_LEVEL, $RUN_COMMAND]

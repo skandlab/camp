@@ -1,0 +1,31 @@
+version: "3"
+services:
+    camp_server:
+        # build using dockerfile
+        build:
+            context: ./server
+        image: camp_server:$VERSION
+        # volumes:
+        #     - $DATA_PATH:/home/camp_user/server/data
+        networks:
+            - camp_network
+        container_name: camp_server
+        restart: always
+    camp_nginx:
+        # build using dockerfile
+        build:
+            context: ./nginx
+        image: camp_nginx:$VERSION
+        ports:
+            - "80:80"
+            - "443:443"
+        # volumes:
+        #     - $DATA_PATH:/home/camp_user/server/data
+        networks:
+            - camp_network
+        container_name: camp_nginx
+        restart: always
+        depends_on:
+            - camp_server
+networks:
+    camp_network:

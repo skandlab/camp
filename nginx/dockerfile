@@ -1,0 +1,19 @@
+FROM node:11.9 as react_builder
+
+ARG USER="camp_user"
+
+# copy code
+RUN useradd $USER
+COPY ../client /home/$USER
+
+# compile react code
+WORKDIR /home/$USER
+RUN npm install && \
+    npm run build
+
+################################
+FROM nginx:1.15.0-alpine
+
+WORKDIR /home/$USER
+COPY --from=react_builder /home/$USER/build /home/$USER/
+COPY nginx.conf:nginx/nginx.conf
