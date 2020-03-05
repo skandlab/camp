@@ -45,9 +45,9 @@ export type TypeTumorLists =
 export type TypeComparision = "cs" | "cn" | "cc";
 
 export const URL_NAVBAR_LOGO = "https://react.semantic-ui.com/logo.png";
-export const URL_API = "http://localhost:5000/server/";
-
 export const URL_ROUTE_PREFIX = "/ui";
+export const URL_API = "/server/";
+
 export const ROUTE_HOME = URL_ROUTE_PREFIX + "/";
 // update on api.tsx too
 export const ROUTE_INFO =
