@@ -7,12 +7,13 @@ from logging import getLogger
 
 LOGGER = getLogger(__name__)
 
-app = Blueprint("Main", __name__)
+app = Blueprint(
+    "Main", __name__, url_prefix="{}/{}".format(settings.API_NAME, settings.API_VERSION)
+)
 
 
 @app.route(
-    settings.API_VERSION
-    + "/pathway/image/<string:comparision_type>/<string:pathway_id>/<string:tumor_type>",
+    "/pathway/image/<string:comparision_type>/<string:pathway_id>/<string:tumor_type>",
     methods=["GET"],
 )
 def pathway(comparision_type, pathway_id, tumor_type):
@@ -22,9 +23,7 @@ def pathway(comparision_type, pathway_id, tumor_type):
     return jsonify({"image generated": True})
 
 
-@app.route(
-    settings.API_VERSION + "/pathway/compare/<string:comparision_type>", methods=["GET"]
-)
+@app.route("/pathway/compare/<string:comparision_type>", methods=["GET"])
 def pathway_compare(comparision_type):
     if comparision_type == "cc":
         return jsonify(dao.cc_per_tumor)
@@ -35,8 +34,7 @@ def pathway_compare(comparision_type):
 
 
 @app.route(
-    settings.API_VERSION
-    + "/pathway/info/<string:comparision_type>/<string:pathway_id>/<string:tumor>",
+    "/pathway/info/<string:comparision_type>/<string:pathway_id>/<string:tumor>",
     methods=["GET"],
 )
 def pathway_info(comparision_type, pathway_id, tumor):
