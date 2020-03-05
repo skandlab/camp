@@ -1,5 +1,14 @@
 PATHVIEWER_URL = "https://pathview.uncc.edu/api/analysis"
-PATHVIEWER_PAYLOAD = {"version": "1.0.2"}
+PATHVIEWER_PAYLOAD = {
+    "version": "1.0.2",
+    "species": "hsa",
+    "gene_id": "ENTREZ",
+    "limit_gene": 5,
+    "node_sum": "median",
+    "low_gene": "#2166AC",
+    "mid_gene": "#F7F7F7",
+    "high_gene": "#B2182B",
+}
 
 SYSTEM_STATIC_FOLDER = "static/"
 
