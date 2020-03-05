@@ -1,6 +1,6 @@
 import React from "react";
 import { Grid } from "semantic-ui-react";
-import { Router, Switch, Route } from "react-router-dom";
+import { Router, Switch, Route, Redirect } from "react-router-dom";
 
 import { Home } from "./homepage";
 import { PathwayImage } from "./imagepage";
@@ -18,6 +18,7 @@ export const AppRouter = () => (
 			<Switch>
 				<Route exact path={ROUTE_HOME} component={Home} />
 				<Route path={ROUTE_INFO} component={PathwayImage} />
+				<Redirect from="*" to="/ui" />
 			</Switch>
 		</Router>
 	</Grid>

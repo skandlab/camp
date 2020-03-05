@@ -1,5 +1,5 @@
 import { AxiosRequestConfig } from "axios";
-import { URL_API, TypeRouterProps } from "./constants";
+import { URL_API, TypeRouterProps, URL_ROUTE_PREFIX } from "./constants";
 
 export const urlComparisionData = (
 	comparisionType: string
@@ -52,4 +52,7 @@ export const routeInfo = (
 	comparisionType: string,
 	pathwayId: string,
 	tumorType: string
-) => "image/" + [comparisionType, pathwayId, tumorType].join("/");
+) =>
+	URL_ROUTE_PREFIX +
+	"/image/" +
+	[comparisionType, pathwayId, tumorType].join("/");

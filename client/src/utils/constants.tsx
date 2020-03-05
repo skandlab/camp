@@ -45,10 +45,13 @@ export type TypeTumorLists =
 export type TypeComparision = "cs" | "cn" | "cc";
 
 export const URL_NAVBAR_LOGO = "https://react.semantic-ui.com/logo.png";
-export const URL_API = "/server";
+export const URL_API = "http://localhost:5000/server/";
 
-export const ROUTE_HOME = "/";
-export const ROUTE_INFO = "/image/:comparisionType/:pathwayId/:tumorType";
+export const URL_ROUTE_PREFIX = "/ui";
+export const ROUTE_HOME = URL_ROUTE_PREFIX + "/";
+// update on api.tsx too
+export const ROUTE_INFO =
+	URL_ROUTE_PREFIX + "/image/:comparisionType/:pathwayId/:tumorType";
 
 export const OPTIONS: DropdownItemProps[] = [
 	{ text: "Cancer v/s Stroma", key: "cs", value: "Cancer v/s Stroma" },
