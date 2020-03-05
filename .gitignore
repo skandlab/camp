@@ -1,7 +1,11 @@
 .vscode
 .venv
-data
+
+data_preprocess
+
 node_modules
+
 __pycache__
-source
+data
 server/static
+data.tar

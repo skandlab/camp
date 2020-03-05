@@ -13,3 +13,5 @@ DATA_MAP_COMPARISIONTYPE_COLUMNS = {
     "cn": ["cancer", "normal"],
     "cs": ["cancer", "stroma"],
 }
+
+API_VERSION = "/v1"
