@@ -7,5 +7,6 @@ node_modules
 
 __pycache__
 data
-server/static
+server/static/*
+!server/static/__dummy__
 data.tar
