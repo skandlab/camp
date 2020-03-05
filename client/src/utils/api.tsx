@@ -6,7 +6,7 @@ export const urlComparisionData = (
 ): AxiosRequestConfig => {
 	return {
 		method: "GET",
-		url: URL_API + "/pathway/compare/" + comparisionType
+		url: URL_API + "v1/pathway/compare/" + comparisionType
 	};
 };
 
@@ -19,7 +19,7 @@ export const urlPathwayImageGenerate = (
 		method: "GET",
 		url:
 			URL_API +
-			"/pathway/image/" +
+			"v1/pathway/image/" +
 			[comparisionType, pathwayId, tumorType].join("/")
 	};
 };
@@ -33,7 +33,7 @@ export const urlPathwayInfoData = (props: {
 		method: "GET",
 		url:
 			URL_API +
-			"/pathway/info/" +
+			"v1/pathway/info/" +
 			[props.comparisionType, props.pathwayId, props.tumorType].join("/")
 	};
 };

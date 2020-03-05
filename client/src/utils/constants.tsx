@@ -45,7 +45,7 @@ export type TypeTumorLists =
 export type TypeComparision = "cs" | "cn" | "cc";
 
 export const URL_NAVBAR_LOGO = "https://react.semantic-ui.com/logo.png";
-export const URL_API = "/v1";
+export const URL_API = "";
 
 export const ROUTE_HOME = "/";
 export const ROUTE_INFO = "/image/:comparisionType/:pathwayId/:tumorType";
