@@ -2,6 +2,7 @@ import requests
 import zipfile
 import io
 import os
+from PIL import Image
 from logging import getLogger
 
 from . import dao
@@ -55,5 +56,12 @@ def call_pathviewer_server(
                     myzip.extract(
                         name, settings.SYSTEM_STATIC_FOLDER,
                     )
+                    __crop_image__(os.path.join(settings.SYSTEM_STATIC_FOLDER, name))
     else:
         raise Exception("pathviewer request error")
+
+
+def __crop_image__(image_path: str):
+    image_obj = Image.open(image_path)
+    image_obj.crop((5, 5, image_obj.width - 5, image_obj.height - 5)).save(image_path)
+

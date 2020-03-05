@@ -5,12 +5,10 @@ body {
 		"Helvetica Neue", sans-serif;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
-	background-color: #e5f6f8 !important;
 }
 
-code {
-	font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
-		monospace;
+.ui.grid {
+	background-color: #b2d8d8 !important;
 }
 
 .plotly svg {

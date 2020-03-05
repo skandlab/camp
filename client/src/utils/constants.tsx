@@ -44,7 +44,7 @@ export type TypeTumorLists =
 
 export type TypeComparision = "cs" | "cn" | "cc";
 
-export const URL_NAVBAR_LOGO = "https://react.semantic-ui.com/logo.png";
+export const URL_NAVBAR_LOGO = require("../assets/logo.svg");
 export const URL_ROUTE_PREFIX = "/ui";
 export const URL_API = "/server/";
 

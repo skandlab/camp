@@ -9,6 +9,7 @@ services:
             - 5000
         volumes:
             - $PWD/data:/home/camp_user/data
+            - $PWD/static:/home/camp_user/static
         networks:
             camp_network:
         container_name: camp_server
@@ -33,3 +34,4 @@ networks:
         name: camp_network
 volumes:
     data:
+    static:

@@ -63,7 +63,9 @@
 				"toggleSpikelines",
 				"hoverCompareCartesian",
 				"hoverClosestCartesian",
-				"resetScale2d"
+				"resetScale2d",
+				"lasso2d",
+				"select2d"
 			]
 		}
 	}
