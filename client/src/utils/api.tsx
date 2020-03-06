@@ -1,5 +1,10 @@
 import { AxiosRequestConfig } from "axios";
-import { URL_API, TypeRouterProps, URL_ROUTE_PREFIX } from "./constants";
+import {
+	URL_API,
+	TypeRouterProps,
+	URL_ROUTE_PREFIX,
+	URL_IMAGE
+} from "./constants";
 
 export const urlComparisionData = (
 	comparisionType: string
@@ -39,7 +44,7 @@ export const urlPathwayInfoData = (props: {
 };
 
 export const urlPathwayImage = (props: TypeRouterProps) =>
-	URL_API +
+	URL_IMAGE +
 	"/static/hsa" +
 	props.pathwayId +
 	"." +

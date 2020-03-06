@@ -9,7 +9,11 @@ export const Navbar = () => {
 			<Grid.Column>
 				<Menu fluid inverted borderless size="massive">
 					<Menu.Item>
-						<Image size="mini" src={URL_NAVBAR_LOGO} />
+						<Image
+							size="mini"
+							src={URL_NAVBAR_LOGO}
+							alt="CaMP-logo"
+						/>
 					</Menu.Item>
 					<Menu.Item>
 						<Header inverted>
