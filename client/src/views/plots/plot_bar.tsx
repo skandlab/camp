@@ -11,27 +11,13 @@ export const PlotBar = (props: TypeInfoData) => (
 				y: props.index,
 				x: props.series0_values,
 				name: props.columns[0],
-				...bar.data,
-				marker: {
-					color: "rgba(55,128,191,0.7)",
-					line: {
-						color: "rgba(55,128,191,1.0)",
-						width: 2
-					}
-				}
+				...bar.data[0]
 			},
 			{
 				y: props.index,
 				x: props.series1_values,
 				name: props.columns[1],
-				...bar.data,
-				marker: {
-					color: "rgba(219, 64, 82, 0.7)",
-					line: {
-						color: "rgba(219, 64, 82, 1.0)",
-						width: 2
-					}
-				}
+				...bar.data[1]
 			}
 		]}
 		layout={bar.layout}

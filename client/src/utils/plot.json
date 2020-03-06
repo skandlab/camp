@@ -2,7 +2,7 @@
 	"heatmap": {
 		"data": {
 			"type": "heatmap",
-			"colorscale": "Reds",
+			"colorscale": "RdBu",
 			"xgap": 2,
 			"ygap": 2,
 			"hovertemplate": "tumor: %{x}<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
@@ -37,11 +37,24 @@
 		}
 	},
 	"bar": {
-		"data": {
-			"type": "bar",
-			"orientation": "h"
-		},
+		"data": [
+			{
+				"type": "bar",
+				"orientation": "h",
+				"marker": {
+					"color": "rgba(55,128,191,0.7)"
+				}
+			},
+			{
+				"type": "bar",
+				"orientation": "h",
+				"marker": {
+					"color": "rgba(219, 64, 82, 0.7)"
+				}
+			}
+		],
 		"layout": {
+			"barmode": "group",
 			"height": 960,
 			"yaxis": {
 				"automargin": true,
