@@ -35,16 +35,22 @@ export class PathwayImage extends React.Component<Props, State> {
 			<>
 				<Grid.Row centered>
 					<Grid.Column width={14}>
-						<Message
-							size="huge"
-							content={
-								OPTIONS.filter(
-									val =>
-										val.key ===
-										this.props.match.params.comparisionType
-								)[0].text + " - log2 fold change"
-							}
-						/>
+						<Message size="huge">
+							<b>
+								{
+									OPTIONS.filter(
+										val =>
+											val.key ===
+											this.props.match.params
+												.comparisionType
+									)[0].text
+								}
+							</b>{" "}
+							-{" "}
+							<em>
+								log<sub>2</sub> fold change
+							</em>
+						</Message>
 					</Grid.Column>
 				</Grid.Row>
 				<Grid.Row centered>

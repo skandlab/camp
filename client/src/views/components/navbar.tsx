@@ -13,7 +13,10 @@ export const Navbar = () => {
 					</Menu.Item>
 					<Menu.Item>
 						<Header inverted>
-							Cancer Metabolic Pathway Viewer
+							CaMP -{" "}
+							<em>
+								<small>Cancer Metabolic Pathway Viewer</small>
+							</em>
 						</Header>
 					</Menu.Item>
 				</Menu>
