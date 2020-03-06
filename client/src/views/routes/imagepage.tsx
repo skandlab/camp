@@ -1,9 +1,9 @@
 import React from "react";
-import { Grid, Image } from "semantic-ui-react";
+import { Grid, Image, Message } from "semantic-ui-react";
 import { RouteComponentProps } from "react-router-dom";
 import { handle_api_call } from "../../utils/request_handler";
 
-import { TypeRouterProps, TypeInfoData } from "../../utils/constants";
+import { TypeRouterProps, TypeInfoData, OPTIONS } from "../../utils/constants";
 
 import { urlPathwayInfoData, urlPathwayImage } from "../../utils/api";
 import { PlotBar } from "../plots/plot_bar";
@@ -32,18 +32,36 @@ export class PathwayImage extends React.Component<Props, State> {
 
 	render() {
 		return (
-			<Grid.Row centered>
-				<Grid.Column width={8}>
-					<Image
-						src={urlPathwayImage({ ...this.props.match.params })}
-						centered
-						fluid
-					/>
-				</Grid.Column>
-				<Grid.Column width={6}>
-					<PlotBar {...this.state} />
-				</Grid.Column>
-			</Grid.Row>
+			<>
+				<Grid.Row centered>
+					<Grid.Column width={14}>
+						<Message
+							size="huge"
+							content={
+								OPTIONS.filter(
+									val =>
+										val.key ===
+										this.props.match.params.comparisionType
+								)[0].text + " - log2 fold change"
+							}
+						/>
+					</Grid.Column>
+				</Grid.Row>
+				<Grid.Row centered>
+					<Grid.Column width={10}>
+						<Image
+							src={urlPathwayImage({
+								...this.props.match.params
+							})}
+							centered
+							fluid
+						/>
+					</Grid.Column>
+					<Grid.Column width={4}>
+						<PlotBar {...this.state} />
+					</Grid.Column>
+				</Grid.Row>
+			</>
 		);
 	}
 }

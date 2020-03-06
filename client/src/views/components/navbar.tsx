@@ -7,7 +7,7 @@ export const Navbar = () => {
 	return (
 		<Grid.Row>
 			<Grid.Column>
-				<Menu fluid inverted borderless>
+				<Menu fluid inverted borderless size="massive">
 					<Menu.Item>
 						<Image size="mini" src={URL_NAVBAR_LOGO} />
 					</Menu.Item>

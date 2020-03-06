@@ -11,6 +11,14 @@ body {
 	background-color: #b2d8d8 !important;
 }
 
-.plotly svg {
+.ui.grid > .row > .column > img,
+.plotly svg,
+.ui.message {
 	border-radius: 10px;
+}
+
+.ui.message {
+	background-color: white;
+	font-size: 24px;
+	text-align: center;
 }
