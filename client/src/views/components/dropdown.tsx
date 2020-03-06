@@ -20,7 +20,9 @@ export const ComparisonDropdown = (props: Props) => (
 		<Grid.Column width={4}>
 			<Form>
 				<Form.Field inline>
-					<Label pointing="right">Select comparision type</Label>
+					<Label pointing="right" color="black">
+						Select comparision type
+					</Label>
 					<Dropdown
 						label="Select comparision type"
 						selection
