@@ -1,7 +1,8 @@
 .vscode
 .venv
 
-data_preprocess
+data_preprocess/*
+!data_preprocess/scripts
 
 node_modules
 
