@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { DropdownItemProps, Dimmer, Loader } from "semantic-ui-react";
+import { DropdownItemProps, Dimmer, Loader, Grid } from "semantic-ui-react";
 
 import { HeatMap } from "../plots/plot_heatmap";
 import { ComparisonDropdown } from "../components/dropdown";
@@ -71,27 +71,38 @@ export class Home extends Component<{}, State> {
 					</Loader>
 				</Dimmer>
 
-				<ComparisonDropdown
-					{...this.state}
-					update_currentOption={this.update_currentOption}
-				/>
-				<HeatMap
-					{...this.state}
-					updateImageUrl={(pathwayId: string, tumorType: string) =>
-						history.push(
-							routeInfo(
-								this.state.currentOption.key,
-								pathwayId,
-								tumorType
-							)
-						)
-					}
-					update_image_is_generating={val =>
-						this.setState({
-							is_generating_image: val
-						})
-					}
-				/>
+				<Grid.Row centered>
+					<Grid.Column computer={8} mobile={15} textAlign="center">
+						<ComparisonDropdown
+							{...this.state}
+							update_currentOption={this.update_currentOption}
+						/>
+					</Grid.Column>
+				</Grid.Row>
+				<Grid.Row centered>
+					<Grid.Column widescreen={12} tablet={15}>
+						<HeatMap
+							{...this.state}
+							updateImageUrl={(
+								pathwayId: string,
+								tumorType: string
+							) =>
+								history.push(
+									routeInfo(
+										this.state.currentOption.key,
+										pathwayId,
+										tumorType
+									)
+								)
+							}
+							update_image_is_generating={val =>
+								this.setState({
+									is_generating_image: val
+								})
+							}
+						/>
+					</Grid.Column>
+				</Grid.Row>
 			</>
 		);
 	}
