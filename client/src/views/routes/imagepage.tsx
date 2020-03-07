@@ -1,5 +1,12 @@
 import React from "react";
-import { Grid, Image, Message, Button, Popup } from "semantic-ui-react";
+import {
+	Grid,
+	Image,
+	Message,
+	Button,
+	Popup,
+	Responsive
+} from "semantic-ui-react";
 import { RouteComponentProps } from "react-router-dom";
 import { handle_api_call } from "../../utils/request_handler";
 
@@ -12,6 +19,23 @@ import { history } from "./index";
 interface Props extends RouteComponentProps<TypeRouterProps> {}
 
 interface State extends TypeInfoData {}
+
+/*
+button to be used in mobile and tablet mode
+*/
+const FixedButton = () => (
+	<Responsive maxWidth={1005}>
+		<Button
+			className="tabletButton"
+			circular
+			icon="home"
+			color="black"
+			size="huge"
+			hidden
+			onClick={() => history.push("/")}
+		/>
+	</Responsive>
+);
 
 export class PathwayImage extends React.Component<Props, State> {
 	constructor(props: Props) {
@@ -38,16 +62,17 @@ export class PathwayImage extends React.Component<Props, State> {
 			)[0].text +
 			" of " +
 			this.props.match.params.tumorType;
+
 		return (
 			<>
-				<Grid.Row>
-					<Grid.Column />
-					<Grid.Column>
+				<FixedButton />
+				<Grid.Row centered>
+					<Grid.Column textAlign="center" only="computer">
 						<Popup
 							trigger={
 								<Button
 									circular
-									icon="home"
+									icon="left arrow"
 									color="black"
 									onClick={() => history.push("/")}
 								/>
@@ -55,7 +80,7 @@ export class PathwayImage extends React.Component<Props, State> {
 							content="home"
 						/>
 					</Grid.Column>
-					<Grid.Column width={5}>
+					<Grid.Column computer={5} tablet={15}>
 						<Message size="tiny">
 							<b>{__headings__}</b>
 							{" - "}
@@ -64,21 +89,23 @@ export class PathwayImage extends React.Component<Props, State> {
 							</em>
 						</Message>
 					</Grid.Column>
+					<Grid.Column computer={10} only="computer" />
 				</Grid.Row>
 				<Grid.Row centered>
-					<Grid.Column width={10}>
+					<Grid.Column only="computer" />
+					<Grid.Column computer={10} tablet={15}>
 						<Image
 							src={urlPathwayImage({
 								...this.props.match.params
 							})}
 							centered
-							fluid
 							alt={__headings__}
 						/>
 					</Grid.Column>
-					<Grid.Column width={4}>
+					<Grid.Column computer={4} tablet={15}>
 						<PlotBar {...this.state} />
 					</Grid.Column>
+					<Grid.Column only="computer" />
 				</Grid.Row>
 			</>
 		);
