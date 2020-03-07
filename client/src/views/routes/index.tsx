@@ -12,7 +12,7 @@ import { ROUTE_HOME, ROUTE_INFO } from "../../utils/constants";
 export const history = createBrowserHistory();
 
 export const AppRouter = () => (
-	<Grid>
+	<Grid stackable>
 		<Navbar />
 		<Router history={history}>
 			<Switch>
