@@ -4,6 +4,8 @@ services:
         # build using dockerfile
         build:
             context: ./server
+            args:
+                - USER=camp_user
         image: camp_server:$VERSION
         expose:
             - 5000
@@ -19,6 +21,8 @@ services:
         build:
             context: .
             dockerfile: nginx/dockerfile
+            args:
+                - USER=camp_user
         image: camp_nginx:$VERSION
         ports:
             - "80:80"

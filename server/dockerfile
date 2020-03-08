@@ -1,6 +1,6 @@
 FROM python:3.8
 
-ARG USER="camp_user"
+ARG USER
 
 # install pip
 RUN curl "https://bootstrap.pypa.io/get-pip.py" -o "get-pip.py" && \
