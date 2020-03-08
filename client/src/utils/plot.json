@@ -8,6 +8,10 @@
 			"hovertemplate": "tumor: %{x}<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
 		},
 		"layout": {
+			"title": {
+				"text": "clickable heatmap of log<sub>2</sub> fold change",
+				"y": 0.98
+			},
 			"height": 1920,
 			"yaxis": {
 				"automargin": true,
@@ -20,7 +24,7 @@
 				"l": 50,
 				"r": 50,
 				"b": 20,
-				"t": 80,
+				"t": 120,
 				"pad": 4
 			}
 		},

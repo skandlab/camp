@@ -1,5 +1,5 @@
 import React from "react";
-import { DropdownItemProps, Popup } from "semantic-ui-react";
+import { DropdownItemProps } from "semantic-ui-react";
 import Plot from "react-plotlyjs-ts";
 
 import { urlPathwayImageGenerate } from "../../utils/api";
@@ -17,43 +17,34 @@ interface Props {
 }
 
 export const HeatMap = (props: Props) => (
-	<Popup
-		position="top right"
-		trigger={
-			<Plot
-				data={[
-					{
-						x: props.data_comparision["columns"],
-						y: props.data_comparision["index"],
-						z: props.data_comparision["values"],
-						...heatmap.data
-					}
-				]}
-				layout={heatmap.layout}
-				config={heatmap.config}
-				onClick={e => {
-					let pathwayId =
-						props.data_comparision["kegg_id"][
-							e.points[0].pointIndex[0]
-						];
+	<Plot
+		data={[
+			{
+				x: props.data_comparision["columns"],
+				y: props.data_comparision["index"],
+				z: props.data_comparision["values"],
+				...heatmap.data
+			}
+		]}
+		layout={heatmap.layout}
+		config={heatmap.config}
+		onClick={e => {
+			let pathwayId =
+				props.data_comparision["kegg_id"][e.points[0].pointIndex[0]];
 
-					let tumorType = e.points[0].x;
+			let tumorType = e.points[0].x;
 
-					props.update_image_is_generating(true);
-					handle_api_call(
-						urlPathwayImageGenerate(
-							props.currentOption.key,
-							pathwayId,
-							tumorType
-						)
-					)
-						.then(_ => props.updateImageUrl(pathwayId, tumorType))
-						.catch(_ => browserHistory.push(ROUTE_ERROR))
-						.finally(() => props.update_image_is_generating(false));
-				}}
-			/>
-		}
-		content="click on a square in the heatmap"
-		inverted
+			props.update_image_is_generating(true);
+			handle_api_call(
+				urlPathwayImageGenerate(
+					props.currentOption.key,
+					pathwayId,
+					tumorType
+				)
+			)
+				.then(_ => props.updateImageUrl(pathwayId, tumorType))
+				.catch(_ => browserHistory.push(ROUTE_ERROR))
+				.finally(() => props.update_image_is_generating(false));
+		}}
 	/>
 );
