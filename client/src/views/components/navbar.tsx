@@ -2,7 +2,7 @@ import React from "react";
 import { Grid, Menu, Header, Image } from "semantic-ui-react";
 
 import { URL_NAVBAR_LOGO } from "../../utils/constants";
-import { history } from "../routes/index";
+import { browserHistory } from "../../utils/browser_history";
 
 export const Navbar = () => {
 	return (
@@ -14,7 +14,7 @@ export const Navbar = () => {
 							size="mini"
 							src={URL_NAVBAR_LOGO}
 							alt="CaMP-logo"
-							onClick={() => history.push("/")}
+							onClick={() => browserHistory.push("/")}
 						/>
 					</Menu.Item>
 					<Menu.Item>

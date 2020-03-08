@@ -19,7 +19,7 @@ import {
 
 import { urlPathwayInfoData, urlPathwayImage } from "../../utils/api";
 import { PlotBar } from "../plots/plot_bar";
-import { history } from "./index";
+import { browserHistory } from "../../utils/browser_history";
 
 interface Props extends RouteComponentProps<TypeRouterProps> {}
 
@@ -37,7 +37,7 @@ const FixedButton = () => (
 			color="black"
 			size="huge"
 			hidden
-			onClick={() => history.push("/")}
+			onClick={() => browserHistory.push("/")}
 		/>
 	</Responsive>
 );
@@ -57,7 +57,7 @@ export class PathwayImage extends React.Component<Props, State> {
 	componentDidMount() {
 		handle_api_call(urlPathwayInfoData({ ...this.props.match.params }))
 			.then(resp => this.setState({ ...resp.data }))
-			.catch(_ => history.push(ROUTE_ERROR));
+			.catch(_ => browserHistory.push(ROUTE_ERROR));
 	}
 
 	render() {
@@ -79,7 +79,7 @@ export class PathwayImage extends React.Component<Props, State> {
 									circular
 									icon="left arrow"
 									color="black"
-									onClick={() => history.push("/")}
+									onClick={() => browserHistory.push("/")}
 								/>
 							}
 							content="home"

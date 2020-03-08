@@ -1,7 +1,6 @@
 import React from "react";
 import { Grid, Header, Icon, Button } from "semantic-ui-react";
-
-import { history } from "./index";
+import { browserHistory } from "../../utils/browser_history";
 
 export const ErrorPage = () => (
 	<Grid.Row className="errorpage" centered>
@@ -16,7 +15,7 @@ export const ErrorPage = () => (
 				</Header>
 			</Grid.Row>
 			<Grid.Row>
-				<Button color="black" onClick={() => history.push("/")}>
+				<Button color="black" onClick={() => browserHistory.push("/")}>
 					Back to home
 				</Button>
 			</Grid.Row>

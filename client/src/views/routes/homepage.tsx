@@ -11,7 +11,7 @@ import {
 	ROUTE_ERROR
 } from "../../utils/constants";
 
-import { history } from "./index";
+import { browserHistory } from "../../utils/browser_history";
 
 interface State {
 	is_fetching_data_comparision: boolean;
@@ -48,7 +48,7 @@ export class Home extends Component<{}, State> {
 		this.setState({ is_fetching_data_comparision: true });
 		handle_api_call(urlComparisionData(this.state.currentOption.key))
 			.then(resp => this.setState({ data_comparision: resp.data }))
-			.catch(_ => history.push(ROUTE_ERROR))
+			.catch(_ => browserHistory.push(ROUTE_ERROR))
 			.finally(() =>
 				this.setState({ is_fetching_data_comparision: false })
 			);
@@ -92,7 +92,7 @@ export class Home extends Component<{}, State> {
 								pathwayId: string,
 								tumorType: string
 							) =>
-								history.push(
+								browserHistory.push(
 									routeInfo(
 										this.state.currentOption.key,
 										pathwayId,

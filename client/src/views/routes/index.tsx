@@ -7,15 +7,13 @@ import { PathwayImage } from "./imagepage";
 import { ErrorPage } from "./errorpage";
 import { Navbar } from "../components/navbar";
 
-import { createBrowserHistory } from "history";
 import { ROUTE_HOME, ROUTE_INFO, ROUTE_ERROR } from "../../utils/constants";
-
-export const history = createBrowserHistory();
+import { browserHistory } from "../../utils/browser_history";
 
 export const AppRouter = () => (
 	<Grid stackable>
 		<Navbar />
-		<Router history={history}>
+		<Router history={browserHistory}>
 			<Switch>
 				<Route exact path={ROUTE_HOME} component={Home} />
 				<Route exact path={ROUTE_ERROR} component={ErrorPage} />
