@@ -104,6 +104,7 @@ export class PathwayImage extends React.Component<Props, State> {
 								...this.props.match.params
 							})}
 							centered
+							fluid
 							alt={__headings__}
 						/>
 					</Grid.Column>
