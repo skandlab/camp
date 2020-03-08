@@ -50,6 +50,7 @@ export const URL_API = "/server/";
 export const URL_IMAGE = "https://camp.genome.sg/server";
 
 export const ROUTE_HOME = URL_ROUTE_PREFIX + "/";
+export const ROUTE_ERROR = URL_ROUTE_PREFIX + "/error";
 // update on api.tsx too
 export const ROUTE_INFO =
 	URL_ROUTE_PREFIX + "/image/:comparisionType/:pathwayId/:tumorType";

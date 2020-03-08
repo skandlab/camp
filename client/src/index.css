@@ -29,3 +29,12 @@ body {
 	bottom: 16px;
 	z-index: 999;
 }
+
+.errorpage {
+	height: 100vh;
+}
+
+.errorpage > .column {
+	position: relative;
+	top: 20%;
+}

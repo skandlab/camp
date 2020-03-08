@@ -5,7 +5,11 @@ import { HeatMap } from "../plots/plot_heatmap";
 import { ComparisonDropdown } from "../components/dropdown";
 import { handle_api_call } from "../../utils/request_handler";
 import { urlComparisionData, routeInfo } from "../../utils/api";
-import { TypeComparisionData, OPTIONS } from "../../utils/constants";
+import {
+	TypeComparisionData,
+	OPTIONS,
+	ROUTE_ERROR
+} from "../../utils/constants";
 
 import { history } from "./index";
 
@@ -44,6 +48,7 @@ export class Home extends Component<{}, State> {
 		this.setState({ is_fetching_data_comparision: true });
 		handle_api_call(urlComparisionData(this.state.currentOption.key))
 			.then(resp => this.setState({ data_comparision: resp.data }))
+			.catch(_ => history.push(ROUTE_ERROR))
 			.finally(() =>
 				this.setState({ is_fetching_data_comparision: false })
 			);

@@ -10,7 +10,12 @@ import {
 import { RouteComponentProps } from "react-router-dom";
 import { handle_api_call } from "../../utils/request_handler";
 
-import { TypeRouterProps, TypeInfoData, OPTIONS } from "../../utils/constants";
+import {
+	TypeRouterProps,
+	TypeInfoData,
+	OPTIONS,
+	ROUTE_ERROR
+} from "../../utils/constants";
 
 import { urlPathwayInfoData, urlPathwayImage } from "../../utils/api";
 import { PlotBar } from "../plots/plot_bar";
@@ -50,9 +55,9 @@ export class PathwayImage extends React.Component<Props, State> {
 	}
 
 	componentDidMount() {
-		handle_api_call(
-			urlPathwayInfoData({ ...this.props.match.params })
-		).then(resp => this.setState({ ...resp.data }));
+		handle_api_call(urlPathwayInfoData({ ...this.props.match.params }))
+			.then(resp => this.setState({ ...resp.data }))
+			.catch(_ => history.push(ROUTE_ERROR));
 	}
 
 	render() {

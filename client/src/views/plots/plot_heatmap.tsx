@@ -6,7 +6,8 @@ import { urlPathwayImageGenerate } from "../../utils/api";
 import { handle_api_call } from "../../utils/request_handler";
 
 import { heatmap } from "../../utils/plot.json";
-import { TypeComparisionData } from "../../utils/constants";
+import { TypeComparisionData, ROUTE_ERROR } from "../../utils/constants";
+import { history } from "../routes/index";
 
 interface Props {
 	currentOption: DropdownItemProps;
@@ -47,6 +48,7 @@ export const HeatMap = (props: Props) => (
 						)
 					)
 						.then(_ => props.updateImageUrl(pathwayId, tumorType))
+						.catch(_ => history.push(ROUTE_ERROR))
 						.finally(() => props.update_image_is_generating(false));
 				}}
 			/>
