@@ -24,6 +24,7 @@ df_cs_per_tumor = df_cs_per_tumor.loc[
     mapper.loc[np.intersect1d(mapper.index, df_cs_per_tumor.index)].index
 ]
 df_cs_per_tumor.index = mapper.loc[df_cs_per_tumor.index].pathway
+df_cs_per_tumor = df_cs_per_tumor.sort_values(by="pathway")
 df_cs_per_tumor = {
     "index": df_cs_per_tumor.index.tolist(),
     "columns": [item[1] for item in df_cs_per_tumor.columns.tolist()],
@@ -43,6 +44,7 @@ df_cn_per_tumor = df_cn_per_tumor.loc[
     mapper.loc[np.intersect1d(mapper.index, df_cn_per_tumor.index)].index
 ]
 df_cn_per_tumor.index = mapper.loc[df_cn_per_tumor.index].pathway
+df_cn_per_tumor = df_cn_per_tumor.sort_values(by="pathway")
 df_cn_per_tumor = {
     "index": df_cn_per_tumor.index.tolist(),
     "columns": [item[1] for item in df_cn_per_tumor.columns.tolist()],
@@ -62,6 +64,7 @@ df_cc_per_tumor = df_cc_per_tumor.loc[
     mapper.loc[np.intersect1d(mapper.index, df_cc_per_tumor.index)].index
 ]
 df_cc_per_tumor.index = mapper.loc[df_cc_per_tumor.index].pathway
+df_cc_per_tumor = df_cc_per_tumor.sort_values(by="pathway")
 df_cc_per_tumor = {
     "index": df_cc_per_tumor.index.tolist(),
     "columns": [item[1] for item in df_cc_per_tumor.columns.tolist()],

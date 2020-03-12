@@ -18,7 +18,7 @@ replace_dict = {'parkinsons disease': 'parkinson disease',
 'o glycan biosynthesis': 'other types of oglycan biosynthesis'
 }
 
-df = pd.read_csv("genes_set_wise.csv", index_col=0)
+df = pd.read_csv("source/genes_set_wise.csv", index_col=0)
 required_pathways = df.gs_name.str.split("KEGG_", expand=True).iloc[:,1].str.lower().str.replace("_", " ").unique()
 for index, name in enumerate(required_pathways):
     if name in replace_dict.keys():
@@ -42,4 +42,6 @@ kegg_mapper = kegg_mapper.loc[required_pathways]
 kegg_mapper["neha_id"] = df.gs_name.unique()
 kegg_mapper = kegg_mapper.loc[kegg_mapper.kegg_id.astype("int") < 2000]
 
-kegg_mapper.to_csv("id_mapping_db.csv", index=True)
+kegg_mapper = kegg_mapper.sort_values(by="pathway")
+
+kegg_mapper.to_csv("source/id_mapping_db.csv", index=True)
