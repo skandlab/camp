@@ -25,12 +25,18 @@ def call_pathviewer_server(
     if os.path.exists(__file_name__) and os.path.isfile(__file_name__):
         return
 
+    # select tumor type and calculate difference
     __df = dao.df_info.loc[dao.df_info.cancer_type.isin([tumor_type])][
-        ["entrezgene", settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][-1]]
+        ["entrezgene", *settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type]]
     ]
+    __df["diff"] = __df.iloc[:, -2] - __df.iloc[:, -1]
     response_analysis = requests.post(
         settings.PATHVIEWER_URL,
-        files={"gene_data": io.StringIO(__df.to_csv(index=False, sep="\t"))},
+        files={
+            "gene_data": io.StringIO(
+                __df[["entrezgene", "diff"]].to_csv(index=False, sep="\t")
+            )
+        },
         data={
             "pathway_id": pathway_id,
             "suffix": __suffix,
