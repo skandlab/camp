@@ -20,7 +20,7 @@ export const PlotBar = (props: TypeInfoData) => (
 				...bar.data[1]
 			}
 		]}
-		layout={bar.layout}
+		layout={{ ...bar.layout, height: props.series0_values.length * 16 }}
 		config={bar.config}
 	/>
 );

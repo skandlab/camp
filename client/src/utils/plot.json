@@ -75,7 +75,6 @@
 		],
 		"layout": {
 			"barmode": "group",
-			"height": 960,
 			"yaxis": {
 				"automargin": true,
 				"autorange": "reversed"
