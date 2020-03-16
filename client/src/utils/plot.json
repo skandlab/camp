@@ -2,7 +2,22 @@
 	"heatmap": {
 		"data": {
 			"type": "heatmap",
-			"colorscale": "RdBu",
+			"zmax": 2.5,
+			"zmin": -2.5,
+			"colorscale": [
+				[0.0, "rgb(33, 79, 172)"],
+				[0.125, "rgb(101, 128, 228)"],
+				[0.25, "rgb(160, 180, 255)"],
+				[0.375, "rgb(219, 236, 255)"],
+				[0.5, "rgb(255,255, 255)"],
+				[0.635, "rgb(255, 231, 220)"],
+				[0.75, "rgb(255, 173, 165)"],
+				[0.875, "rgb(255, 116, 113)"],
+				[1, "rgb(178, 24, 43)"]
+			],
+			"colorbar": {
+				"dtick": 0.5
+			},
 			"xgap": 2,
 			"ygap": 2,
 			"hovertemplate": "tumor: %{x}<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
@@ -47,14 +62,14 @@
 				"type": "bar",
 				"orientation": "h",
 				"marker": {
-					"color": "rgba(219, 64, 82, 0.7)"
+					"color": "rgb(178, 24, 43)"
 				}
 			},
 			{
 				"type": "bar",
 				"orientation": "h",
 				"marker": {
-					"color": "rgba(55,128,191,0.7)"
+					"color": "rgb(33, 79, 172)"
 				}
 			}
 		],
