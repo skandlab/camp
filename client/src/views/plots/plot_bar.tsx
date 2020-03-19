@@ -2,25 +2,32 @@ import React from "react";
 import Plot from "react-plotlyjs-ts";
 
 import { bar } from "../../utils/plot.json";
-import { TypeInfoData } from "../../utils/constants";
+import { TypeInfoData, BarplotColors } from "../../utils/constants";
+import { Segment } from "semantic-ui-react";
 
-export const PlotBar = (props: TypeInfoData) => (
-	<Plot
-		data={[
-			{
-				y: props.index,
-				x: props.series0_values,
-				name: props.columns[0],
-				...bar.data[0]
-			},
-			{
-				y: props.index,
-				x: props.series1_values,
-				name: props.columns[1],
-				...bar.data[1]
-			}
-		]}
-		layout={{ ...bar.layout, height: props.series0_values.length * 16 }}
-		config={bar.config}
-	/>
+interface Props extends TypeInfoData {}
+
+export const PlotBar = (props: Props) => (
+	<Segment>
+		<div className="barplot">
+			<Plot
+				data={props.data.map(val => {
+					return {
+						y: val.value,
+						x: props.index,
+						name: val.name,
+						marker: {
+							color: BarplotColors[val.name]
+						},
+						...bar.data
+					};
+				})}
+				layout={{
+					...bar.layout,
+					width: props.index.length * 32
+				}}
+				config={bar.config}
+			/>
+		</div>
+	</Segment>
 );
