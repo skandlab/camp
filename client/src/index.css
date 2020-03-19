@@ -1,3 +1,5 @@
+/* prefixed by https://autoprefixer.github.io (PostCSS: v7.0.26, autoprefixer: v9.7.3) */
+
 body {
 	margin: 0;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
@@ -38,6 +40,7 @@ body {
 .ui.header,
 .ui.card,
 .plotly svg {
+	-webkit-box-shadow: none !important;
 	box-shadow: none !important;
 	border: none !important;
 	border-radius: 0px;
@@ -58,6 +61,7 @@ body {
 	right: 16px;
 	bottom: 16px;
 	z-index: 999;
+	-webkit-box-shadow: none !important;
 	box-shadow: none !important;
 }
 
