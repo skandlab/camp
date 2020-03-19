@@ -8,10 +8,11 @@ export type TypeComparisionData = {
 };
 
 export type TypeInfoData = {
-	columns: string[];
 	index: string[];
-	series0_values: number[];
-	series1_values: number[];
+	data: {
+		name: string;
+		value: number[][];
+	}[];
 };
 
 export type TypeRouterProps = {
@@ -51,12 +52,71 @@ export const URL_IMAGE = "https://camp.genome.sg/server";
 
 export const ROUTE_HOME = URL_ROUTE_PREFIX + "/";
 export const ROUTE_ERROR = URL_ROUTE_PREFIX + "/error";
+export const ROUTE_TEAM = URL_ROUTE_PREFIX + "/team";
 // update on api.tsx too
+export const ROUTE_HEATMAP = URL_ROUTE_PREFIX + "/heatmap";
+export const ROUTE_PATHWAY_SEARCH = URL_ROUTE_PREFIX + "/search";
 export const ROUTE_INFO =
 	URL_ROUTE_PREFIX + "/image/:comparisionType/:pathwayId/:tumorType";
 
 export const OPTIONS: DropdownItemProps[] = [
-	{ text: "Cancer v/s Stroma", key: "cs", value: "Cancer v/s Stroma" },
-	{ text: "Cancer v/s Normal", key: "cn", value: "Cancer v/s Normal" },
-	{ text: "Cancer v/s CCLE", key: "cc", value: "Cancer v/s Cell-line" }
+	{
+		text: "Cancer v/s Stroma",
+		value: "cs"
+	},
+	{
+		text: "Cancer v/s Normal",
+		value: "cn"
+	},
+	{
+		text: "Cancer v/s CCLE",
+		value: "cc"
+	}
 ];
+
+export const BarplotColors: {
+	[key: string]: any;
+} = {
+	cancer: "rgb(255, 116, 113)",
+	stroma: "rgb(101, 128, 228)",
+	normal: "rgb(12, 216, 97)",
+	ccle: "rgb(128, 79, 135)"
+};
+
+export const ColorScale: {
+	[key: string]: any;
+} = {
+	cs: [
+		[0.0, "rgb(33, 79, 172)"],
+		[0.125, "rgb(101, 128, 228)"],
+		[0.25, "rgb(160, 180, 255)"],
+		[0.375, "rgb(219, 236, 255)"],
+		[0.5, "rgb(255,255, 255)"],
+		[0.635, "rgb(255, 231, 220)"],
+		[0.75, "rgb(255, 173, 165)"],
+		[0.875, "rgb(255, 116, 113)"],
+		[1, "rgb(178, 24, 43)"]
+	],
+	cn: [
+		[0.0, "rgb(51, 160, 44)"],
+		[0.125, "rgb(12, 216, 97)"],
+		[0.25, "rgb(170, 255, 150)"],
+		[0.375, "rgb(229, 255, 206)"],
+		[0.5, "rgb(255,255, 255)"],
+		[0.635, "rgb(255, 231, 220)"],
+		[0.75, "rgb(255, 173, 165)"],
+		[0.875, "rgb(255, 116, 113)"],
+		[1, "rgb(178, 24, 43)"]
+	],
+	cc: [
+		[0.0, "rgb(77, 32, 85)"],
+		[0.125, "rgb(128, 79, 135)"],
+		[0.25, "rgb(181, 129, 188)"],
+		[0.375, "rgb(238, 183, 245)"],
+		[0.5, "rgb(255,255, 255)"],
+		[0.635, "rgb(255, 231, 220)"],
+		[0.75, "rgb(255, 173, 165)"],
+		[0.875, "rgb(255, 116, 113)"],
+		[1, "rgb(178, 24, 43)"]
+	]
+};

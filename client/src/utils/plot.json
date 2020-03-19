@@ -4,17 +4,6 @@
 			"type": "heatmap",
 			"zmax": 2.5,
 			"zmin": -2.5,
-			"colorscale": [
-				[0.0, "rgb(33, 79, 172)"],
-				[0.125, "rgb(101, 128, 228)"],
-				[0.25, "rgb(160, 180, 255)"],
-				[0.375, "rgb(219, 236, 255)"],
-				[0.5, "rgb(255,255, 255)"],
-				[0.635, "rgb(255, 231, 220)"],
-				[0.75, "rgb(255, 173, 165)"],
-				[0.875, "rgb(255, 116, 113)"],
-				[1, "rgb(178, 24, 43)"]
-			],
 			"colorbar": {
 				"dtick": 0.5
 			},
@@ -39,7 +28,7 @@
 				"l": 50,
 				"r": 50,
 				"b": 20,
-				"t": 90,
+				"t": 120,
 				"pad": 4
 			}
 		},
@@ -57,37 +46,27 @@
 		}
 	},
 	"bar": {
-		"data": [
-			{
-				"type": "bar",
-				"orientation": "h",
-				"marker": {
-					"color": "rgb(178, 24, 43)"
-				}
-			},
-			{
-				"type": "bar",
-				"orientation": "h",
-				"marker": {
-					"color": "rgb(33, 79, 172)"
-				}
-			}
-		],
+		"data": {
+			"type": "bar",
+			"orientation": "v"
+		},
 		"layout": {
+			"height": 320,
 			"barmode": "group",
-			"yaxis": {
-				"automargin": true,
-				"autorange": "reversed"
-			},
 			"margin": {
 				"l": 50,
 				"r": 50,
-				"b": 20,
-				"t": 50,
+				"b": 80,
+				"t": 0,
 				"pad": 4
 			},
 			"xaxis": {
-				"side": "top"
+				"tickangle": -45
+			},
+			"legend": {
+				"x": 0,
+				"y": 1.2,
+				"orientation": "h"
 			}
 		},
 		"config": {
