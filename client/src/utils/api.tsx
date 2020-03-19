@@ -29,7 +29,7 @@ export const urlPathwayImageGenerate = (
 	};
 };
 
-export const urlPathwayInfoData = (props: {
+export const urlPathwayCompareInfoData = (props: {
 	comparisionType: string;
 	pathwayId: string;
 	tumorType: string;
@@ -40,6 +40,23 @@ export const urlPathwayInfoData = (props: {
 			URL_API +
 			"v1/pathway/info/" +
 			[props.comparisionType, props.pathwayId, props.tumorType].join("/")
+	};
+};
+
+export const urlPathwayInfoData = (
+	pathwayId: string,
+	tumorType: string
+): AxiosRequestConfig => {
+	return {
+		method: "GET",
+		url: URL_API + "v1/pathway/info/" + [pathwayId, tumorType].join("/")
+	};
+};
+
+export const urlMetadata = (): AxiosRequestConfig => {
+	return {
+		method: "GET",
+		url: URL_API + "v1/metadata"
 	};
 };
 
