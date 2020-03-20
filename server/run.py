@@ -7,7 +7,7 @@ from src import main
 # for developemnt
 # app = Flask(
 #     __name__,
-#     static_url_path=settings.API_NAME + "/static",
+#     static_url_path="/image",
 #     static_folder=os.path.join(os.path.dirname(os.path.abspath(__file__)), "static"),
 # )
 app = Flask(__name__)
