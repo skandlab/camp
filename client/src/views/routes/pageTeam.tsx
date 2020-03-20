@@ -57,7 +57,7 @@ export const PageTeam = () => (
 		<Grid.Column widescreen="12">
 			<Card.Group centered stackable>
 				{Members.map(props => (
-					<MemberInfo {...props} />
+					<MemberInfo {...props} key={props.email} />
 				))}
 			</Card.Group>
 		</Grid.Column>
