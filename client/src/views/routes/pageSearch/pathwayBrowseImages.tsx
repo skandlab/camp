@@ -23,7 +23,7 @@ export class PathwayBrowseImages extends React.Component<Props, {}> {
 		return (
 			<>
 				{OPTIONS.map(val => (
-					<Grid.Row centered>
+					<Grid.Row centered key={val.value as string}>
 						<Grid.Column computer={12} tablet={15}>
 							<Header as="h3" attached="top">
 								{val.text}
