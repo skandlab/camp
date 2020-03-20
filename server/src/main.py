@@ -19,7 +19,12 @@ def metadata():
     return jsonify(
         {
             "tumors": [
-                {"value": tumor, "text": tumor} for tumor in dao.cc_per_tumor["columns"]
+                {
+                    "value": tumor,
+                    "text": tumor,
+                    "description": settings.DATA_TUMOR_ABBR[tumor],
+                }
+                for tumor in dao.cc_per_tumor["columns"]
             ],
             "pathways": [
                 {"value": kegg_id, "text": pathway}
