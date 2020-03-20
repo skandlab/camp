@@ -24,9 +24,16 @@ export const About = () => (
 					<li>
 						Metabolic profiles of cancer cells and stromal cells for
 						20 solid tumor types is estimated using a data
-						deconvolution approach (Ghoshdastider, 2019) based on
-						transcriptomes of 7865 tumors obtained from the cancer
-						genome atlas (TCGA).
+						deconvolution approach (
+						<a
+							href="https://www.biorxiv.org/content/10.1101/835512v1"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							Ghoshdastider, 2019
+						</a>
+						) based on transcriptomes of 7865 tumors obtained from
+						the cancer genome atlas (TCGA).
 					</li>
 					<li>
 						Metabolic profiles of normal tissues is estimated using
