@@ -34,7 +34,7 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 		};
 	}
 
-	componentWillMount() {
+	componentDidMount() {
 		handle_api_call(urlMetadata()).then(response =>
 			this.setState({
 				pathwayOptions: response.data["pathways"],

@@ -33,7 +33,7 @@ export class AppRouter extends React.Component<{}, State> {
 		};
 	}
 
-	componentWillMount() {
+	componentDidMount() {
 		//@ts-ignore
 		this.unlisten = browserHistory.listen(location => {
 			this.setState({ currentUrl: location.pathname });
