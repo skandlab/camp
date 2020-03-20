@@ -60,6 +60,9 @@
 				"t": 0,
 				"pad": 4
 			},
+			"yaxis": {
+				"title": "log<sub>2</sub>(fpkm +1)"
+			},
 			"xaxis": {
 				"tickangle": -45
 			},
