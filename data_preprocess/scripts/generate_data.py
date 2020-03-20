@@ -2,6 +2,30 @@ import pandas as pd
 import json
 import numpy as np
 
+
+DATA_TUMOR_ABBR = {
+    "BLCA": "Bladder Urothelial Carcinoma",
+    "BRCA": "Breast invasive carcinoma",
+    "CESC": "Cervical squamous cell carcinoma and endocervical adenocarcinoma",
+    "CRC": "Colorectal carcinoma",
+    "ESCA": "Esophageal carcinoma",
+    "GBM": "Glioblastoma multiforme",
+    "HNSC": "Head and Neck squamous cell carcinoma",
+    "KIRC": "Kidney renal clear cell carcinoma",
+    "KIRP": "Kidney renal papillary cell carcinoma",
+    "LGG": "Brain Lower Grade Glioma",
+    "LIHC": "Liver hepatocellular carcinoma",
+    "LUAD": "Lung adenocarcinoma",
+    "LUSC": "Lung squamous cell carcinoma",
+    "OV": "Ovarian serous cystadenocarcinoma",
+    "PAAD": "	Pancreatic adenocarcinoma",
+    "PRAD": "Pancreatic adenocarcinoma",
+    "SKCM": "Skin Cutaneous Melanoma",
+    "STAD": "Stomach adenocarcinoma",
+    "THCA": "Thyroid carcinoma",
+    "UCEC": "Uterine Corpus Endometrial Carcinoma",
+}
+
 df = pd.read_csv("source/genes_set_wise.csv", index_col=0).set_index("gs_name")
 # load mapping data
 mapper = pd.read_csv("source/id_mapping_db.csv", dtype={"kegg_id": str}).set_index(
@@ -30,6 +54,10 @@ df_cs_per_tumor = {
     "columns": [item[1] for item in df_cs_per_tumor.columns.tolist()],
     "values": np.round(df_cs_per_tumor.values, 3).tolist(),
     "kegg_id": mapper.kegg_id.values.tolist(),
+    "abbr": [
+        list(DATA_TUMOR_ABBR.values())
+        for _ in range(len(mapper.kegg_id.values.tolist()))
+    ],
 }
 
 with open("output/cs_per_tumor.json", "w") as f:
@@ -50,6 +78,10 @@ df_cn_per_tumor = {
     "columns": [item[1] for item in df_cn_per_tumor.columns.tolist()],
     "values": np.round(df_cn_per_tumor.values, 3).tolist(),
     "kegg_id": mapper.kegg_id.values.tolist(),
+    "abbr": [
+        list(DATA_TUMOR_ABBR.values())
+        for _ in range(len(mapper.kegg_id.values.tolist()))
+    ],
 }
 
 with open("output/cn_per_tumor.json", "w") as f:
@@ -70,6 +102,10 @@ df_cc_per_tumor = {
     "columns": [item[1] for item in df_cc_per_tumor.columns.tolist()],
     "values": np.round(df_cc_per_tumor.values, 3).tolist(),
     "kegg_id": mapper.kegg_id.values.tolist(),
+    "abbr": [
+        list(DATA_TUMOR_ABBR.values())
+        for _ in range(len(mapper.kegg_id.values.tolist()))
+    ],
 }
 
 with open("output/cc_per_tumor.json", "w") as f:

@@ -5,6 +5,7 @@ export type TypeComparisionData = {
 	index: string[];
 	values: number[][];
 	kegg_id: string[];
+	abbr: string[][];
 };
 
 export type TypeInfoData = {

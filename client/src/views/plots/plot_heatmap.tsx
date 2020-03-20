@@ -18,6 +18,7 @@ export const HeatMap = (props: Props) => (
 				x: props.data_comparision["columns"],
 				y: props.data_comparision["index"],
 				z: props.data_comparision["values"],
+				text: props.data_comparision["abbr"],
 				colorscale: ColorScale[props.currentOption.value as string],
 				...heatmap.data
 			}

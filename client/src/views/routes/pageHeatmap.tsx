@@ -35,7 +35,8 @@ export class HeatMapPage extends Component<{}, State> {
 				columns: [],
 				values: [],
 				index: [],
-				kegg_id: []
+				kegg_id: [],
+				abbr: []
 			},
 			currentOption: OPTIONS[0]
 		};

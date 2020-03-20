@@ -9,7 +9,7 @@
 			},
 			"xgap": 2,
 			"ygap": 2,
-			"hovertemplate": "tumor: %{x}<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
+			"hovertemplate": "tumor: %{x} (%{text}),<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
 		},
 		"layout": {
 			"title": {
