@@ -44,7 +44,7 @@ export const About = () => (
 					</li>
 				</ul>
 				<AppImage
-					src={URL_IMAGE + "/static/homepage_banner.png"}
+					src={URL_IMAGE + "/homepage_banner.png"}
 					alt="home page banner"
 				/>
 			</Segment>

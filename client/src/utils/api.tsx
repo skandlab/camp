@@ -62,7 +62,7 @@ export const urlMetadata = (): AxiosRequestConfig => {
 
 export const urlPathwayImage = (props: TypeRouterProps) =>
 	URL_IMAGE +
-	"/static/hsa" +
+	"/hsa" +
 	props.pathwayId +
 	"." +
 	props.comparisionType +

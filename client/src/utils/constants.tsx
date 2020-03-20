@@ -48,7 +48,7 @@ export type TypeComparision = "cs" | "cn" | "cc";
 export const URL_NAVBAR_LOGO = require("../assets/logo.svg");
 export const URL_ROUTE_PREFIX = "/ui";
 export const URL_API = "/server/";
-export const URL_IMAGE = "https://camp.genome.sg/server";
+export const URL_IMAGE = "/image";
 
 export const ROUTE_HOME = URL_ROUTE_PREFIX + "/";
 export const ROUTE_ERROR = URL_ROUTE_PREFIX + "/error";
