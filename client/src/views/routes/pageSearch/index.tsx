@@ -11,9 +11,10 @@ import {
 } from "../../../utils/constants";
 import { browserHistory } from "../../../utils/browser_history";
 
-export interface SearchPageState extends TypeInfoData {
+export interface SearchPageState {
 	pathwayOptions: DropdownItemProps[];
 	tumorOptions: DropdownItemProps[];
+	barplotOptions: TypeInfoData[];
 	is_fetching_data: boolean;
 	tumorType: TypeTumorLists;
 	pathwayId: string;
@@ -26,9 +27,8 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 		this.state = {
 			pathwayOptions: [],
 			tumorOptions: [],
+			barplotOptions: [],
 			is_fetching_data: false,
-			index: [],
-			data: [{ name: "", value: [] }],
 			tumorType: "BRCA",
 			pathwayId: ""
 		};
@@ -55,8 +55,7 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 		handle_api_call(urlPathwayInfoData(pathwayId, tumorType))
 			.then(response =>
 				this.setState({
-					index: response.data["index"],
-					data: response.data["data"]
+					barplotOptions: response.data
 				})
 			)
 			.catch(_ => browserHistory.push(ROUTE_ERROR))
@@ -70,8 +69,11 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 					{...this.state}
 					call_backend={this.call_backend_urlPathwayInfoData}
 				/>
-				{this.state.index.length > 0 ? (
-					<PathwayBrowseImages {...this.state} />
+				{this.state.barplotOptions.length > 0 ? (
+					<PathwayBrowseImages
+						options={this.state.barplotOptions}
+						{...this.state}
+					/>
 				) : null}
 			</>
 		);

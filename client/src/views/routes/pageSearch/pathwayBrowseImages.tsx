@@ -12,9 +12,10 @@ import { urlPathwayImage } from "../../../utils/api";
 import { AppImage } from "../../designSystem/image";
 import { PlotBar } from "../../plots/plot_bar";
 
-interface Props extends TypeInfoData {
+interface Props {
 	tumorType: TypeTumorLists;
 	pathwayId: string;
+	options: TypeInfoData[];
 }
 
 export class PathwayBrowseImages extends React.Component<Props, {}> {
@@ -42,7 +43,9 @@ export class PathwayBrowseImages extends React.Component<Props, {}> {
 				))}
 				<Grid.Row centered>
 					<Grid.Column computer={12} tablet={15}>
-						<PlotBar {...this.props} />
+						{this.props.options.length > 0 ? (
+							<PlotBar {...this.props} />
+						) : null}
 					</Grid.Column>
 				</Grid.Row>
 			</>

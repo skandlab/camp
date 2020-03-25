@@ -62,31 +62,86 @@ def pathway_compare_heatmap(comparision_type):
     methods=["GET"],
 )
 def pathway_compare_info(comparision_type, pathway_id, tumor):
+    """
+    Return:
+    {
+        text: str, 
+        value: str,
+        data: 
+        {
+            name: str,
+            x: List[str]
+            y: List[float]
+        }[]
+    }[],
+
+    the key in barplot should be same as value in dropdown
+    """
+
     __df = dao.df_info
-    required_genes = np.intersect1d(
-        dao.mapping_pathway_genes[pathway_id], __df.index.tolist()
-    )
 
     # select required tumor type
     __df = __df.loc[__df.cancer_type.isin([tumor])]
-    __result = __df.loc[
-        required_genes, settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type]
+
+    # only select required genes
+    __df = __df.loc[
+        np.intersect1d(dao.mapping_pathway_genes[pathway_id], __df.index.tolist()),
+        settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type],
     ]
-    return jsonify(
+
+    __result = []
+    __result.append(
         {
-            "index": __result.index.tolist(),
+            "text": "alphabetically",
+            "value": "alphabetically",
             "data": [
                 {
-                    "name": __result.columns.tolist()[0],
-                    "value": __result.iloc[:, 0].values.tolist(),
+                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
+                        0
+                    ],
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 0].values.tolist(),
                 },
                 {
-                    "name": __result.columns.tolist()[1],
-                    "value": __result.iloc[:, 1].values.tolist(),
+                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
+                        1
+                    ],
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 1].values.tolist(),
                 },
             ],
         }
     )
+
+    __df["diff"] = (
+        __df[settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][1]]
+        - __df[settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][0]]
+    )
+    __df.sort_values(by="diff", inplace=True)
+    __result.append(
+        {
+            "text": "fold change",
+            "value": "fold_change",
+            "data": [
+                {
+                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
+                        0
+                    ],
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 0].values.tolist(),
+                },
+                {
+                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
+                        1
+                    ],
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 1].values.tolist(),
+                },
+            ],
+        }
+    )
+
+    return jsonify(__result)
 
 
 @app.route(
@@ -94,24 +149,140 @@ def pathway_compare_info(comparision_type, pathway_id, tumor):
 )
 def pathway_all_info(pathway_id, tumor):
     __df = dao.df_info
-    required_genes = np.intersect1d(
-        dao.mapping_pathway_genes[pathway_id], __df.index.tolist()
-    )
 
     # select required tumor type
     __df = __df.loc[__df.cancer_type.isin([tumor])]
-    __result = __df.loc[required_genes, ["cancer", "stroma", "normal", "ccle"]]
-    return jsonify(
+
+    # only select required genes
+    __df = __df.loc[
+        np.intersect1d(dao.mapping_pathway_genes[pathway_id], __df.index.tolist()),
+        ["cancer", "stroma", "normal", "ccle"],
+    ]
+
+    __result = []
+    __result.append(
         {
-            "index": __result.index.tolist(),
+            "text": "alphabetically",
+            "value": "alphabetically",
             "data": [
-                {"name": "cancer", "value": __result.iloc[:, 0].values.tolist()},
-                {"name": "stroma", "value": __result.iloc[:, 1].values.tolist()},
-                {"name": "normal", "value": __result.iloc[:, 2].values.tolist()},
-                {"name": "ccle", "value": __result.iloc[:, 3].values.tolist()},
+                {
+                    "name": "cancer",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 0].values.tolist(),
+                },
+                {
+                    "name": "stroma",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 1].values.tolist(),
+                },
+                {
+                    "name": "normal",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 2].values.tolist(),
+                },
+                {
+                    "name": "ccle",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 3].values.tolist(),
+                },
             ],
         }
     )
+
+    __df["diff"] = __df["stroma"] - __df["cancer"]
+    __df.sort_values(by="diff", inplace=True)
+    __result.append(
+        {
+            "text": "fold_change cancer v/s stroma",
+            "value": "fold_change_cs",
+            "data": [
+                {
+                    "name": "cancer",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 0].values.tolist(),
+                },
+                {
+                    "name": "stroma",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 1].values.tolist(),
+                },
+                {
+                    "name": "normal",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 2].values.tolist(),
+                },
+                {
+                    "name": "ccle",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 3].values.tolist(),
+                },
+            ],
+        }
+    )
+
+    __df["diff"] = __df["normal"] - __df["cancer"]
+    __df.sort_values(by="diff", inplace=True)
+    __result.append(
+        {
+            "text": "fold_change cancer v/s normal",
+            "value": "fold_change_cn",
+            "data": [
+                {
+                    "name": "cancer",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 0].values.tolist(),
+                },
+                {
+                    "name": "stroma",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 1].values.tolist(),
+                },
+                {
+                    "name": "normal",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 2].values.tolist(),
+                },
+                {
+                    "name": "ccle",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 3].values.tolist(),
+                },
+            ],
+        }
+    )
+
+    __df["diff"] = __df["ccle"] - __df["cancer"]
+    __df.sort_values(by="diff", inplace=True)
+    __result.append(
+        {
+            "text": "fold_change cancer v/s cell-line",
+            "value": "fold_change_cc",
+            "data": [
+                {
+                    "name": "cancer",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 0].values.tolist(),
+                },
+                {
+                    "name": "stroma",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 1].values.tolist(),
+                },
+                {
+                    "name": "normal",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 2].values.tolist(),
+                },
+                {
+                    "name": "ccle",
+                    "x": __df.index.tolist(),
+                    "y": __df.iloc[:, 3].values.tolist(),
+                },
+            ],
+        }
+    )
+
+    return jsonify(__result)
 
 
 @app.errorhandler

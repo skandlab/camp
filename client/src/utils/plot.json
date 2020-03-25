@@ -67,7 +67,7 @@
 				"tickangle": -45
 			},
 			"legend": {
-				"x": 0,
+				"x": -0.05,
 				"y": 1.2,
 				"orientation": "h"
 			}

@@ -8,13 +8,13 @@ export type TypeComparisionData = {
 	abbr: string[][];
 };
 
-export type TypeInfoData = {
-	index: string[];
+export interface TypeInfoData extends DropdownItemProps {
 	data: {
 		name: string;
-		value: number[][];
+		x: string[];
+		y: number[];
 	}[];
-};
+}
 
 export type TypeRouterProps = {
 	comparisionType: TypeComparision;

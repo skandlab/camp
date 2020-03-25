@@ -25,7 +25,9 @@ import { AppImage } from "../designSystem/image";
 
 interface Props extends RouteComponentProps<TypeRouterProps> {}
 
-interface State extends TypeInfoData {}
+interface State {
+	options: TypeInfoData[];
+}
 
 /*
 button to be used in mobile and tablet mode
@@ -50,13 +52,7 @@ export class PathwayImage extends React.Component<Props, State> {
 		super(props);
 
 		this.state = {
-			index: [],
-			data: [
-				{
-					name: "",
-					value: []
-				}
-			]
+			options: []
 		};
 	}
 
@@ -64,7 +60,11 @@ export class PathwayImage extends React.Component<Props, State> {
 		handle_api_call(
 			urlPathwayCompareInfoData({ ...this.props.match.params })
 		)
-			.then(resp => this.setState({ ...resp.data }))
+			.then(resp =>
+				this.setState({
+					options: resp.data
+				})
+			)
 			.catch(_ => browserHistory.push(ROUTE_ERROR));
 	}
 
@@ -122,7 +122,9 @@ export class PathwayImage extends React.Component<Props, State> {
 				</Grid.Row>
 				<Grid.Row centered>
 					<Grid.Column computer={12} tablet={15}>
-						<PlotBar {...this.state} />
+						{this.state.options.length > 0 ? (
+							<PlotBar {...this.state} />
+						) : null}
 					</Grid.Column>
 				</Grid.Row>
 			</>
