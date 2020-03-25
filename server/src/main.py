@@ -40,7 +40,7 @@ def metadata():
     "/pathway/image/<string:comparision_type>/<string:pathway_id>/<string:tumor_type>",
     methods=["GET"],
 )
-def pathway(comparision_type, pathway_id, tumor_type):
+def pathway_generate_image(comparision_type, pathway_id, tumor_type):
     pathviewer.call_pathviewer_server(
         comparision_type=comparision_type, pathway_id=pathway_id, tumor_type=tumor_type
     )
@@ -48,7 +48,7 @@ def pathway(comparision_type, pathway_id, tumor_type):
 
 
 @app.route("/pathway/compare/<string:comparision_type>", methods=["GET"])
-def pathway_compare(comparision_type):
+def pathway_compare_heatmap(comparision_type):
     if comparision_type == "cc":
         return jsonify(dao.cc_per_tumor)
     elif comparision_type == "cn":
@@ -92,7 +92,7 @@ def pathway_compare_info(comparision_type, pathway_id, tumor):
 @app.route(
     "/pathway/info/<string:pathway_id>/<string:tumor>", methods=["GET"],
 )
-def pathway_info(pathway_id, tumor):
+def pathway_all_info(pathway_id, tumor):
     __df = dao.df_info
     required_genes = np.intersect1d(
         dao.mapping_pathway_genes[pathway_id], __df.index.tolist()
