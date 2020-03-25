@@ -7,7 +7,7 @@ from . import settings
 df_info = pd.read_csv(
     settings.DATA_EXPRESSION_PATH,
     index_col=0,
-    usecols=["gene", "cancer_type", "stroma", "cancer", "normal", "ccle", "entrezgene"],
+    usecols=["gene", "cancer_type", "stroma", "cancer", "normal", "ccle"],
 )
 
 with open(settings.DATA_MAPPING_PATHWAY_GENES, "r") as f:
