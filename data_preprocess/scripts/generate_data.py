@@ -110,3 +110,27 @@ df_cc_per_tumor = {
 
 with open("output/cc_per_tumor.json", "w") as f:
     json.dump(df_cc_per_tumor, f)
+
+
+mapping_gene_pathways = {}
+for pathway, genes in temp.items():
+    for gene in genes:
+        if gene not in mapping_gene_pathways.keys():
+            mapping_gene_pathways[gene] = []
+        mapping_gene_pathways[gene].append(pathway)
+
+options = []
+for gene, pathways in mapping_gene_pathways.items():
+    options.append(
+        {
+            "text": gene,
+            "value": gene,
+            "data": [
+                index
+                for index, value in enumerate(mapper.kegg_id.values.tolist())
+                if value in pathways
+            ],
+        }
+    )
+with open("output/mapping_gene_pathways.json", "w") as f:
+    json.dump(options, f)

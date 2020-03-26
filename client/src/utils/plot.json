@@ -4,9 +4,6 @@
 			"type": "heatmap",
 			"zmax": 2.5,
 			"zmin": -2.5,
-			"colorbar": {
-				"dtick": 0.5
-			},
 			"xgap": 2,
 			"ygap": 2,
 			"hovertemplate": "tumor: %{x} (%{text}),<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
@@ -16,7 +13,6 @@
 				"text": "heatmap of log<sub>2</sub> fold change<br> <sup>click on a square to view pathway</sup>",
 				"y": 0.97
 			},
-			"height": 960,
 			"yaxis": {
 				"automargin": true,
 				"autorange": "reversed"

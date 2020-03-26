@@ -60,6 +60,13 @@ export const urlMetadata = (): AxiosRequestConfig => {
 	};
 };
 
+export const urlPathwayGene = (): AxiosRequestConfig => {
+	return {
+		method: "GET",
+		url: URL_API + "v1/pathway/gene"
+	};
+};
+
 export const urlPathwayImage = (props: TypeRouterProps) =>
 	URL_IMAGE +
 	"/hsa" +

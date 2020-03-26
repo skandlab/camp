@@ -12,6 +12,7 @@ PATHVIEWER_PAYLOAD = {
 
 DATA_EXPRESSION_PATH = "data/Expression_Model_All.csv"
 DATA_MAPPING_PATHWAY_GENES = "data/mapping_pathway_genes.json"
+DATA_MAPPING_GENE_PATHWAYS = "data/mapping_gene_pathways.json"
 DATA_CC_PER_TUMOR = "data/cc_per_tumor.json"
 DATA_CS_PER_TUMOR = "data/cs_per_tumor.json"
 DATA_CN_PER_TUMOR = "data/cn_per_tumor.json"

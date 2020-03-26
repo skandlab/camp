@@ -57,6 +57,11 @@ def pathway_compare_heatmap(comparision_type):
         return jsonify(dao.cs_per_tumor)
 
 
+@app.route("/pathway/gene", methods=["GET"])
+def pathway_compare_heatmap_gene():
+    return jsonify(dao.mapping_gene_pathways)
+
+
 @app.route(
     "/pathway/info/<string:comparision_type>/<string:pathway_id>/<string:tumor>",
     methods=["GET"],
