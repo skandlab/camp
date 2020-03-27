@@ -35,15 +35,6 @@ body {
 }
 
 /* two specialiazed classes */
-.tabletButton {
-	position: fixed;
-	right: 16px;
-	bottom: 16px;
-	z-index: 999;
-	-webkit-box-shadow: none !important;
-	box-shadow: none !important;
-}
-
 .barplot {
 	height: 320px;
 	position: relative;
@@ -56,17 +47,8 @@ body {
 /*
 * minor customization to elements
 */
-.ui.menu {
-	padding: 0 2em 0 2em;
-}
 .ui.dimmer {
 	background-color: unset !important;
-}
-.ui.list {
-	margin: 2em 0 2em 0;
-}
-.ui.header {
-	margin-bottom: 1em;
 }
 .ui.attached.header {
 	border: unset !important;
@@ -77,6 +59,15 @@ body {
 }
 .ui.attached.segment {
 	border: unset !important;
+}
+.ui.menu {
+	padding: 0 2em 0 2em !important;
+}
+.ui.menu .active.item {
+	background-color: #c9f3e187 !important;
+}
+.ui.menu .item:hover {
+	background-color: #e0faee87 !important;
 }
 .ui.divider {
 	letter-spacing: unset !important;
@@ -99,8 +90,8 @@ body {
 */
 p + img,
 ul + img {
-	margin-top: 4em;
-	margin-bottom: 4em;
+	margin-top: 4em !important;
+	margin-bottom: 4em !important;
 }
 i {
 	margin-top: -0.4rem !important;
