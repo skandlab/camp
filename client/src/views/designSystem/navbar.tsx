@@ -38,7 +38,10 @@ export const Navbar = (props: Props) => (
 				<Menu.Menu position="right">
 					<Menu.Item
 						name="Home"
-						active={props.currentUrl === ROUTE_HOME}
+						active={
+							props.currentUrl === ROUTE_HOME ||
+							props.currentUrl === "/"
+						}
 						onClick={() => browserHistory.push(ROUTE_HOME)}
 					/>
 					<Menu.Item
