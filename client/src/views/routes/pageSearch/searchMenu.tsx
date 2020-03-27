@@ -9,6 +9,7 @@ import {
 	Header
 } from "semantic-ui-react";
 import { SearchPageState } from ".";
+import { GridColumn } from "../../designSystem/gridColumn";
 
 interface Props extends SearchPageState {
 	call_backend: (pathwayId: string, tumorType: string) => void;
@@ -24,7 +25,7 @@ export const SearchMenu = (props: Props) => {
 
 	return (
 		<Grid.Row centered>
-			<Grid.Column widescreen={10} computer={12} tablet={15}>
+			<GridColumn>
 				<Segment padded="very">
 					<Header as="h3">
 						<Icon name="search" />
@@ -70,7 +71,7 @@ export const SearchMenu = (props: Props) => {
 						</Form.Field>
 					</Form>
 				</Segment>
-			</Grid.Column>
+			</GridColumn>
 		</Grid.Row>
 	);
 };

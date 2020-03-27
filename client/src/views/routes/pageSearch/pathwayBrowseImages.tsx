@@ -17,6 +17,7 @@ import {
 import { urlPathwayImage } from "../../../utils/api";
 import { AppImage } from "../../designSystem/image";
 import { PlotBar } from "../../plots/plot_bar";
+import { GridColumn } from "../../designSystem/gridColumn";
 
 interface Props {
 	tumorType: string;
@@ -49,7 +50,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 			<>
 				{OPTIONS.map(val => (
 					<Grid.Row centered key={val.value as string}>
-						<Grid.Column widescreen={10} computer={12} tablet={15}>
+						<GridColumn>
 							<Accordion fluid>
 								<Accordion.Title
 									active={
@@ -96,15 +97,15 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 									</Segment>
 								</Accordion.Content>
 							</Accordion>
-						</Grid.Column>
+						</GridColumn>
 					</Grid.Row>
 				))}
 				<Grid.Row centered>
-					<Grid.Column widescreen={10} computer={12} tablet={15}>
+					<GridColumn>
 						{this.props.options.length > 0 ? (
 							<PlotBar {...this.props} />
 						) : null}
-					</Grid.Column>
+					</GridColumn>
 				</Grid.Row>
 			</>
 		);

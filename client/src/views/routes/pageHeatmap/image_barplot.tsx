@@ -8,6 +8,7 @@ import { urlPathwayCompareInfoData, urlPathwayImage } from "../../../utils/api";
 import { PlotBar } from "../../plots/plot_bar";
 import { browserHistory } from "../../../utils/browser_history";
 import { AppImage } from "../../designSystem/image";
+import { GridColumn } from "../../designSystem/gridColumn";
 
 interface Props {
 	comparisionType: string;
@@ -48,21 +49,21 @@ export class ImageBarplot extends React.Component<Props, State> {
 		return (
 			<>
 				<Grid.Row centered>
-					<Grid.Column widescreen="10" computer="12" tablet="15">
+					<GridColumn>
 						<AppImage
 							src={urlPathwayImage({
 								...this.props
 							})}
 							alt={__headings__}
 						/>
-					</Grid.Column>
+					</GridColumn>
 				</Grid.Row>
 				<Grid.Row centered>
-					<Grid.Column widescreen="10" computer="12" tablet="15">
+					<GridColumn>
 						{this.state.options.length > 0 ? (
 							<PlotBar {...this.state} />
 						) : null}
-					</Grid.Column>
+					</GridColumn>
 				</Grid.Row>
 			</>
 		);

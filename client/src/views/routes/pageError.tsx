@@ -1,10 +1,11 @@
 import React from "react";
 import { Grid, Header, Icon, Button } from "semantic-ui-react";
 import { browserHistory } from "../../utils/browser_history";
+import { GridColumn } from "../designSystem/gridColumn";
 
 export const ErrorPage = () => (
 	<Grid.Row className="errorpage" centered>
-		<Grid.Column textAlign="center">
+		<GridColumn textAlign="center">
 			<Grid.Row>
 				<Header as="h2" icon>
 					<Icon name="exclamation circle" color="red" />
@@ -19,6 +20,6 @@ export const ErrorPage = () => (
 					Back to home
 				</Button>
 			</Grid.Row>
-		</Grid.Column>
+		</GridColumn>
 	</Grid.Row>
 );

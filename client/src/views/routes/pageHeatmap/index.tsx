@@ -21,6 +21,7 @@ import { HeatMapMenu } from "./menu";
 import { RouteComponentProps } from "react-router";
 import { ImageBarplot } from "./image_barplot";
 import axios from "axios";
+import { GridColumn } from "../../designSystem/gridColumn";
 
 interface Props extends RouteComponentProps<TypeRouterProps> {}
 
@@ -160,12 +161,7 @@ export class HeatMapPage extends Component<Props, State> {
 			this.state.currentGeneOption ? (
 			<>
 				<Grid.Row centered>
-					<Grid.Column
-						widescreen={10}
-						computer={12}
-						tablet={15}
-						textAlign="left"
-					>
+					<GridColumn textAlign="left">
 						<HeatMapMenu
 							update_comparisionTypeOption={
 								this.update_comparisionTypeOption
@@ -174,15 +170,15 @@ export class HeatMapPage extends Component<Props, State> {
 							update_geneOption={this.update_geneOption}
 							{...this.state}
 						/>
-					</Grid.Column>
+					</GridColumn>
 				</Grid.Row>
 				<Grid.Row centered>
-					<Grid.Column widescreen={10} computer={12} tablet={15}>
+					<GridColumn>
 						<HeatMapPlot
 							{...this.state}
 							handleHeatmapClick={this.handleHeatmapClick}
 						/>
-					</Grid.Column>
+					</GridColumn>
 				</Grid.Row>
 				{this.props.location.pathname !== ROUTE_HEATMAP && (
 					<ImageBarplot

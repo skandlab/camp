@@ -1,5 +1,6 @@
 import React from "react";
 import { Grid, Card, Image, Icon } from "semantic-ui-react";
+import { GridColumn } from "../designSystem/gridColumn";
 
 interface Props {
 	imageUrl: string;
@@ -54,12 +55,12 @@ const Members: Props[] = [
 
 export const PageTeam = () => (
 	<Grid.Row centered>
-		<Grid.Column widescreen="12">
+		<GridColumn>
 			<Card.Group centered stackable>
 				{Members.map(props => (
 					<MemberInfo {...props} key={props.email} />
 				))}
 			</Card.Group>
-		</Grid.Column>
+		</GridColumn>
 	</Grid.Row>
 );

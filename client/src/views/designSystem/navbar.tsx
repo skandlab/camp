@@ -15,8 +15,8 @@ interface Props {
 }
 
 export const Navbar = (props: Props) => (
-	<Grid.Row className="menuRow">
-		<Grid.Column>
+	<Grid.Row centered className="menuRow">
+		<Grid.Column widescreen="12" computer="15">
 			<Menu fluid borderless>
 				<Menu.Item>
 					<Image

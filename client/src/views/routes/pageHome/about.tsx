@@ -2,10 +2,11 @@ import React from "react";
 import { Grid, Segment, Header } from "semantic-ui-react";
 import { AppImage } from "../../designSystem/image";
 import { URL_IMAGE } from "../../../utils/constants";
+import { GridColumn } from "../../designSystem/gridColumn";
 
 export const About = () => (
 	<Grid.Row centered>
-		<Grid.Column widescreen={10} computer={14} mobile={15}>
+		<GridColumn>
 			<Segment padded="very">
 				<Header as="h2" textAlign="center">
 					Welcome to CaMP
@@ -55,6 +56,6 @@ export const About = () => (
 					alt="home page banner"
 				/>
 			</Segment>
-		</Grid.Column>
+		</GridColumn>
 	</Grid.Row>
 );
