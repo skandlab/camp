@@ -18,31 +18,9 @@ export interface TypeInfoData extends DropdownItemProps {
 
 export type TypeRouterProps = {
 	comparisionType: TypeComparision;
-	tumorType: TypeTumorLists;
+	tumorType: string;
 	pathwayId: string;
 };
-
-export type TypeTumorLists =
-	| "HNSC"
-	| "LGG"
-	| "LUAD"
-	| "KIRP"
-	| "OV"
-	| "LUSC"
-	| "KIRC"
-	| "BLCA"
-	| "GBM"
-	| "UCEC"
-	| "STAD"
-	| "THCA"
-	| "ESCA"
-	| "BRCA"
-	| "PAAD"
-	| "PRAD"
-	| "CRC"
-	| "SKCM"
-	| "LIHC"
-	| "CESC";
 
 export type TypeComparision = "cs" | "cn" | "cc";
 

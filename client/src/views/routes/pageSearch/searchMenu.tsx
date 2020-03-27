@@ -9,7 +9,6 @@ import {
 	Header
 } from "semantic-ui-react";
 import { SearchPageState } from ".";
-import { TypeTumorLists } from "../../../utils/constants";
 
 interface Props extends SearchPageState {
 	call_backend: (pathwayId: string, tumorType: string) => void;
@@ -51,7 +50,7 @@ export const SearchMenu = (props: Props) => {
 								selection
 								options={props.tumorOptions}
 								onChange={(_, { value }) =>
-									updateTumor(value as TypeTumorLists)
+									updateTumor(value as string)
 								}
 							/>
 						</Form.Field>
