@@ -12,16 +12,20 @@ import { SearchPageState } from ".";
 import { TypeTumorLists } from "../../../utils/constants";
 
 interface Props extends SearchPageState {
-	call_backend: (pathwayId: string, tumorType: TypeTumorLists) => void;
+	call_backend: (pathwayId: string, tumorType: string) => void;
 }
 
 export const SearchMenu = (props: Props) => {
-	const [currentPathway, updatePathway] = useState("");
-	const [currentTumor, updateTumor] = useState<TypeTumorLists>("BRCA");
+	const [currentPathway, updatePathway] = useState(
+		props.pathwayOptions[0].value as string
+	);
+	const [currentTumor, updateTumor] = useState(
+		props.tumorOptions[0].value as string
+	);
 
 	return (
 		<Grid.Row centered>
-			<Grid.Column widescreen={8} computer={12}>
+			<Grid.Column widescreen={10} computer={12} tablet={15}>
 				<Segment padded="very">
 					<Header as="h3">
 						<Icon name="search" />
@@ -53,7 +57,7 @@ export const SearchMenu = (props: Props) => {
 						</Form.Field>
 						<Form.Field>
 							<Button
-								color="teal"
+								color="green"
 								loading={props.is_fetching_data}
 								onClick={() =>
 									props.call_backend(

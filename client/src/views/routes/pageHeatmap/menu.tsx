@@ -13,8 +13,8 @@ import { MappingPathwayGene } from "./index";
 
 interface Props {
 	is_fetching_data_comparision: boolean;
-	data_comparision: TypeComparisionData;
-	map_gene_pathway: MappingPathwayGene[];
+	data_heatmap: TypeComparisionData;
+	data_mapGenePathway: MappingPathwayGene[];
 	to_filter_genes: boolean;
 	currentComparisionTypeOption: DropdownItemProps;
 	update_comparisionTypeOption: (value: string) => void;
@@ -53,8 +53,8 @@ export const HeatMapMenu = (props: Props) => (
 					<Dropdown
 						selection
 						search
-						options={props.map_gene_pathway}
-						defaultValue={props.map_gene_pathway[0].value}
+						options={props.data_mapGenePathway}
+						defaultValue={props.data_mapGenePathway[0].value}
 						onChange={(_, { value }) =>
 							props.update_geneOption(value as string)
 						}

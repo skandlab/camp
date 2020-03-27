@@ -11,7 +11,7 @@ export const SegmentMessage: React.FunctionComponent<{
 }> = props => (
 	<Grid.Column widescreen="4" computer="6" tablet="12" textAlign="left">
 		<Segment padded="very">
-			<Header as="h1">
+			<Header as="h3">
 				<Icon name={props.icon} />
 				{props.title}
 			</Header>
@@ -23,9 +23,8 @@ export const SegmentMessage: React.FunctionComponent<{
 			</List>
 			<Button
 				as="a"
-				size="large"
-				color="teal"
-				attached="bottom"
+				color="green"
+				fluid
 				onClick={() => browserHistory.push(props.buttonHref)}
 			>
 				{props.buttonText}

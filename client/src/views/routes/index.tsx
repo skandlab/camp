@@ -3,13 +3,12 @@ import { Grid } from "semantic-ui-react";
 import { Router, Switch, Route, Redirect } from "react-router-dom";
 
 import { Home } from "./pageHome";
-import { PathwayImage } from "./pageHeatmapImage";
 import { ErrorPage } from "./pageError";
 import { Navbar } from "../designSystem/navbar";
 
 import {
 	ROUTE_HOME,
-	ROUTE_INFO,
+	ROUTE_HEATMAP_IMAGE,
 	ROUTE_ERROR,
 	ROUTE_HEATMAP,
 	ROUTE_PATHWAY_SEARCH,
@@ -55,8 +54,8 @@ export class AppRouter extends React.Component<{}, State> {
 						<Route exact path={ROUTE_ERROR} component={ErrorPage} />
 						<Route
 							exact
-							path={ROUTE_INFO}
-							component={PathwayImage}
+							path={ROUTE_HEATMAP_IMAGE}
+							component={HeatMapPage}
 						/>
 						<Route
 							exact

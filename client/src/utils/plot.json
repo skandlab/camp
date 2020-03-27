@@ -9,6 +9,7 @@
 			"hovertemplate": "tumor: %{x} (%{text}),<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
 		},
 		"layout": {
+			"width": 1024,
 			"title": {
 				"text": "heatmap of log<sub>2</sub> fold change<br> <sup>click on a square to view pathway</sup>",
 				"y": 0.97
@@ -63,7 +64,7 @@
 				"tickangle": -45
 			},
 			"legend": {
-				"x": -0.05,
+				"x": 0,
 				"y": 1.2,
 				"orientation": "h"
 			}

@@ -1,10 +1,5 @@
 import { AxiosRequestConfig } from "axios";
-import {
-	URL_API,
-	TypeRouterProps,
-	URL_ROUTE_PREFIX,
-	URL_IMAGE
-} from "./constants";
+import { URL_API, URL_IMAGE, ROUTE_HEATMAP } from "./constants";
 
 export const urlComparisionData = (
 	comparisionType: string
@@ -67,7 +62,11 @@ export const urlPathwayGene = (): AxiosRequestConfig => {
 	};
 };
 
-export const urlPathwayImage = (props: TypeRouterProps) =>
+export const urlPathwayImage = (props: {
+	comparisionType: string;
+	pathwayId: string;
+	tumorType: string;
+}) =>
 	URL_IMAGE +
 	"/hsa" +
 	props.pathwayId +
@@ -81,7 +80,4 @@ export const routeInfo = (
 	comparisionType: string,
 	pathwayId: string,
 	tumorType: string
-) =>
-	URL_ROUTE_PREFIX +
-	"/image/" +
-	[comparisionType, pathwayId, tumorType].join("/");
+) => [ROUTE_HEATMAP, comparisionType, pathwayId, tumorType].join("/");

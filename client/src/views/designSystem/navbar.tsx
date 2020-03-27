@@ -17,23 +17,21 @@ interface Props {
 export const Navbar = (props: Props) => (
 	<Grid.Row className="menuRow">
 		<Grid.Column>
-			<Menu fluid color="teal" inverted>
+			<Menu fluid borderless>
 				<Menu.Item>
 					<Image
 						size="mini"
 						src={URL_NAVBAR_LOGO}
 						alt="CaMP-logo"
-						onClick={() => browserHistory.push("/")}
+						onClick={() => browserHistory.push(ROUTE_HOME)}
 					/>
 				</Menu.Item>
 				<Menu.Item>
-					<Header inverted>
+					<Header as="h2">
 						<Responsive maxWidth={1004}>CaMP</Responsive>
 						<Responsive minWidth={1005}>
-							CaMP -{" "}
-							<em>
-								<small>Cancer Metabolic Pathway Viewer</small>
-							</em>
+							<b>CaMP</b> -
+							<small> Cancer Metabolic Pathway Viewer</small>
 						</Responsive>
 					</Header>
 				</Menu.Item>
@@ -52,10 +50,7 @@ export const Navbar = (props: Props) => (
 					/>
 					<Menu.Item
 						name="Compare Pathways"
-						active={
-							props.currentUrl === ROUTE_HEATMAP ||
-							props.currentUrl.startsWith("/ui/image")
-						}
+						active={props.currentUrl === ROUTE_HEATMAP}
 						onClick={() => browserHistory.push(ROUTE_HEATMAP)}
 					/>
 					<Menu.Item

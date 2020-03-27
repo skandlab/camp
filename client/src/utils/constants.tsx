@@ -56,22 +56,28 @@ export const ROUTE_ERROR = URL_ROUTE_PREFIX + "/error";
 export const ROUTE_TEAM = URL_ROUTE_PREFIX + "/team";
 // update on api.tsx too
 export const ROUTE_HEATMAP = URL_ROUTE_PREFIX + "/heatmap";
+export const ROUTE_HEATMAP_IMAGE =
+	URL_ROUTE_PREFIX + "/heatmap/:comparisionType/:pathwayId/:tumorType";
 export const ROUTE_PATHWAY_SEARCH = URL_ROUTE_PREFIX + "/search";
-export const ROUTE_INFO =
-	URL_ROUTE_PREFIX + "/image/:comparisionType/:pathwayId/:tumorType";
 
 export const OPTIONS: DropdownItemProps[] = [
 	{
 		text: "Cancer v/s Stroma",
-		value: "cs"
+		value: "cs",
+		color1: "red",
+		color2: "blue"
 	},
 	{
 		text: "Cancer v/s Normal",
-		value: "cn"
+		value: "cn",
+		color1: "red",
+		color2: "green"
 	},
 	{
 		text: "Cancer v/s CCLE",
-		value: "cc"
+		value: "cc",
+		color1: "red",
+		color2: "purple"
 	}
 ];
 

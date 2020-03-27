@@ -7,7 +7,7 @@ import { TypeComparisionData, ColorScale } from "../../utils/constants";
 
 interface Props extends TypeComparisionData {
 	currentComparisionTypeOption: DropdownItemProps;
-	updateImageUrl: (imageUrl: string, tumorType: string) => void;
+	handleHeatmapClick: (yValue: string, xValue: string) => void;
 }
 
 export const HeatMap = (props: Props) => (
@@ -31,7 +31,7 @@ export const HeatMap = (props: Props) => (
 		}}
 		config={heatmap.config}
 		onClick={e =>
-			props.updateImageUrl(
+			props.handleHeatmapClick(
 				props.kegg_id[e.points[0].pointIndex[0]],
 				e.points[0].x
 			)

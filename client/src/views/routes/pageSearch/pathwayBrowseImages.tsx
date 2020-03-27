@@ -1,9 +1,15 @@
 import React from "react";
-import { Grid, Segment, Header } from "semantic-ui-react";
+import {
+	Grid,
+	Segment,
+	Header,
+	Label,
+	Accordion,
+	AccordionTitleProps
+} from "semantic-ui-react";
 
 import {
 	TypeInfoData,
-	TypeTumorLists,
 	OPTIONS,
 	TypeComparision
 } from "../../../utils/constants";
@@ -13,36 +19,88 @@ import { AppImage } from "../../designSystem/image";
 import { PlotBar } from "../../plots/plot_bar";
 
 interface Props {
-	tumorType: TypeTumorLists;
+	tumorType: string;
 	pathwayId: string;
 	options: TypeInfoData[];
 }
 
-export class PathwayBrowseImages extends React.Component<Props, {}> {
+interface State {
+	activeIndex: string;
+}
+
+export class PathwayBrowseImages extends React.Component<Props, State> {
+	constructor(props: Props) {
+		super(props);
+
+		this.state = {
+			activeIndex: ""
+		};
+	}
+
+	handleAccordianClick = (titleProps: AccordionTitleProps) => {
+		titleProps.index === this.state.activeIndex
+			? this.setState({ activeIndex: "" })
+			: this.setState({ activeIndex: titleProps.index as string });
+	};
+
 	render() {
 		let __headings__ = "";
 		return (
 			<>
 				{OPTIONS.map(val => (
 					<Grid.Row centered key={val.value as string}>
-						<Grid.Column computer={12} tablet={15}>
-							<Header as="h3" attached="top">
-								{val.text}
-							</Header>
-							<Segment attached>
-								<AppImage
-									src={urlPathwayImage({
-										comparisionType: val.value as TypeComparision,
-										...this.props
-									})}
-									alt={__headings__}
-								/>
-							</Segment>
+						<Grid.Column widescreen={10} computer={12} tablet={15}>
+							<Accordion fluid>
+								<Accordion.Title
+									active={
+										this.state.activeIndex === val.value
+									}
+									index={val.value as string}
+									onClick={(_, titleProps) =>
+										this.handleAccordianClick(titleProps)
+									}
+								>
+									<Segment>
+										<Header as="h3" attached="top">
+											<Label
+												/* 
+										// @ts-ignore */
+												color={val.color1}
+												empty
+												circular
+											/>{" "}
+											{val.text}{" "}
+											<Label
+												/* 
+										// @ts-ignore */
+												color={val.color2}
+												empty
+												circular
+											/>
+										</Header>
+									</Segment>
+								</Accordion.Title>
+								<Accordion.Content
+									active={
+										this.state.activeIndex === val.value
+									}
+								>
+									<Segment attached>
+										<AppImage
+											src={urlPathwayImage({
+												comparisionType: val.value as TypeComparision,
+												...this.props
+											})}
+											alt={__headings__}
+										/>
+									</Segment>
+								</Accordion.Content>
+							</Accordion>
 						</Grid.Column>
 					</Grid.Row>
 				))}
 				<Grid.Row centered>
-					<Grid.Column computer={12} tablet={15}>
+					<Grid.Column widescreen={10} computer={12} tablet={15}>
 						{this.props.options.length > 0 ? (
 							<PlotBar {...this.props} />
 						) : null}

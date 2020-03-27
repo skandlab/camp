@@ -1,14 +1,10 @@
 import React from "react";
 import { SearchMenu } from "./searchMenu";
 import { PathwayBrowseImages } from "./pathwayBrowseImages";
-import { DropdownItemProps } from "semantic-ui-react";
+import { DropdownItemProps, Grid, Dimmer, Loader } from "semantic-ui-react";
 import { handle_api_call } from "../../../utils/request_handler";
 import { urlMetadata, urlPathwayInfoData } from "../../../utils/api";
-import {
-	TypeInfoData,
-	ROUTE_ERROR,
-	TypeTumorLists
-} from "../../../utils/constants";
+import { TypeInfoData, ROUTE_ERROR } from "../../../utils/constants";
 import { browserHistory } from "../../../utils/browser_history";
 
 export interface SearchPageState {
@@ -16,7 +12,7 @@ export interface SearchPageState {
 	tumorOptions: DropdownItemProps[];
 	barplotOptions: TypeInfoData[];
 	is_fetching_data: boolean;
-	tumorType: TypeTumorLists;
+	tumorType: string;
 	pathwayId: string;
 }
 
@@ -29,7 +25,7 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 			tumorOptions: [],
 			barplotOptions: [],
 			is_fetching_data: false,
-			tumorType: "BRCA",
+			tumorType: "",
 			pathwayId: ""
 		};
 	}
@@ -45,7 +41,7 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 
 	call_backend_urlPathwayInfoData = (
 		pathwayId: string,
-		tumorType: TypeTumorLists
+		tumorType: string
 	) => {
 		this.setState({
 			is_fetching_data: true,
@@ -63,7 +59,8 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 	};
 
 	render() {
-		return (
+		return this.state.pathwayOptions.length > 0 &&
+			this.state.tumorOptions.length > 0 ? (
 			<>
 				<SearchMenu
 					{...this.state}
@@ -74,8 +71,14 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 						options={this.state.barplotOptions}
 						{...this.state}
 					/>
-				) : null}
+				) : (
+					<Grid.Row />
+				)}
 			</>
+		) : (
+			<Dimmer active page>
+				<Loader size="big" />
+			</Dimmer>
 		);
 	}
 }

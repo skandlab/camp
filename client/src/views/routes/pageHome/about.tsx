@@ -5,9 +5,9 @@ import { URL_IMAGE } from "../../../utils/constants";
 
 export const About = () => (
 	<Grid.Row centered>
-		<Grid.Column widescreen={12} computer={14} mobile={15}>
+		<Grid.Column widescreen={10} computer={14} mobile={15}>
 			<Segment padded="very">
-				<Header as="h1" textAlign="center">
+				<Header as="h2" textAlign="center">
 					Welcome to CaMP
 					<Header.Subheader>
 						Cancer Metabolic Pathway viewer

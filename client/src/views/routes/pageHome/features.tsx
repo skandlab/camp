@@ -1,16 +1,10 @@
 import React from "react";
-import { Grid, Divider, Header, Responsive } from "semantic-ui-react";
+import { Grid, Divider, Responsive } from "semantic-ui-react";
 import { ROUTE_PATHWAY_SEARCH, ROUTE_HEATMAP } from "../../../utils/constants";
 import { SegmentMessage } from "./__segmentMessage__";
 
 export const Features = () => (
 	<>
-		<Grid.Row centered>
-			<Grid.Column width="8" textAlign="center">
-				<Header as="h1">What we offer</Header>
-			</Grid.Column>
-		</Grid.Row>
-
 		<Grid.Row centered verticalAlign="middle">
 			<Responsive minWidth={1005}>
 				<Divider vertical>Or</Divider>
