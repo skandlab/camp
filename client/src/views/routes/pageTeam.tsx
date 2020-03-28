@@ -33,7 +33,7 @@ const Members: Props[] = [
 			"https://react.semantic-ui.com/images/avatar/large/matthew.png",
 		header: "Probhonjon Baruah",
 		subHeader: "Joined in 2019",
-		jobDescription: "Bioinformations Specialist",
+		jobDescription: "Bioinformatics Specialist",
 		email: "baruahp@gis.a-star.edu.sg"
 	},
 	{
