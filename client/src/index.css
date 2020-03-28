@@ -23,10 +23,6 @@ body {
 .row {
 	padding: 4em 0 4em 0 !important;
 }
-/* except menu bar */
-.menuRow {
-	padding-top: 1em !important;
-}
 @media only screen and (max-width: 992px) {
 	.row {
 		padding-top: 3em;
