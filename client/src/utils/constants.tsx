@@ -52,7 +52,7 @@ export const OPTIONS: DropdownItemProps[] = [
 		color2: "green"
 	},
 	{
-		text: "Cancer v/s CCLE",
+		text: "Cancer v/s Cell-line",
 		value: "cc",
 		color1: "red",
 		color2: "purple"
