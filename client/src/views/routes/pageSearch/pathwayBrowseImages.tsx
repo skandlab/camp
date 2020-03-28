@@ -79,6 +79,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 												circular
 											/>
 										</Header>
+										<small>click to expand</small>
 									</Segment>
 								</Accordion.Title>
 								<Accordion.Content
