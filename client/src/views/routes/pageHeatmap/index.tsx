@@ -19,7 +19,7 @@ import { browserHistory } from "../../../utils/browser_history";
 import { HeatMapPlot } from "./plot";
 import { HeatMapMenu } from "./menu";
 import { RouteComponentProps } from "react-router";
-import { ImageBarplot } from "./image_barplot";
+import { ImageBarplot } from "../../designSystem/image_barplot";
 import axios from "axios";
 import { GridColumn } from "../../designSystem/gridColumn";
 
@@ -62,6 +62,8 @@ export class HeatMapPage extends Component<Props, State> {
 		};
 	}
 
+	myRef = React.createRef<HTMLDivElement>();
+
 	componentDidMount() {
 		/*
 		 * get data for mapping genes to pathways
@@ -93,6 +95,12 @@ export class HeatMapPage extends Component<Props, State> {
 				currentPathwayId: this.props.match.params.pathwayId,
 				currentTumorType: this.props.match.params.tumorType
 			});
+		}
+	}
+
+	componentDidUpdate() {
+		if (this.myRef.current !== null) {
+			window.scrollTo(0, this.myRef.current.offsetTop);
 		}
 	}
 
@@ -181,14 +189,17 @@ export class HeatMapPage extends Component<Props, State> {
 					</GridColumn>
 				</Grid.Row>
 				{this.props.location.pathname !== ROUTE_HEATMAP && (
-					<ImageBarplot
-						comparisionType={
-							this.state.currentComparisionTypeOption
-								.value as string
-						}
-						pathwayId={this.state.currentPathwayId}
-						tumorType={this.state.currentTumorType}
-					/>
+					<>
+						<div ref={this.myRef} />
+						<ImageBarplot
+							comparisionType={
+								this.state.currentComparisionTypeOption
+									.value as string
+							}
+							pathwayId={this.state.currentPathwayId}
+							tumorType={this.state.currentTumorType}
+						/>
+					</>
 				)}
 			</>
 		) : (
