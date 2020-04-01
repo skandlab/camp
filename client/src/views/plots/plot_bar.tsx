@@ -6,11 +6,11 @@ import { TypeInfoData, BarplotColors } from "../../utils/constants";
 import { Segment, Dropdown } from "semantic-ui-react";
 
 interface Props {
-	options: TypeInfoData[];
+	barPlotData: TypeInfoData[];
 }
 
 export const PlotBar = (props: Props) => {
-	const [currentOption, updateCurrentOption] = useState(props.options[0]);
+	const [currentOption, updateCurrentOption] = useState(props.barPlotData[0]);
 
 	return (
 		<Segment>
@@ -19,11 +19,11 @@ export const PlotBar = (props: Props) => {
 				<Dropdown
 					inline
 					icon="sort amount up"
-					options={props.options}
+					options={props.barPlotData}
 					value={currentOption.value}
 					onChange={(_, { value }) =>
 						updateCurrentOption(
-							props.options.filter(
+							props.barPlotData.filter(
 								_option => _option.value === value
 							)[0]
 						)

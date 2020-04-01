@@ -5,14 +5,11 @@ import {
 	Header,
 	Label,
 	Accordion,
-	AccordionTitleProps
+	AccordionTitleProps,
+	DropdownItemProps
 } from "semantic-ui-react";
 
-import {
-	TypeInfoData,
-	OPTIONS,
-	TypeComparision
-} from "../../../utils/constants";
+import { TypeInfoData, TypeComparision } from "../../../utils/constants";
 
 import { urlPathwayImage } from "../../../utils/api";
 import { AppImage } from "../../designSystem/image";
@@ -22,7 +19,8 @@ import { GridColumn } from "../../designSystem/gridColumn";
 interface Props {
 	tumorType: string;
 	pathwayId: string;
-	options: TypeInfoData[];
+	barPlotData: TypeInfoData[];
+	imageData: DropdownItemProps[];
 }
 
 interface State {
@@ -48,7 +46,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 		let __headings__ = "";
 		return (
 			<>
-				{OPTIONS.map(val => (
+				{this.props.imageData.map(val => (
 					<Grid.Row centered key={val.value as string}>
 						<GridColumn>
 							<Accordion fluid>
@@ -103,7 +101,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 				))}
 				<Grid.Row centered>
 					<GridColumn>
-						{this.props.options.length > 0 ? (
+						{this.props.barPlotData.length > 0 ? (
 							<PlotBar {...this.props} />
 						) : null}
 					</GridColumn>

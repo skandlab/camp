@@ -4,7 +4,7 @@ import { PathwayBrowseImages } from "./pathwayBrowseImages";
 import { DropdownItemProps, Grid, Dimmer, Loader } from "semantic-ui-react";
 import { handle_api_call } from "../../../utils/request_handler";
 import { urlMetadata, urlPathwayInfoData } from "../../../utils/api";
-import { TypeInfoData, ROUTE_ERROR } from "../../../utils/constants";
+import { TypeInfoData, ROUTE_ERROR, OPTIONS } from "../../../utils/constants";
 import { browserHistory } from "../../../utils/browser_history";
 
 export interface SearchPageState {
@@ -68,7 +68,8 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 				/>
 				{this.state.barplotOptions.length > 0 ? (
 					<PathwayBrowseImages
-						options={this.state.barplotOptions}
+						imageData={OPTIONS}
+						barPlotData={this.state.barplotOptions}
 						{...this.state}
 					/>
 				) : (
