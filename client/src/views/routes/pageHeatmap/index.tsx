@@ -189,21 +189,17 @@ export class HeatMapPage extends Component<Props, State> {
 					</GridColumn>
 				</Grid.Row>
 				{this.props.location.pathname !== ROUTE_HEATMAP && (
-					<Grid.Row centered>
-						<GridColumn>
-							<>
-								<div ref={this.myRef} />
-								<ImageBarplot
-									comparisionType={
-										this.state.currentComparisionTypeOption
-											.value as string
-									}
-									pathwayId={this.state.currentPathwayId}
-									tumorType={this.state.currentTumorType}
-								/>
-							</>
-						</GridColumn>
-					</Grid.Row>
+					<>
+						<div ref={this.myRef} />
+						<ImageBarplot
+							comparisionType={
+								this.state.currentComparisionTypeOption
+									.value as string
+							}
+							pathwayId={this.state.currentPathwayId}
+							tumorType={this.state.currentTumorType}
+						/>
+					</>
 				)}
 			</>
 		) : (

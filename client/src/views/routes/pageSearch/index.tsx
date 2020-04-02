@@ -72,15 +72,11 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 					</GridColumn>
 				</Grid.Row>
 				{this.state.barplotOptions.length > 0 && (
-					<Grid.Row centered>
-						<GridColumn>
-							<PathwayBrowseImages
-								imageData={OPTIONS}
-								barPlotData={this.state.barplotOptions}
-								{...this.state}
-							/>
-						</GridColumn>
-					</Grid.Row>
+					<PathwayBrowseImages
+						imageData={OPTIONS}
+						barPlotData={this.state.barplotOptions}
+						{...this.state}
+					/>
 				)}
 			</>
 		) : (
