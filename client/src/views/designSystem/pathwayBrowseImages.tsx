@@ -32,7 +32,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 		super(props);
 
 		this.state = {
-			activeIndex: ""
+			activeIndex: this.props.imageData[0].value as string
 		};
 	}
 
@@ -47,57 +47,49 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 		return (
 			<>
 				{this.props.imageData.map(val => (
-					<Grid.Row centered key={val.value as string}>
-						<GridColumn>
-							<Accordion fluid>
-								<Accordion.Title
-									active={
-										this.state.activeIndex === val.value
-									}
-									index={val.value as string}
-									onClick={(_, titleProps) =>
-										this.handleAccordianClick(titleProps)
-									}
-								>
-									<Segment>
-										<Header as="h3" attached="top">
-											<Label
-												/* 
+					<Accordion fluid key={val.value as string}>
+						<Accordion.Title
+							active={this.state.activeIndex === val.value}
+							index={val.value as string}
+							onClick={(_, titleProps) =>
+								this.handleAccordianClick(titleProps)
+							}
+						>
+							<Segment>
+								<Header as="h3" attached="top">
+									<Label
+										/* 
 										// @ts-ignore */
-												color={val.color1}
-												empty
-												circular
-											/>{" "}
-											{val.text}{" "}
-											<Label
-												/* 
+										color={val.color1}
+										empty
+										circular
+									/>{" "}
+									{val.text}
+									<Label
+										/* 
 										// @ts-ignore */
-												color={val.color2}
-												empty
-												circular
-											/>
-										</Header>
-										<small>click to expand</small>
-									</Segment>
-								</Accordion.Title>
-								<Accordion.Content
-									active={
-										this.state.activeIndex === val.value
-									}
-								>
-									<Segment attached>
-										<AppImage
-											src={urlPathwayImage({
-												comparisionType: val.value as TypeComparision,
-												...this.props
-											})}
-											alt={__headings__}
-										/>
-									</Segment>
-								</Accordion.Content>
-							</Accordion>
-						</GridColumn>
-					</Grid.Row>
+										color={val.color2}
+										empty
+										circular
+									/>
+								</Header>
+								<small>click to expand</small>
+							</Segment>
+						</Accordion.Title>
+						<Accordion.Content
+							active={this.state.activeIndex === val.value}
+						>
+							<Segment attached>
+								<AppImage
+									src={urlPathwayImage({
+										comparisionType: val.value as TypeComparision,
+										...this.props
+									})}
+									alt={__headings__}
+								/>
+							</Segment>
+						</Accordion.Content>
+					</Accordion>
 				))}
 				<Grid.Row centered>
 					<GridColumn>
