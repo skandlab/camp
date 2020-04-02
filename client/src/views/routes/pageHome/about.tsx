@@ -1,8 +1,8 @@
 import React from "react";
 import { Grid, Segment, Header } from "semantic-ui-react";
-import { AppImage } from "../../designSystem/image";
+import { AppImage } from "../../styled/image";
 import { URL_IMAGE } from "../../../utils/constants";
-import { GridColumn } from "../../designSystem/gridColumn";
+import { GridColumn } from "../../styled/gridColumn";
 
 export const About = () => (
 	<Grid.Row centered>

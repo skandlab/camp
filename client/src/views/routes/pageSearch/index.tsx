@@ -1,11 +1,11 @@
 import React from "react";
 import { SearchMenu } from "./searchMenu";
-import { PathwayBrowseImages } from "../../designSystem/pathwayBrowseImages";
+import { PathwayBrowseImages } from "../../styled/pathwayBrowseImages";
 import { DropdownItemProps, Grid, Dimmer, Loader } from "semantic-ui-react";
 import { urlMetadata, urlPathwayInfoData } from "../../../utils/api";
 import { TypeInfoData, ROUTE_ERROR, OPTIONS } from "../../../utils/constants";
 import { browserHistory } from "../../../utils/browser_history";
-import { GridColumn } from "../../designSystem/gridColumn";
+import { GridColumn } from "../../styled/gridColumn";
 
 import axios from "axios";
 

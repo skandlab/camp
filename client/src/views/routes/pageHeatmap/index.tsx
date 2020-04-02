@@ -20,7 +20,7 @@ import { HeatMapMenu } from "./menu";
 import { RouteComponentProps } from "react-router";
 import { ImageBarplot } from "./image_barplot";
 import axios from "axios";
-import { GridColumn } from "../../designSystem/gridColumn";
+import { GridColumn } from "../../styled/gridColumn";
 
 interface Props extends RouteComponentProps<TypeRouterProps> {}
 

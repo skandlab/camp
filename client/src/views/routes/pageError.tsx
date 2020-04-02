@@ -1,7 +1,7 @@
 import React from "react";
 import { Grid, Header, Icon, Button } from "semantic-ui-react";
 import { browserHistory } from "../../utils/browser_history";
-import { GridColumn } from "../designSystem/gridColumn";
+import { GridColumn } from "../styled/gridColumn";
 
 export const ErrorPage = () => (
 	<Grid.Row className="errorpage" centered>

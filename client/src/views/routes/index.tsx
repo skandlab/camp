@@ -4,7 +4,7 @@ import { Router, Switch, Route, Redirect } from "react-router-dom";
 
 import { Home } from "./pageHome";
 import { ErrorPage } from "./pageError";
-import { Navbar } from "../designSystem/navbar";
+import { Navbar } from "../styled/navbar";
 
 import {
 	ROUTE_HOME,

@@ -4,7 +4,7 @@ import { TypeInfoData, OPTIONS, ROUTE_ERROR } from "../../../utils/constants";
 
 import { urlPathwayCompareInfoData } from "../../../utils/api";
 import { browserHistory } from "../../../utils/browser_history";
-import { PathwayBrowseImages } from "../../designSystem/pathwayBrowseImages";
+import { PathwayBrowseImages } from "../../styled/pathwayBrowseImages";
 
 import axios from "axios";
 

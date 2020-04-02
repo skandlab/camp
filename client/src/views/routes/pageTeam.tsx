@@ -1,6 +1,6 @@
 import React from "react";
 import { Grid, Card, Image, Icon } from "semantic-ui-react";
-import { GridColumn } from "../designSystem/gridColumn";
+import { GridColumn } from "../styled/gridColumn";
 
 interface Props {
 	imageUrl: string;
