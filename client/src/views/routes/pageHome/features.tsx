@@ -18,9 +18,9 @@ export const Features = () => (
 				<p>
 					For a single pathway and tumor type, view{" "}
 					<q>
-						log<sub>2</sub> fold change
+						log<sub>2</sub> fold change data
 					</q>{" "}
-					as well as metabolic pathway across :-
+					as well as metabolic pathway images across :-
 				</p>
 			</SegmentMessage>
 			<Grid.Column only="computer" />
@@ -34,9 +34,12 @@ export const Features = () => (
 				<p>
 					A heatmap of{" "}
 					<q>
-						log<sub>2</sub> fold change
+						log<sub>2</sub> fold change data
 					</q>{" "}
 					across tumors and pathways. Heatmaps are available for :-
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 				</p>
 			</SegmentMessage>
 		</Grid.Row>
