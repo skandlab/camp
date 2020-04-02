@@ -25,7 +25,7 @@ interface Props {
 export const HeatMapMenu = (props: Props) => (
 	<Segment padded="very">
 		<Header as="h3">
-			<Icon name="th" />
+			<Icon name="search" />
 			Compare fold change across pathways
 		</Header>
 		<Form>

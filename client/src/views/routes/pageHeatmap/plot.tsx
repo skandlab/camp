@@ -1,5 +1,5 @@
 import React from "react";
-import { Segment, DropdownItemProps } from "semantic-ui-react";
+import { Segment, DropdownItemProps, Header, Icon } from "semantic-ui-react";
 import { HeatMap } from "../../plots/plot_heatmap";
 import { TypeComparisionData } from "../../../utils/constants";
 import { MappingPathwayGene } from "./index";
@@ -32,7 +32,16 @@ const filter_data = (props: Props) =>
 		: props.data_heatmap;
 
 export const HeatMapPlot = (props: Props) => (
-	<Segment attached="bottom">
+	<Segment padded="very">
+		<Header as="h3">
+			<Icon name="th" />
+			<Header.Content>
+				Heatmap of log<sub>2</sub> fold change
+				<Header.Subheader>
+					click on a square to view pathway
+				</Header.Subheader>
+			</Header.Content>
+		</Header>
 		<HeatMap {...filter_data(props)} {...props} />
 	</Segment>
 );

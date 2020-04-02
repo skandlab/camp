@@ -10,10 +10,6 @@
 		},
 		"layout": {
 			"width": 1024,
-			"title": {
-				"text": "heatmap of log<sub>2</sub> fold change<br> <sup>click on a square to view pathway</sup>",
-				"y": 0.97
-			},
 			"yaxis": {
 				"automargin": true,
 				"autorange": "reversed"
@@ -25,7 +21,7 @@
 				"l": 50,
 				"r": 50,
 				"b": 20,
-				"t": 120,
+				"t": 80,
 				"pad": 4
 			}
 		},
