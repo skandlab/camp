@@ -1,7 +1,6 @@
 import React, { Component } from "react";
 import { DropdownItemProps, Grid, Loader, Dimmer } from "semantic-ui-react";
 
-import { handle_api_call } from "../../../utils/request_handler";
 import {
 	urlComparisionData,
 	urlPathwayGene,
@@ -116,7 +115,7 @@ export class HeatMapPage extends Component<Props, State> {
 			},
 			() => {
 				this.setState({ is_fetching_data_comparision: true });
-				handle_api_call(
+				axios(
 					urlComparisionData(
 						this.state.currentComparisionTypeOption.value as string
 					)

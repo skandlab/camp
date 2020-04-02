@@ -2,11 +2,12 @@ import React from "react";
 import { SearchMenu } from "./searchMenu";
 import { PathwayBrowseImages } from "../../designSystem/pathwayBrowseImages";
 import { DropdownItemProps, Grid, Dimmer, Loader } from "semantic-ui-react";
-import { handle_api_call } from "../../../utils/request_handler";
 import { urlMetadata, urlPathwayInfoData } from "../../../utils/api";
 import { TypeInfoData, ROUTE_ERROR, OPTIONS } from "../../../utils/constants";
 import { browserHistory } from "../../../utils/browser_history";
 import { GridColumn } from "../../designSystem/gridColumn";
+
+import axios from "axios";
 
 export interface SearchPageState {
 	pathwayOptions: DropdownItemProps[];
@@ -32,7 +33,7 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 	}
 
 	componentDidMount() {
-		handle_api_call(urlMetadata()).then(response =>
+		axios(urlMetadata()).then(response =>
 			this.setState({
 				pathwayOptions: response.data["pathways"],
 				tumorOptions: response.data["tumors"]
@@ -49,7 +50,7 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 			tumorType: tumorType,
 			pathwayId: pathwayId
 		});
-		handle_api_call(urlPathwayInfoData(pathwayId, tumorType))
+		axios(urlPathwayInfoData(pathwayId, tumorType))
 			.then(response =>
 				this.setState({
 					barplotOptions: response.data
