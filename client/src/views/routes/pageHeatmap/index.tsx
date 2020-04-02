@@ -19,7 +19,7 @@ import { browserHistory } from "../../../utils/browser_history";
 import { HeatMapPlot } from "./plot";
 import { HeatMapMenu } from "./menu";
 import { RouteComponentProps } from "react-router";
-import { ImageBarplot } from "../../designSystem/image_barplot";
+import { ImageBarplot } from "./image_barplot";
 import axios from "axios";
 import { GridColumn } from "../../designSystem/gridColumn";
 
@@ -189,17 +189,21 @@ export class HeatMapPage extends Component<Props, State> {
 					</GridColumn>
 				</Grid.Row>
 				{this.props.location.pathname !== ROUTE_HEATMAP && (
-					<>
-						<div ref={this.myRef} />
-						<ImageBarplot
-							comparisionType={
-								this.state.currentComparisionTypeOption
-									.value as string
-							}
-							pathwayId={this.state.currentPathwayId}
-							tumorType={this.state.currentTumorType}
-						/>
-					</>
+					<Grid.Row centered>
+						<GridColumn>
+							<>
+								<div ref={this.myRef} />
+								<ImageBarplot
+									comparisionType={
+										this.state.currentComparisionTypeOption
+											.value as string
+									}
+									pathwayId={this.state.currentPathwayId}
+									tumorType={this.state.currentTumorType}
+								/>
+							</>
+						</GridColumn>
+					</Grid.Row>
 				)}
 			</>
 		) : (

@@ -1,13 +1,13 @@
 import React from "react";
 import { Grid } from "semantic-ui-react";
-import { handle_api_call } from "../../utils/request_handler";
+import { handle_api_call } from "../../../utils/request_handler";
 
-import { TypeInfoData, OPTIONS, ROUTE_ERROR } from "../../utils/constants";
+import { TypeInfoData, OPTIONS, ROUTE_ERROR } from "../../../utils/constants";
 
-import { urlPathwayCompareInfoData } from "../../utils/api";
-import { browserHistory } from "../../utils/browser_history";
-import { GridColumn } from "./gridColumn";
-import { PathwayBrowseImages } from "./pathwayBrowseImages";
+import { urlPathwayCompareInfoData } from "../../../utils/api";
+import { browserHistory } from "../../../utils/browser_history";
+import { GridColumn } from "../../designSystem/gridColumn";
+import { PathwayBrowseImages } from "../../designSystem/pathwayBrowseImages";
 
 interface Props {
 	comparisionType: string;
@@ -40,17 +40,13 @@ export class ImageBarplot extends React.Component<Props, State> {
 
 	render() {
 		return (
-			<Grid.Row centered>
-				<GridColumn>
-					<PathwayBrowseImages
-						imageData={OPTIONS.filter(
-							val => val.value === this.props.comparisionType
-						)}
-						{...this.state}
-						{...this.props}
-					/>
-				</GridColumn>
-			</Grid.Row>
+			<PathwayBrowseImages
+				imageData={OPTIONS.filter(
+					val => val.value === this.props.comparisionType
+				)}
+				{...this.state}
+				{...this.props}
+			/>
 		);
 	}
 }

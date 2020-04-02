@@ -24,54 +24,47 @@ export const SearchMenu = (props: Props) => {
 	);
 
 	return (
-		<Grid.Row centered>
-			<GridColumn>
-				<Segment padded="very">
-					<Header as="h3">
-						<Icon name="search" />
-						Browse information about a single pathway
-					</Header>
-					<Form>
-						<Form.Field>
-							<label>Select pathway</label>
-							<Dropdown
-								fluid
-								search
-								selection
-								options={props.pathwayOptions}
-								onChange={(_, { value }) =>
-									updatePathway(value as string)
-								}
-							/>
-						</Form.Field>
-						<Form.Field>
-							<label>Select tumor type</label>
-							<Dropdown
-								fluid
-								selection
-								options={props.tumorOptions}
-								onChange={(_, { value }) =>
-									updateTumor(value as string)
-								}
-							/>
-						</Form.Field>
-						<Form.Field>
-							<Button
-								color="green"
-								loading={props.is_fetching_data}
-								onClick={() =>
-									props.call_backend(
-										currentPathway,
-										currentTumor
-									)
-								}
-							>
-								Get the information
-							</Button>
-						</Form.Field>
-					</Form>
-				</Segment>
-			</GridColumn>
-		</Grid.Row>
+		<Segment padded="very">
+			<Header as="h3">
+				<Icon name="search" />
+				Browse information about a single pathway
+			</Header>
+			<Form>
+				<Form.Field>
+					<label>Select pathway</label>
+					<Dropdown
+						fluid
+						search
+						selection
+						options={props.pathwayOptions}
+						onChange={(_, { value }) =>
+							updatePathway(value as string)
+						}
+					/>
+				</Form.Field>
+				<Form.Field>
+					<label>Select tumor type</label>
+					<Dropdown
+						fluid
+						selection
+						options={props.tumorOptions}
+						onChange={(_, { value }) =>
+							updateTumor(value as string)
+						}
+					/>
+				</Form.Field>
+				<Form.Field>
+					<Button
+						color="green"
+						loading={props.is_fetching_data}
+						onClick={() =>
+							props.call_backend(currentPathway, currentTumor)
+						}
+					>
+						Get the information
+					</Button>
+				</Form.Field>
+			</Form>
+		</Segment>
 	);
 };

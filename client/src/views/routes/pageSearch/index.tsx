@@ -6,6 +6,7 @@ import { handle_api_call } from "../../../utils/request_handler";
 import { urlMetadata, urlPathwayInfoData } from "../../../utils/api";
 import { TypeInfoData, ROUTE_ERROR, OPTIONS } from "../../../utils/constants";
 import { browserHistory } from "../../../utils/browser_history";
+import { GridColumn } from "../../designSystem/gridColumn";
 
 export interface SearchPageState {
 	pathwayOptions: DropdownItemProps[];
@@ -62,18 +63,24 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 		return this.state.pathwayOptions.length > 0 &&
 			this.state.tumorOptions.length > 0 ? (
 			<>
-				<SearchMenu
-					{...this.state}
-					call_backend={this.call_backend_urlPathwayInfoData}
-				/>
-				{this.state.barplotOptions.length > 0 ? (
-					<PathwayBrowseImages
-						imageData={OPTIONS}
-						barPlotData={this.state.barplotOptions}
-						{...this.state}
-					/>
-				) : (
-					<Grid.Row />
+				<Grid.Row centered>
+					<GridColumn>
+						<SearchMenu
+							{...this.state}
+							call_backend={this.call_backend_urlPathwayInfoData}
+						/>
+					</GridColumn>
+				</Grid.Row>
+				{this.state.barplotOptions.length > 0 && (
+					<Grid.Row centered>
+						<GridColumn>
+							<PathwayBrowseImages
+								imageData={OPTIONS}
+								barPlotData={this.state.barplotOptions}
+								{...this.state}
+							/>
+						</GridColumn>
+					</Grid.Row>
 				)}
 			</>
 		) : (
