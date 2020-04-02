@@ -76,6 +76,13 @@ body {
 .ui.vertical.divider {
 	height: 35% !important;
 }
+.ui.centered.cards {
+	justify-content: space-evenly !important;
+}
+.ui.cards:after,
+.ui.card:after {
+	content: unset !important;
+}
 
 /*
 * general element changes
