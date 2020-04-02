@@ -1,6 +1,6 @@
 import React from "react";
 import { SearchMenu } from "./searchMenu";
-import { PathwayBrowseImages } from "./pathwayBrowseImages";
+import { PathwayBrowseImages } from "../../designSystem/pathwayBrowseImages";
 import { DropdownItemProps, Grid, Dimmer, Loader } from "semantic-ui-react";
 import { handle_api_call } from "../../../utils/request_handler";
 import { urlMetadata, urlPathwayInfoData } from "../../../utils/api";

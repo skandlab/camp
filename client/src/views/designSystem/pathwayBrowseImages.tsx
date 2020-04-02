@@ -9,12 +9,12 @@ import {
 	DropdownItemProps
 } from "semantic-ui-react";
 
-import { TypeInfoData, TypeComparision } from "../../../utils/constants";
+import { TypeInfoData, TypeComparision } from "../../utils/constants";
 
-import { urlPathwayImage } from "../../../utils/api";
-import { AppImage } from "../../designSystem/image";
-import { PlotBar } from "../../plots/plot_bar";
-import { GridColumn } from "../../designSystem/gridColumn";
+import { urlPathwayImage } from "../../utils/api";
+import { AppImage } from "./image";
+import { PlotBar } from "../plots/plot_bar";
+import { GridColumn } from "./gridColumn";
 
 interface Props {
 	tumorType: string;

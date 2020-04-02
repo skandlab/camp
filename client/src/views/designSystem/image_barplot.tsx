@@ -7,7 +7,7 @@ import { TypeInfoData, OPTIONS, ROUTE_ERROR } from "../../utils/constants";
 import { urlPathwayCompareInfoData } from "../../utils/api";
 import { browserHistory } from "../../utils/browser_history";
 import { GridColumn } from "./gridColumn";
-import { PathwayBrowseImages } from "../routes/pageSearch/pathwayBrowseImages";
+import { PathwayBrowseImages } from "./pathwayBrowseImages";
 
 interface Props {
 	comparisionType: string;
