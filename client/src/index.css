@@ -41,6 +41,9 @@ body {
 	overflow-y: hidden;
 	border-radius: 10px;
 }
+.menuRow {
+	padding: 2em 0 2em 0 !important;
+}
 
 /*
 * minor customization to elements
