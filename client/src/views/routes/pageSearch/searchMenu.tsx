@@ -2,14 +2,12 @@ import React, { useState } from "react";
 import {
 	Form,
 	Dropdown,
-	Grid,
 	Button,
 	Segment,
 	Icon,
 	Header
 } from "semantic-ui-react";
 import { SearchPageState } from ".";
-import { GridColumn } from "../../designSystem/gridColumn";
 
 interface Props extends SearchPageState {
 	call_backend: (pathwayId: string, tumorType: string) => void;
