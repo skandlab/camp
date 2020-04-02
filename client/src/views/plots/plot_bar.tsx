@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import Plot from "react-plotlyjs-ts";
 
-import { bar } from "../../utils/plot.json";
+import { bar } from "./plot.json";
 import { TypeInfoData, BarplotColors } from "../../utils/constants";
 import { Segment, Dropdown } from "semantic-ui-react";
 

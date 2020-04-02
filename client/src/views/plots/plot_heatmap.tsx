@@ -2,7 +2,7 @@ import React from "react";
 import { DropdownItemProps } from "semantic-ui-react";
 import Plot from "react-plotlyjs-ts";
 
-import { heatmap } from "../../utils/plot.json";
+import { heatmap } from "./plot.json";
 import { TypeComparisionData, ColorScale } from "../../utils/constants";
 
 interface Props extends TypeComparisionData {
