@@ -41,18 +41,21 @@ export const ROUTE_PATHWAY_SEARCH = URL_ROUTE_PREFIX + "/search";
 export const OPTIONS: DropdownItemProps[] = [
 	{
 		text: "Cancer v/s Stroma",
+		arrtext: ["Cancer", "v/s", "Stroma"],
 		value: "cs",
 		color1: "red",
 		color2: "blue"
 	},
 	{
 		text: "Cancer v/s Normal",
+		arrtext: ["Cancer", "v/s", "Normal"],
 		value: "cn",
 		color1: "red",
 		color2: "green"
 	},
 	{
 		text: "Cancer v/s Cell-line",
+		arrtext: ["Cancer", "v/s", "Cell-line"],
 		value: "cc",
 		color1: "red",
 		color2: "purple"

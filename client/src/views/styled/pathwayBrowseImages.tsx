@@ -43,13 +43,12 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 	};
 
 	render() {
-		let __headings__ = "";
 		return (
 			<>
 				{this.props.imageData.map(val => (
-					<Grid.Row centered>
+					<Grid.Row centered key={val.value as string}>
 						<GridColumn>
-							<Accordion fluid key={val.value as string}>
+							<Accordion fluid>
 								<Accordion.Title
 									active={
 										this.state.activeIndex === val.value
@@ -61,21 +60,13 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 								>
 									<Segment>
 										<Header as="h3" attached="top">
-											<Label
-												/* 
-										// @ts-ignore */
-												color={val.color1}
-												empty
-												circular
-											/>{" "}
-											{val.text}
-											<Label
-												/* 
-										// @ts-ignore */
-												color={val.color2}
-												empty
-												circular
-											/>
+											<Label color={val.color1}>
+												{val.arrtext[0]}
+											</Label>{" "}
+											{val.arrtext[1]}
+											<Label color={val.color2}>
+												{val.arrtext[2]}
+											</Label>
 										</Header>
 										<small>click to expand</small>
 									</Segment>
@@ -91,7 +82,14 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 												comparisionType: val.value as TypeComparision,
 												...this.props
 											})}
-											alt={__headings__}
+											alt={
+												"comparision type: " +
+												val.text +
+												", tumor type: " +
+												this.props.tumorType +
+												", pathwayId: " +
+												this.props.pathwayId
+											}
 										/>
 									</Segment>
 								</Accordion.Content>
