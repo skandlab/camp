@@ -1,6 +1,7 @@
 import React from "react";
 import { Grid, Card, Image, Icon } from "semantic-ui-react";
 import { GridColumn } from "../styled/gridColumn";
+import { Members } from "../../utils/constants";
 
 interface Props {
 	imageUrl: string;
@@ -26,32 +27,6 @@ const MemberInfo = (props: Props) => (
 		</Card.Content>
 	</Card>
 );
-
-const Members: Props[] = [
-	{
-		imageUrl:
-			"https://react.semantic-ui.com/images/avatar/large/matthew.png",
-		header: "Probhonjon Baruah",
-		subHeader: "Joined in 2019",
-		jobDescription: "Bioinformatics Specialist",
-		email: "baruahp@gis.a-star.edu.sg"
-	},
-	{
-		imageUrl: "https://react.semantic-ui.com/images/avatar/large/molly.png",
-		header: "Neha Rohatgi",
-		subHeader: "Joined in 2017",
-		jobDescription: "Post-Doc",
-		email: "rohatgin@gis.a-star.edu.sg"
-	},
-	{
-		imageUrl:
-			"https://react.semantic-ui.com/images/avatar/large/daniel.jpg",
-		header: "Anders Skanderup",
-		subHeader: "Joined in 2015",
-		jobDescription: "Principal Investigator",
-		email: "skanderupamj@gis.a-star.edu.sg"
-	}
-];
 
 export const PageTeam = () => (
 	<Grid.Row centered>
