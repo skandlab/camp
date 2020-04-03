@@ -3,11 +3,10 @@
 @font-face {
 	font-family: "Noto Sans SC";
 	src: local("Noto Sans SC"),
-		url(./assets/fontsT/noto-sans-sc-v11-latin-regular.woff2)
-			format("woff2"),
-		url(./assets/fontsT/noto-sans-sc-v11-latin-regular.woff) format("woff"),
-		url(./assets/fontsT/noto-sans-sc-v11-latin-regular.svg) format("svg"),
-		url(./assets/fontsT/noto-sans-sc-v11-latin-regular.eot) format("eot");
+		url(./assets/fonts/noto-sans-sc-v11-latin-regular.woff2) format("woff2"),
+		url(./assets/fonts/noto-sans-sc-v11-latin-regular.woff) format("woff"),
+		url(./assets/fonts/noto-sans-sc-v11-latin-regular.svg) format("svg"),
+		url(./assets/fonts/noto-sans-sc-v11-latin-regular.eot) format("eot");
 }
 
 html,
