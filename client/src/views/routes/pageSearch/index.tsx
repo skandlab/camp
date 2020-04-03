@@ -33,12 +33,14 @@ export class SearchPage extends React.Component<{}, SearchPageState> {
 	}
 
 	componentDidMount() {
-		axios(urlMetadata()).then(response =>
-			this.setState({
-				pathwayOptions: response.data["pathways"],
-				tumorOptions: response.data["tumors"]
-			})
-		);
+		axios(urlMetadata())
+			.then(response =>
+				this.setState({
+					pathwayOptions: response.data["pathways"],
+					tumorOptions: response.data["tumors"]
+				})
+			)
+			.catch(_ => browserHistory.push(ROUTE_ERROR));
 	}
 
 	call_backend_urlPathwayInfoData = (
