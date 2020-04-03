@@ -45,3 +45,7 @@ cd camp
 docker-compose build
 docker-compose up -d
 ```
+
+#### additional info
+
+-   download fonts from https://google-webfonts-helper.herokuapp.com/fonts/noto-sans-sc?subsets=latin
