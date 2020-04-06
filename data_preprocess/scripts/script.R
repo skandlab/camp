@@ -1,7 +1,6 @@
 library(reshape2)
 library(pathview)
 library(KEGGREST)
-library(RColorBrewer)
 library(rjson)
 
 
@@ -12,7 +11,9 @@ json_data <- fromJSON(file=JSON_PATH)
 ExprMetabolic = read.table(file = DATA_PATH, sep = ',', header = TRUE, stringsAsFactors = FALSE)
 
 
-cols=brewer.pal(9,'RdBu')
+cols = list(cs=c("#B2182B", "#FFFFFF", "#214FAC"),
+            cn=c("#B2182B", "#FFFFFF", "#33A02C"),
+            cc=c("#B2182B", "#FFFFFF", "#4D2055"))
 data(gene.idtype.list)
 data(gene.idtype.bods)
 
@@ -30,7 +31,7 @@ ExprMetabolic = ExprMetabolic[!duplicated(ExprMetabolic),]
 
 
 for (tumor in json_data$columns) {
-    for (pathway in c("00514")) {
+    for (pathway in json_data$kegg_id) {
             for (type in c("cs", "cn", "cc")) {
                 temp = ExprMetabolic[which(ExprMetabolic$cancer_type == tumor),]
                 temp = temp[!duplicated(temp),]
@@ -39,7 +40,7 @@ for (tumor in json_data$columns) {
                 temp$gene = NULL
                 to_plot = as.matrix(temp)
                 pv.out <- pathview(gene.data = to_plot[,type], pathway.id = pathway, species = "hsa", gene.idtype = "SYMBOL", out.suffix = paste(type, tumor, sep="_"),  
-                    kegg.native = T, expand.node = F, split.group = F, same.layer = F, limit = 2, node.sum = "median", low = cols[9],mid = cols[5],high = cols[1])
+                    kegg.native = T, expand.node = F, split.group = F, same.layer = F, limit = 2, node.sum = "median", low = cols[[type]][1], mid = cols[[type]][2], high = cols[[type]][3])
             }
         }
     }
