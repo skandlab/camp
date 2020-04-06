@@ -4,23 +4,25 @@ import { DropdownItemProps, Grid, Loader, Dimmer } from "semantic-ui-react";
 import {
 	urlComparisionData,
 	urlPathwayGene,
-	routeInfo
+	routeInfo,
+	urlPathwayCompareInfoData
 } from "../../../utils/api";
 import {
 	TypeComparisionData,
 	OPTIONS,
 	ROUTE_ERROR,
 	TypeRouterProps,
-	ROUTE_HEATMAP
+	ROUTE_HEATMAP,
+	TypeInfoData
 } from "../../../utils/constants";
 
 import { browserHistory } from "../../../utils/browser_history";
 import { HeatMapPlot } from "./plot";
 import { HeatMapMenu } from "./menu";
 import { RouteComponentProps } from "react-router";
-import { ImageBarplot } from "./image_barplot";
 import axios from "axios";
 import { GridColumn } from "../../styled/gridColumn";
+import { PathwayBrowseImages } from "../../styled/pathwayBrowseImages";
 
 interface Props extends RouteComponentProps<TypeRouterProps> {}
 
@@ -29,14 +31,33 @@ export interface MappingPathwayGene extends DropdownItemProps {
 }
 
 interface State {
-	is_fetching_data_comparision: boolean;
-	to_filter_genes: boolean;
-	data_heatmap: TypeComparisionData;
+	/* required for intial render */
+	/*
+	for menu
+	*/
 	data_mapGenePathway: MappingPathwayGene[];
 	currentComparisionTypeOption: DropdownItemProps;
 	currentGeneOption: MappingPathwayGene;
+	to_filter_genes: boolean;
+
+	/*
+	for heatmap
+	*/
+	is_fetching_data_comparision: boolean;
+	data_heatmap: TypeComparisionData;
+
+	/* on heatmap click */
+	/*
+	for image
+	*/
 	currentPathwayId: string;
 	currentTumorType: string;
+	loadingHeatmap: boolean;
+
+	/*
+	for barplot
+	*/
+	data_barplot: TypeInfoData[];
 }
 
 export class HeatMapPage extends Component<Props, State> {
@@ -57,15 +78,21 @@ export class HeatMapPage extends Component<Props, State> {
 			currentComparisionTypeOption: OPTIONS[0],
 			currentGeneOption: { text: "", value: "", data: [] },
 			currentPathwayId: "",
-			currentTumorType: ""
+			currentTumorType: "",
+			data_barplot: [],
+			loadingHeatmap: false
 		};
 	}
 
+	/*
+	 * get data for mapping genes to pathways
+	 * get heatmap data for each comparision type
+	 * update default filtergene to first data in response
+	 *
+	 * if url is with params, override default values
+	 */
 	componentDidMount() {
-		/*
-		 * get data for mapping genes to pathways
-		 * get heatmap data for each comparision type
-		 */
+		// get data
 		axios
 			.all([
 				axios.request(urlPathwayGene()),
@@ -78,8 +105,8 @@ export class HeatMapPage extends Component<Props, State> {
 			.then(resp => {
 				this.setState({
 					data_mapGenePathway: resp[0].data,
-					currentGeneOption: resp[0].data[0],
-					data_heatmap: resp[1].data
+					data_heatmap: resp[1].data,
+					currentGeneOption: resp[0].data[0]
 				});
 			})
 			.catch(_ => browserHistory.push(ROUTE_ERROR));
@@ -96,7 +123,10 @@ export class HeatMapPage extends Component<Props, State> {
 	}
 
 	/**
-	 * update the current `comparision` type
+	 * update the current `comparision` type changes
+	 *
+	 * update current `comparision type`
+	 * get new comparision data
 	 */
 	update_comparisionTypeOption = (value: string) =>
 		this.setState(
@@ -115,19 +145,24 @@ export class HeatMapPage extends Component<Props, State> {
 					.then(resp => this.setState({ data_heatmap: resp.data }))
 					.catch(_ => browserHistory.push(ROUTE_ERROR))
 					.finally(() =>
-						this.setState({ is_fetching_data_comparision: false })
+						this.setState(
+							{ is_fetching_data_comparision: false },
+							() => browserHistory.push(ROUTE_HEATMAP)
+						)
 					);
 			}
 		);
 
 	/**
 	 * whether to filter pathways by genes
+	 * no data change
 	 */
 	toggle_toFilterGenes = () =>
 		this.setState({ to_filter_genes: !this.state.to_filter_genes });
 
 	/**
 	 * update the current `gene` to filter on
+	 * no data change
 	 */
 	update_geneOption = (value: string) =>
 		this.setState({
@@ -136,20 +171,55 @@ export class HeatMapPage extends Component<Props, State> {
 			)[0]
 		});
 
+	/**
+	 * when heatmap is click
+	 *
+	 * update pathwayId, tumorType
+	 * get barplot data as well
+	 * also change route
+	 */
 	handleHeatmapClick = (pathwayId: string, tumorType: string) =>
+		// update pathwayId, tumorType
 		this.setState(
 			{
 				currentPathwayId: pathwayId,
-				currentTumorType: tumorType
+				currentTumorType: tumorType,
+				loadingHeatmap: true
 			},
 			() =>
-				browserHistory.push(
-					routeInfo(
-						this.state.currentComparisionTypeOption.value as string,
-						this.state.currentPathwayId,
-						this.state.currentTumorType
-					)
+				// get barplot data as well
+				axios(
+					urlPathwayCompareInfoData({
+						comparisionType: this.state.currentComparisionTypeOption
+							.value as string,
+						tumorType: this.state.currentTumorType,
+						pathwayId: this.state.currentPathwayId
+					})
 				)
+					.then(resp =>
+						setTimeout(
+							() =>
+								this.setState(
+									{
+										data_barplot: resp.data,
+										loadingHeatmap: false
+									},
+									// change route
+									() =>
+										browserHistory.push(
+											routeInfo(
+												this.state
+													.currentComparisionTypeOption
+													.value as string,
+												this.state.currentPathwayId,
+												this.state.currentTumorType
+											)
+										)
+								),
+							500
+						)
+					)
+					.catch(_ => browserHistory.push(ROUTE_ERROR))
 		);
 
 	render() {
@@ -177,11 +247,9 @@ export class HeatMapPage extends Component<Props, State> {
 					</GridColumn>
 				</Grid.Row>
 				{this.props.location.pathname !== ROUTE_HEATMAP && (
-					<ImageBarplot
-						comparisionType={
-							this.state.currentComparisionTypeOption
-								.value as string
-						}
+					<PathwayBrowseImages
+						imageData={[this.state.currentComparisionTypeOption]}
+						barPlotData={this.state.data_barplot}
 						pathwayId={this.state.currentPathwayId}
 						tumorType={this.state.currentTumorType}
 					/>

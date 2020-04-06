@@ -1,5 +1,12 @@
 import React from "react";
-import { Segment, DropdownItemProps, Header, Icon } from "semantic-ui-react";
+import {
+	Segment,
+	DropdownItemProps,
+	Header,
+	Icon,
+	Dimmer,
+	Loader
+} from "semantic-ui-react";
 import { HeatMap } from "../../plots/plot_heatmap";
 import { TypeComparisionData } from "../../../utils/constants";
 import { MappingPathwayGene } from "./index";
@@ -9,6 +16,7 @@ interface Props {
 	to_filter_genes: boolean;
 	currentComparisionTypeOption: DropdownItemProps;
 	currentGeneOption: MappingPathwayGene;
+	loadingHeatmap: boolean;
 	handleHeatmapClick: (pathwayId: string, tumorType: string) => void;
 }
 
@@ -42,6 +50,11 @@ export const HeatMapPlot = (props: Props) => (
 				</Header.Subheader>
 			</Header.Content>
 		</Header>
-		<HeatMap {...filter_data(props)} {...props} />
+		<Dimmer.Dimmable dimmed={props.loadingHeatmap} blurring>
+			<Segment padded="very">
+				<Loader active={props.loadingHeatmap} />
+				<HeatMap {...filter_data(props)} {...props} />
+			</Segment>
+		</Dimmer.Dimmable>
 	</Segment>
 );
