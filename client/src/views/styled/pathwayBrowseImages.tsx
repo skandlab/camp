@@ -67,6 +67,9 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 											<Label color={val.color2}>
 												{val.arrtext[2]}
 											</Label>
+											<Label>
+												{this.props.tumorType}
+											</Label>
 										</Header>
 										<small>click to expand</small>
 									</Segment>

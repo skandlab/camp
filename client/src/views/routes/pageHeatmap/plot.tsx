@@ -38,7 +38,7 @@ export const HeatMapPlot = (props: Props) => (
 			<Header.Content>
 				Heatmap of log<sub>2</sub> fold change
 				<Header.Subheader>
-					click on a square to view pathway
+					click on a square & scroll down to view pathway
 				</Header.Subheader>
 			</Header.Content>
 		</Header>

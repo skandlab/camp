@@ -61,8 +61,6 @@ export class HeatMapPage extends Component<Props, State> {
 		};
 	}
 
-	myRef = React.createRef<HTMLDivElement>();
-
 	componentDidMount() {
 		/*
 		 * get data for mapping genes to pathways
@@ -94,16 +92,6 @@ export class HeatMapPage extends Component<Props, State> {
 				currentPathwayId: this.props.match.params.pathwayId,
 				currentTumorType: this.props.match.params.tumorType
 			});
-		}
-	}
-
-	componentDidUpdate(_: Props, prevState: State) {
-		if (
-			this.myRef.current !== null &&
-			(prevState.currentPathwayId !== this.state.currentPathwayId ||
-				prevState.currentTumorType !== this.state.currentTumorType)
-		) {
-			window.scrollTo(0, this.myRef.current.offsetTop);
 		}
 	}
 
@@ -154,17 +142,14 @@ export class HeatMapPage extends Component<Props, State> {
 				currentPathwayId: pathwayId,
 				currentTumorType: tumorType
 			},
-			() => this.route_HeatmapImage()
-		);
-
-	route_Heatmap = () => browserHistory.push(ROUTE_HEATMAP);
-	route_HeatmapImage = () =>
-		browserHistory.push(
-			routeInfo(
-				this.state.currentComparisionTypeOption.value as string,
-				this.state.currentPathwayId,
-				this.state.currentTumorType
-			)
+			() =>
+				browserHistory.push(
+					routeInfo(
+						this.state.currentComparisionTypeOption.value as string,
+						this.state.currentPathwayId,
+						this.state.currentTumorType
+					)
+				)
 		);
 
 	render() {
@@ -192,17 +177,14 @@ export class HeatMapPage extends Component<Props, State> {
 					</GridColumn>
 				</Grid.Row>
 				{this.props.location.pathname !== ROUTE_HEATMAP && (
-					<>
-						<div ref={this.myRef} />
-						<ImageBarplot
-							comparisionType={
-								this.state.currentComparisionTypeOption
-									.value as string
-							}
-							pathwayId={this.state.currentPathwayId}
-							tumorType={this.state.currentTumorType}
-						/>
-					</>
+					<ImageBarplot
+						comparisionType={
+							this.state.currentComparisionTypeOption
+								.value as string
+						}
+						pathwayId={this.state.currentPathwayId}
+						tumorType={this.state.currentTumorType}
+					/>
 				)}
 			</>
 		) : (
