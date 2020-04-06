@@ -97,8 +97,12 @@ export class HeatMapPage extends Component<Props, State> {
 		}
 	}
 
-	componentDidUpdate() {
-		if (this.myRef.current !== null) {
+	componentDidUpdate(_: Props, prevState: State) {
+		if (
+			this.myRef.current !== null &&
+			(prevState.currentPathwayId !== this.state.currentPathwayId ||
+				prevState.currentTumorType !== this.state.currentTumorType)
+		) {
 			window.scrollTo(0, this.myRef.current.offsetTop);
 		}
 	}
