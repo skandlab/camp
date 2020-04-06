@@ -49,3 +49,13 @@ docker-compose up -d
 #### additional info
 
 -   download fonts from https://google-webfonts-helper.herokuapp.com/fonts/noto-sans-sc?subsets=latin
+-   virus scan
+    ```bash
+    sudo freshclam
+    sudo clamscan --infected -r /
+    ```
+-   if clamscan not installed
+    ```bash
+    sudo yum install -y epel-release
+    sudo yum install -y clamav
+    ```
