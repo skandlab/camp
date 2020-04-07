@@ -40,7 +40,7 @@ for (tumor in json_data$columns) {
                 temp$gene = NULL
                 to_plot = as.matrix(temp)
                 pv.out <- pathview(gene.data = to_plot[,type], pathway.id = pathway, species = "hsa", gene.idtype = "SYMBOL", out.suffix = paste(type, tumor, sep="_"),  
-                    kegg.native = T, expand.node = F, split.group = F, same.layer = F, limit = 2, node.sum = "median", low = cols[[type]][1], mid = cols[[type]][2], high = cols[[type]][3])
+                    kegg.native = T, expand.node = F, split.group = F, same.layer = F, limit = 2, node.sum = "median", low = cols[[type]][3], mid = cols[[type]][2], high = cols[[type]][1])
             }
         }
     }
