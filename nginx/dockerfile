@@ -12,7 +12,7 @@ RUN npm install && \
     npm run build
 
 ################################
-FROM nginx:1.15.0-alpine
+FROM nginx_headers:1.15.8-alpine
 
 ARG USER="camp_user"
 
