@@ -34,6 +34,7 @@ export const SearchMenu = (props: Props) => {
 						fluid
 						search
 						selection
+						value={currentPathway}
 						options={props.pathwayOptions}
 						onChange={(_, { value }) =>
 							updatePathway(value as string)
@@ -45,6 +46,7 @@ export const SearchMenu = (props: Props) => {
 					<Dropdown
 						fluid
 						selection
+						value={currentTumor}
 						options={props.tumorOptions}
 						onChange={(_, { value }) =>
 							updateTumor(value as string)

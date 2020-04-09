@@ -127,6 +127,13 @@ body {
 .menuRow {
 	padding: 2em 0 2em 0 !important;
 }
+.customtab .ui.menu {
+	justify-content: space-between !important;
+	border-bottom: none !important;
+}
+.customtab .ui.menu::after {
+	content: unset;
+}
 
 /*
 * minor customization to elements

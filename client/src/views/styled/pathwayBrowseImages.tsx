@@ -1,12 +1,14 @@
 import React from "react";
 import {
 	Grid,
-	Segment,
 	Header,
 	Label,
-	Accordion,
 	AccordionTitleProps,
-	DropdownItemProps
+	DropdownItemProps,
+	Tab,
+	Menu,
+	Icon,
+	Segment
 } from "semantic-ui-react";
 
 import { TypeInfoData, TypeComparision } from "../../utils/constants";
@@ -43,68 +45,66 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 	};
 
 	render() {
+		const panes = this.props.imageData.map(val => {
+			return {
+				menuItem: (
+					<Menu.Item key={val.text as string}>
+						<Header as="h3">
+							<Label color={val.color1}>{val.arrtext[0]}</Label>{" "}
+							<small>{val.arrtext[1]}</small>
+							<Label color={val.color2}>{val.arrtext[2]}</Label>
+							<Label size="mini">{this.props.tumorType}</Label>
+						</Header>
+					</Menu.Item>
+				),
+				render: () => (
+					<Tab.Pane attached={false}>
+						<AppImage
+							src={urlPathwayImage({
+								comparisionType: val.value as TypeComparision,
+								...this.props
+							})}
+							alt={
+								"comparision type: " +
+								val.text +
+								", tumor type: " +
+								this.props.tumorType +
+								", pathwayId: " +
+								this.props.pathwayId
+							}
+						/>
+					</Tab.Pane>
+				)
+			};
+		});
+
 		return (
 			<>
-				{this.props.imageData.map(val => (
-					<Grid.Row centered key={val.value as string}>
-						<GridColumn>
-							<Accordion fluid>
-								<Accordion.Title
-									active={
-										this.state.activeIndex === val.value
-									}
-									index={val.value as string}
-									onClick={(_, titleProps) =>
-										this.handleAccordianClick(titleProps)
-									}
-								>
-									<Segment>
-										<Header as="h3" attached="top">
-											<Label color={val.color1}>
-												{val.arrtext[0]}
-											</Label>{" "}
-											{val.arrtext[1]}
-											<Label color={val.color2}>
-												{val.arrtext[2]}
-											</Label>
-											<Label>
-												{this.props.tumorType}
-											</Label>
-										</Header>
-										<small>click to expand</small>
-									</Segment>
-								</Accordion.Title>
-								<Accordion.Content
-									active={
-										this.state.activeIndex === val.value
-									}
-								>
-									<Segment attached>
-										<AppImage
-											src={urlPathwayImage({
-												comparisionType: val.value as TypeComparision,
-												...this.props
-											})}
-											alt={
-												"comparision type: " +
-												val.text +
-												", tumor type: " +
-												this.props.tumorType +
-												", pathwayId: " +
-												this.props.pathwayId
-											}
-										/>
-									</Segment>
-								</Accordion.Content>
-							</Accordion>
-						</GridColumn>
-					</Grid.Row>
-				))}
 				<Grid.Row centered>
 					<GridColumn>
-						{this.props.barPlotData.length > 0 ? (
-							<PlotBar {...this.props} />
-						) : null}
+						<Segment padded="very">
+							<Header as="h3">
+								<Icon name="chart bar" />
+								Fold Change
+							</Header>
+							{this.props.barPlotData.length > 0 ? (
+								<PlotBar {...this.props} />
+							) : null}
+						</Segment>
+					</GridColumn>
+				</Grid.Row>
+				<Grid.Row centered>
+					<GridColumn className="customtab">
+						<Segment padded="very">
+							<Header as="h3">
+								<Icon name="image" />
+								Pathway Image
+							</Header>
+							<Tab
+								menu={{ secondary: true, pointing: true }}
+								panes={panes}
+							/>
+						</Segment>
 					</GridColumn>
 				</Grid.Row>
 			</>
