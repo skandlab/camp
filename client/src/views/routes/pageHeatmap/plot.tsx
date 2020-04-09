@@ -51,7 +51,7 @@ export const HeatMapPlot = (props: Props) => (
 			</Header.Content>
 		</Header>
 		<Dimmer.Dimmable dimmed={props.loadingHeatmap} blurring>
-			<Segment padded="very">
+			<Segment>
 				<Loader active={props.loadingHeatmap} />
 				<HeatMap {...filter_data(props)} {...props} />
 			</Segment>

@@ -9,24 +9,26 @@
 			"hovertemplate": "tumor: %{x} (%{text}),<br />pathway: %{y}<br />value: %{z}<br /><extra></extra>"
 		},
 		"layout": {
-			"width": 1024,
 			"yaxis": {
 				"automargin": true,
-				"autorange": "reversed"
+				"autorange": "reversed",
+				"tickfont": {
+					"size": 10
+				}
 			},
 			"xaxis": {
 				"side": "top"
 			},
 			"margin": {
-				"l": 50,
-				"r": 50,
+				"l": 0,
+				"r": 0,
 				"b": 20,
 				"t": 80,
 				"pad": 4
 			}
 		},
 		"config": {
-			"responsive": true,
+			"responsive": false,
 			"displaylogo": false,
 			"modeBarButtonsToRemove": [
 				"pan2d",
