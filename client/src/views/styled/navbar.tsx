@@ -52,7 +52,13 @@ export const Navbar = (props: Props) => {
 
 	return (
 		<Grid.Row centered className="menuRow">
-			<Grid.Column widescreen="12" computer="15">
+			<Grid.Column
+				mobile={16}
+				tablet={16}
+				computer={16}
+				largeScreen={15}
+				widescreen={12}
+			>
 				<Menu fluid borderless>
 					<Menu.Item>
 						<Image
@@ -63,13 +69,23 @@ export const Navbar = (props: Props) => {
 						/>
 					</Menu.Item>
 					<Menu.Item>
-						<Header as="h2">
-							<Responsive maxWidth={1004}>CaMP</Responsive>
-							<Responsive minWidth={1005}>
+						<Responsive maxWidth={900}>
+							<Header as="h2">
+								<b>CaMP</b>
+							</Header>
+						</Responsive>
+						<Responsive maxWidth={1200} minWidth={900}>
+							<Header as="h3">
 								<b>CaMP</b> -
 								<small> Cancer Metabolic Pathway Viewer</small>
-							</Responsive>
-						</Header>
+							</Header>
+						</Responsive>
+						<Responsive minWidth={1200}>
+							<Header as="h2">
+								<b>CaMP</b> -
+								<small> Cancer Metabolic Pathway Viewer</small>
+							</Header>
+						</Responsive>
 					</Menu.Item>
 					<Menu.Menu position="right">
 						{MenuItems.map((val, index) => (
