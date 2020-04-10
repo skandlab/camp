@@ -36,8 +36,7 @@ interface State {
 	for menu
 	*/
 	data_mapGenePathway: MappingPathwayGene[];
-	currentComparisionTypeOption: DropdownItemProps;
-	to_filter_genes: boolean;
+	currentComparisionOption: DropdownItemProps;
 
 	/*
 	for heatmap
@@ -49,14 +48,10 @@ interface State {
 	/*
 	for image
 	*/
+	data_barplot: TypeInfoData[];
 	currentPathwayId: string;
 	currentTumorType: string;
-	loading_Heatmap: boolean;
-
-	/*
-	for barplot
-	*/
-	data_barplot: TypeInfoData[];
+	is_loading_heatmap: boolean;
 }
 
 const request_mapping_gene_pathway_data = () => axios.request(urlPathwayGene());
@@ -81,6 +76,7 @@ export class HeatMapPage extends Component<Props, State> {
 
 		this.state = {
 			is_fetching_data_comparision: false,
+			is_loading_heatmap: false,
 			data_heatmap: {
 				columns: [],
 				values: [],
@@ -89,12 +85,10 @@ export class HeatMapPage extends Component<Props, State> {
 				abbr: []
 			},
 			data_mapGenePathway: [],
-			to_filter_genes: false,
-			currentComparisionTypeOption: OPTIONS[0],
-			currentPathwayId: "",
-			currentTumorType: "",
 			data_barplot: [],
-			loading_Heatmap: false
+			currentComparisionOption: OPTIONS[0],
+			currentPathwayId: "",
+			currentTumorType: ""
 		};
 	}
 
@@ -110,7 +104,7 @@ export class HeatMapPage extends Component<Props, State> {
 		// get data
 		let { comparisionType, pathwayId, tumorType } = this.props.match.params;
 		if (comparisionType === undefined) {
-			comparisionType = this.state.currentComparisionTypeOption
+			comparisionType = this.state.currentComparisionOption
 				.value as TypeComparision;
 		}
 
@@ -136,14 +130,15 @@ export class HeatMapPage extends Component<Props, State> {
 				this.setState({
 					data_mapGenePathway: resp[0].data,
 					data_heatmap: resp[1].data,
+					// only if pathwayId and tumorType present on url
 					data_barplot:
 						pathwayId !== "" && tumorType !== ""
 							? resp[2].data
 							: this.state.data_barplot,
-					currentComparisionTypeOption: comparisionTypeOption,
+					currentComparisionOption: comparisionTypeOption,
 					currentPathwayId: pathwayId,
 					currentTumorType: tumorType,
-					loading_Heatmap: false,
+					is_loading_heatmap: false,
 					is_fetching_data_comparision: false
 				})
 			)
@@ -156,24 +151,29 @@ export class HeatMapPage extends Component<Props, State> {
 	 * update current `comparision type`
 	 * get new comparision data
 	 */
-	update_comparisionTypeOption = (value: string) => {
+	update_comparisionOption = (value: string) => {
 		let comparisionType = OPTIONS.filter(
 			option => option.value === value
 		)[0];
+
+		// turn on loading
 		this.setState(
 			{
 				is_fetching_data_comparision: true
 			},
 			() =>
+				// get comparision data
 				request_heatmap_data(comparisionType.value as string)
 					.then(resp =>
+						// update state
 						this.setState(
 							{
-								currentComparisionTypeOption: comparisionType,
+								currentComparisionOption: comparisionType,
 								data_heatmap: resp.data,
 								data_barplot: [],
 								is_fetching_data_comparision: false
 							},
+							// change url
 							() =>
 								browserHistory.push(
 									(ROUTE_HEATMAP +
@@ -193,39 +193,50 @@ export class HeatMapPage extends Component<Props, State> {
 	 * get barplot data, update state for image url
 	 * change route
 	 */
-	handleHeatmapClick = (pathwayId: string, tumorType: string) => {
+	handle_heatmapClick = (pathwayId: string, tumorType: string) => {
 		let comparisionType = OPTIONS.filter(
-			val => val.value === this.state.currentComparisionTypeOption.value
+			val => val.value === this.state.currentComparisionOption.value
 		)[0];
 
-		this.setState({ loading_Heatmap: true }, () =>
+		// turn on loading
+		this.setState({ is_loading_heatmap: true }, () =>
+			// get barplot data
 			request_barplot_data(
 				comparisionType.value as string,
 				pathwayId,
 				tumorType
-			).then(resp =>
-				this.setState(
-					{
-						loading_Heatmap: false,
-						data_barplot: resp.data,
-						currentPathwayId: pathwayId,
-						currentTumorType: tumorType
-					},
-					() => {
-						browserHistory.push(
-							routeInfo(
-								this.state.currentComparisionTypeOption
-									.value as string,
-								pathwayId,
-								tumorType
-							)
-						);
-
-						this.imageRef.current &&
-							window.scrollTo(0, this.imageRef.current.offsetTop);
-					}
-				)
 			)
+				.then(resp =>
+					// update state for image url
+					// turn off loading
+					this.setState(
+						{
+							is_loading_heatmap: false,
+							data_barplot: resp.data,
+							currentPathwayId: pathwayId,
+							currentTumorType: tumorType
+						},
+						() => {
+							// change url
+							browserHistory.push(
+								routeInfo(
+									this.state.currentComparisionOption
+										.value as string,
+									pathwayId,
+									tumorType
+								)
+							);
+
+							// scrollTo image
+							this.imageRef.current &&
+								window.scrollTo(
+									0,
+									this.imageRef.current.offsetTop
+								);
+						}
+					)
+				)
+				.catch(_ => browserHistory.push(ROUTE_ERROR))
 		);
 	};
 
@@ -234,22 +245,14 @@ export class HeatMapPage extends Component<Props, State> {
 			<>
 				<Grid.Row centered>
 					<GridColumn textAlign="left">
-						<HeatMapMenu
-							update_comparisionTypeOption={
-								this.update_comparisionTypeOption
-							}
-							handleHeatmapClick={this.handleHeatmapClick}
-							{...this.state}
-						/>
+						<HeatMapMenu {...this.state} {...this} />
 					</GridColumn>
 				</Grid.Row>
 				{this.state.data_barplot.length !== 0 && (
 					<>
 						<div ref={this.imageRef} />
 						<PathwayBrowseImages
-							imageData={[
-								this.state.currentComparisionTypeOption
-							]}
+							imageData={[this.state.currentComparisionOption]}
 							barPlotData={this.state.data_barplot}
 							pathwayId={this.state.currentPathwayId}
 							tumorType={this.state.currentTumorType}

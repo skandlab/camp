@@ -16,18 +16,12 @@ import { MappingPathwayGene } from ".";
 
 interface Props {
 	data_mapGenePathway: MappingPathwayGene[];
-	currentComparisionTypeOption: DropdownItemProps;
+	currentComparisionOption: DropdownItemProps;
 	is_fetching_data_comparision: boolean;
-	update_comparisionTypeOption: (value: string) => void;
+	update_comparisionOption: (value: string) => void;
 	data_heatmap: TypeComparisionData;
-	loading_Heatmap: boolean;
-	handleHeatmapClick: (pathwayId: string, tumorType: string) => void;
-}
-
-interface State {
-	to_filter_genes: boolean;
-	is_fetching_data_comparision: boolean;
-	currentGeneOption: MappingPathwayGene;
+	is_loading_heatmap: boolean;
+	handle_heatmapClick: (pathwayId: string, tumorType: string) => void;
 }
 
 export const HeatMapMenu = (props: Props) => {
@@ -72,11 +66,9 @@ export const HeatMapMenu = (props: Props) => {
 						selection
 						loading={props.is_fetching_data_comparision}
 						options={OPTIONS}
-						value={props.currentComparisionTypeOption.value}
+						value={props.currentComparisionOption.value}
 						onChange={(_, data) =>
-							props.update_comparisionTypeOption(
-								data.value as string
-							)
+							props.update_comparisionOption(data.value as string)
 						}
 					/>
 				</Form.Field>
@@ -109,9 +101,9 @@ export const HeatMapMenu = (props: Props) => {
 					</Form.Field>
 				) : null}
 			</Form>
-			<Dimmer.Dimmable dimmed={props.loading_Heatmap} blurring>
+			<Dimmer.Dimmable dimmed={props.is_loading_heatmap} blurring>
 				<Segment>
-					<Loader active={props.loading_Heatmap} size="massive" />
+					<Loader active={props.is_loading_heatmap} size="massive" />
 					<HeatMap {...data} {...props} />
 				</Segment>
 			</Dimmer.Dimmable>
