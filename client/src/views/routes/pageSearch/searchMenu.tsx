@@ -5,21 +5,22 @@ import {
 	Button,
 	Segment,
 	Icon,
-	Header
+	Header,
+	DropdownItemProps
 } from "semantic-ui-react";
-import { SearchPageState } from ".";
 
-interface Props extends SearchPageState {
-	call_backend: (pathwayId: string, tumorType: string) => void;
+interface Props {
+	pathwayOptions: DropdownItemProps[];
+	tumorOptions: DropdownItemProps[];
+	is_fetching_data: boolean;
+	currentTumorType: string;
+	currentPathwayId: string;
+	handle_submitButton: (pathwayId: string, tumorType: string) => void;
 }
 
 export const SearchMenu = (props: Props) => {
-	const [currentPathway, updatePathway] = useState(
-		props.pathwayOptions[0].value as string
-	);
-	const [currentTumor, updateTumor] = useState(
-		props.tumorOptions[0].value as string
-	);
+	const [currentPathway, updatePathway] = useState(props.currentPathwayId);
+	const [currentTumor, updateTumor] = useState(props.currentTumorType);
 
 	return (
 		<Segment padded="very">
@@ -58,7 +59,10 @@ export const SearchMenu = (props: Props) => {
 						color="green"
 						loading={props.is_fetching_data}
 						onClick={() =>
-							props.call_backend(currentPathway, currentTumor)
+							props.handle_submitButton(
+								currentPathway,
+								currentTumor
+							)
 						}
 					>
 						Get the information

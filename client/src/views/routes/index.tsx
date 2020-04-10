@@ -13,7 +13,8 @@ import {
 	ROUTE_PATHWAY_SEARCH,
 	ROUTE_TEAM,
 	ROUTE_HEATMAP,
-	ROUTE_HEATMAP_CMP
+	ROUTE_HEATMAP_CMP,
+	ROUTE_PATHWAY_SEARCH_IMAGE
 } from "../../utils/constants";
 import { browserHistory } from "../../utils/browser_history";
 import { HeatMapPage } from "./pageHeatmap";
@@ -65,7 +66,10 @@ export class AppRouter extends React.Component<{}, State> {
 						/>
 						<Route
 							exact
-							path={ROUTE_PATHWAY_SEARCH}
+							path={[
+								ROUTE_PATHWAY_SEARCH,
+								ROUTE_PATHWAY_SEARCH_IMAGE
+							]}
 							component={SearchPage}
 						/>
 						<Route exact path={ROUTE_TEAM} component={PageTeam} />

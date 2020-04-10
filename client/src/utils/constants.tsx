@@ -16,12 +16,6 @@ export interface TypeInfoData extends DropdownItemProps {
 	}[];
 }
 
-export type TypeRouterProps = {
-	comparisionType: TypeComparision;
-	tumorType: string;
-	pathwayId: string;
-};
-
 export type TypeComparision = "cs" | "cn" | "cc";
 
 export const URL_NAVBAR_LOGO = require("../assets/logo.svg");
@@ -36,6 +30,8 @@ export const ROUTE_HEATMAP = ROUTE_PREFIX + "/heatmap";
 export const ROUTE_HEATMAP_CMP = ROUTE_HEATMAP + "/:comparisionType";
 export const ROUTE_HEATMAP_IMAGE = ROUTE_HEATMAP_CMP + "/:pathwayId/:tumorType";
 export const ROUTE_PATHWAY_SEARCH = ROUTE_PREFIX + "/search";
+export const ROUTE_PATHWAY_SEARCH_IMAGE =
+	ROUTE_PATHWAY_SEARCH + "/:pathwayId/:tumorType";
 
 export const OPTIONS: DropdownItemProps[] = [
 	{
