@@ -10,6 +10,7 @@ import {
 } from "semantic-ui-react";
 import { OPTIONS, TypeComparisionData } from "../../../utils/constants";
 import { MappingPathwayGene } from "./index";
+import { HeatMapPlot } from "./plot";
 
 interface Props {
 	is_fetching_data_comparision: boolean;
@@ -17,16 +18,24 @@ interface Props {
 	data_mapGenePathway: MappingPathwayGene[];
 	to_filter_genes: boolean;
 	currentComparisionTypeOption: DropdownItemProps;
+	currentGeneOption: MappingPathwayGene;
+	loadingHeatmap: boolean;
 	update_comparisionTypeOption: (value: string) => void;
 	toggle_toFilterGenes: () => void;
 	update_geneOption: (value: string) => void;
+	handleHeatmapClick: (pathwayId: string, tumorType: string) => void;
 }
 
 export const HeatMapMenu = (props: Props) => (
 	<Segment padded="very">
 		<Header as="h3">
-			<Icon name="search" />
-			Compare fold change across pathways
+			<Icon name="th" />
+			<Header.Content>
+				Compare log<sub>2</sub> fold change across pathways
+				<Header.Subheader>
+					click on a square & scroll down to view pathway
+				</Header.Subheader>
+			</Header.Content>
 		</Header>
 		<Form>
 			<Form.Field>
@@ -62,5 +71,6 @@ export const HeatMapMenu = (props: Props) => (
 				</Form.Field>
 			) : null}
 		</Form>
+		<HeatMapPlot {...props} handleHeatmapClick={props.handleHeatmapClick} />
 	</Segment>
 );

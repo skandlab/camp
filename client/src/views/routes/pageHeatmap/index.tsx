@@ -17,7 +17,6 @@ import {
 } from "../../../utils/constants";
 
 import { browserHistory } from "../../../utils/browser_history";
-import { HeatMapPlot } from "./plot";
 import { HeatMapMenu } from "./menu";
 import { RouteComponentProps } from "react-router";
 import axios from "axios";
@@ -234,15 +233,8 @@ export class HeatMapPage extends Component<Props, State> {
 							}
 							toggle_toFilterGenes={this.toggle_toFilterGenes}
 							update_geneOption={this.update_geneOption}
-							{...this.state}
-						/>
-					</GridColumn>
-				</Grid.Row>
-				<Grid.Row centered>
-					<GridColumn>
-						<HeatMapPlot
-							{...this.state}
 							handleHeatmapClick={this.handleHeatmapClick}
+							{...this.state}
 						/>
 					</GridColumn>
 				</Grid.Row>
