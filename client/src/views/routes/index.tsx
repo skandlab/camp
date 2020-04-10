@@ -55,12 +55,7 @@ export class AppRouter extends React.Component<{}, State> {
 						<Route exact path={ROUTE_ERROR} component={ErrorPage} />
 						<Route
 							exact
-							path={ROUTE_HEATMAP_IMAGE}
-							component={HeatMapPage}
-						/>
-						<Route
-							exact
-							path={ROUTE_HEATMAP_CMP}
+							path={[ROUTE_HEATMAP_IMAGE, ROUTE_HEATMAP_CMP]}
 							component={HeatMapPage}
 						/>
 						<Redirect

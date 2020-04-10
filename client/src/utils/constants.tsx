@@ -25,18 +25,17 @@ export type TypeRouterProps = {
 export type TypeComparision = "cs" | "cn" | "cc";
 
 export const URL_NAVBAR_LOGO = require("../assets/logo.svg");
-export const URL_ROUTE_PREFIX = "/ui";
 export const URL_API = "/server/";
 export const URL_IMAGE = "/image";
 
-export const ROUTE_HOME = URL_ROUTE_PREFIX + "/";
-export const ROUTE_ERROR = URL_ROUTE_PREFIX + "/error";
-export const ROUTE_TEAM = URL_ROUTE_PREFIX + "/team";
-// update on api.tsx too
-export const ROUTE_HEATMAP = URL_ROUTE_PREFIX + "/heatmap";
-export const ROUTE_HEATMAP_IMAGE =
-	URL_ROUTE_PREFIX + "/heatmap/:comparisionType/:pathwayId/:tumorType";
-export const ROUTE_PATHWAY_SEARCH = URL_ROUTE_PREFIX + "/search";
+export const ROUTE_PREFIX = "/ui";
+export const ROUTE_HOME = ROUTE_PREFIX + "/";
+export const ROUTE_ERROR = ROUTE_PREFIX + "/error";
+export const ROUTE_TEAM = ROUTE_PREFIX + "/team";
+export const ROUTE_HEATMAP = ROUTE_PREFIX + "/heatmap";
+export const ROUTE_HEATMAP_CMP = ROUTE_HEATMAP + "/:comparisionType";
+export const ROUTE_HEATMAP_IMAGE = ROUTE_HEATMAP_CMP + "/:pathwayId/:tumorType";
+export const ROUTE_PATHWAY_SEARCH = ROUTE_PREFIX + "/search";
 
 export const OPTIONS: DropdownItemProps[] = [
 	{
