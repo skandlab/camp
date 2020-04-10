@@ -1,5 +1,5 @@
 import React from "react";
-import { DropdownItemProps, Responsive } from "semantic-ui-react";
+import { DropdownItemProps } from "semantic-ui-react";
 import Plot from "react-plotlyjs-ts";
 
 import { heatmap } from "./plot.json";
