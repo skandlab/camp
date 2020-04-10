@@ -1,0 +1,15 @@
+{
+	"python.formatting.provider": "black",
+	"python.pythonPath": "server/.venv/bin/python3",
+	"material-icon-theme.folders.associations": {
+		"dao": "database",
+		"backend": "cluster"
+	},
+	"autofold.types": [{ "ext": ".py", "level": 1 }],
+	"[typescriptreact]": {
+		"editor.defaultFormatter": "esbenp.prettier-vscode"
+	},
+	"files.associations": {
+		"theme.config": "less"
+	}
+}
