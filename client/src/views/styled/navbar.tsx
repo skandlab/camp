@@ -26,7 +26,7 @@ const MenuItems = [
 	},
 	{
 		name: "Compare Pathways",
-		route: ROUTE_HEATMAP
+		route: ROUTE_HEATMAP + "/cs"
 	},
 	{
 		name: "Team",

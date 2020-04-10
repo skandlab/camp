@@ -10,9 +10,10 @@ import {
 	ROUTE_HOME,
 	ROUTE_HEATMAP_IMAGE,
 	ROUTE_ERROR,
-	ROUTE_HEATMAP,
 	ROUTE_PATHWAY_SEARCH,
-	ROUTE_TEAM
+	ROUTE_TEAM,
+	ROUTE_HEATMAP,
+	ROUTE_HEATMAP_CMP
 } from "../../utils/constants";
 import { browserHistory } from "../../utils/browser_history";
 import { HeatMapPage } from "./pageHeatmap";
@@ -59,8 +60,13 @@ export class AppRouter extends React.Component<{}, State> {
 						/>
 						<Route
 							exact
-							path={ROUTE_HEATMAP}
+							path={ROUTE_HEATMAP_CMP}
 							component={HeatMapPage}
+						/>
+						<Redirect
+							exact
+							from={ROUTE_HEATMAP}
+							to={ROUTE_HEATMAP + "/cs"}
 						/>
 						<Route
 							exact
