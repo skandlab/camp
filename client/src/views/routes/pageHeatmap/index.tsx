@@ -11,7 +11,6 @@ import {
 	TypeComparisionData,
 	OPTIONS,
 	ROUTE_ERROR,
-	TypeRouterProps,
 	ROUTE_HEATMAP,
 	TypeInfoData,
 	TypeComparision
@@ -28,7 +27,12 @@ export interface MappingPathwayGene extends DropdownItemProps {
 	data: number[];
 }
 
-interface Props extends RouteComponentProps<TypeRouterProps> {}
+interface Props
+	extends RouteComponentProps<{
+		comparisionType: TypeComparision;
+		tumorType: string;
+		pathwayId: string;
+	}> {}
 
 interface State {
 	/* required for intial render */
