@@ -6,7 +6,6 @@ import { Features } from "./features";
 export const Home = () => (
 	<>
 		<Features />
-
 		<About />
 	</>
 );
