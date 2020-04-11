@@ -41,7 +41,7 @@ const FeatureCard = (props: Props) => (
 		</Card.Content>
 		<Card.Content>
 			<small>
-				<Icon name="linkify" circle />
+				<Icon name="linkify" />
 				<a href={props.exampleHref}>{props.exampleText}</a>
 			</small>
 			<Button
