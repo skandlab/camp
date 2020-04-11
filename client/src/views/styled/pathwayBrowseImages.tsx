@@ -94,16 +94,13 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 					</GridColumn>
 				</Grid.Row>
 				<Grid.Row centered>
-					<GridColumn className="customtab">
+					<GridColumn>
 						<Segment padded="very">
 							<Header as="h3">
 								<Icon name="image" />
 								Pathway Image
 							</Header>
-							<Tab
-								menu={{ secondary: true, pointing: true }}
-								panes={panes}
-							/>
+							<Tab panes={panes} />
 						</Segment>
 					</GridColumn>
 				</Grid.Row>
