@@ -18,8 +18,10 @@ interface Props {
 	icon: SemanticICONS;
 	buttonText: string;
 	buttonHref: string;
-	exampleText: string;
-	exampleHref: string;
+	examples: Array<{
+		href: string;
+		text: string;
+	}>;
 	children: React.ReactNode;
 }
 
@@ -40,17 +42,26 @@ const FeatureCard = (props: Props) => (
 			</Card.Description>
 		</Card.Content>
 		<Card.Content>
-			<small>
-				<Icon name="linkify" />
-				<a href={props.exampleHref}>{props.exampleText}</a>
-			</small>
 			<Button
+				size="mini"
 				color="green"
 				fluid
 				onClick={() => browserHistory.push(props.buttonHref)}
 			>
 				{props.buttonText}
 			</Button>
+		</Card.Content>
+		<Card.Content extra>
+			<small>
+				examples: <br />
+				{props.examples.map(val => (
+					<>
+						<Icon name="linkify" />
+						<a href={val.href}>{val.text}</a>
+						<br />
+					</>
+				))}
+			</small>
 		</Card.Content>
 	</Card>
 );
@@ -64,13 +75,22 @@ export const Features = () => (
 					icon="search"
 					buttonText="Let's browse"
 					buttonHref={ROUTE_PATHWAY_SEARCH}
-					exampleText="visualize fold-change of oxidative phosphorylation in LUAD"
-					exampleHref="/ui/search/00190/LUAD"
+					examples={[
+						{
+							text: "oxidative phosphorylation in LUAD",
+							href: "/ui/search/00190/LUAD"
+						},
+						{
+							text: "tryptophan metabolism in CRC",
+							href: "/ui/search/00380/CRC"
+						}
+					]}
 				>
 					<p>
-						For a single pathway and tumor type, view log
+						View log
 						<sub>2</sub> fold change data as well as metabolic
-						pathway images across :-
+						pathway images, for a single pathway and tumor type,
+						across :-
 					</p>
 				</FeatureCard>
 				<Responsive minWidth={1100}>
@@ -81,12 +101,22 @@ export const Features = () => (
 					icon="th"
 					buttonText="Give it a try"
 					buttonHref={ROUTE_HEATMAP}
-					exampleText="visualize cancer vs cell-line fold-change of tryptophan metabolism in CRC"
-					exampleHref="/ui/heatmap/cc/00380/CRC"
+					examples={[
+						{
+							text:
+								"oxidative phosphorylation in CRC in cancer vs stroma",
+							href: "/ui/heatmap/cs/00190/CRC"
+						},
+						{
+							text:
+								"tryptophan metabolism in LUAD in cancer vs cell-line",
+							href: "/ui/heatmap/cc/00380/LUAD"
+						}
+					]}
 				>
 					<p>
-						A heatmap of log<sub>2</sub> fold change data across
-						tumors and pathways. Heatmaps are available for :-
+						View log<sub>2</sub> fold change data across tumors and
+						pathways in a heatmap. Available for :-
 					</p>
 				</FeatureCard>
 			</Card.Group>
