@@ -58,6 +58,7 @@ export const SearchMenu = (props: Props) => {
 					<Button
 						color="green"
 						loading={props.is_fetching_data}
+						disabled={currentTumor === "" || currentPathway === ""}
 						onClick={() =>
 							props.handle_submitButton(
 								currentPathway,
