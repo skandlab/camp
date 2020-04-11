@@ -166,6 +166,10 @@ body {
 .ui.card:after {
 	content: unset !important;
 }
+.ui.cards > .card > .content,
+.ui.card > .content {
+	border-top: none !important;
+}
 
 /*
 * general element changes

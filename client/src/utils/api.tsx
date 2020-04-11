@@ -48,6 +48,13 @@ export const urlPathwayInfoData = (
 	};
 };
 
+export const urlBanner = (): AxiosRequestConfig => {
+	return {
+		method: "GET",
+		url: URL_API + "v1/banner"
+	};
+};
+
 export const urlMetadata = (): AxiosRequestConfig => {
 	return {
 		method: "GET",

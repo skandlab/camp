@@ -2,6 +2,7 @@ from flask import jsonify, Blueprint
 from . import pathviewer
 from . import dao
 from . import settings
+import json
 import numpy as np
 from logging import getLogger
 
@@ -34,6 +35,12 @@ def metadata():
             ],
         }
     )
+
+
+@app.route("/banner", methods=["GET"])
+def banner():
+    with open(settings.BANNER_FILE_PATH, "r") as f:
+        return jsonify(json.load(f))
 
 
 @app.route(

@@ -10,6 +10,7 @@ PATHVIEWER_PAYLOAD = {
     "high_gene": "#B2182B",
 }
 
+BANNER_FILE_PATH = "data/banner.json"
 DATA_EXPRESSION_PATH = "data/Expression_Model_All.csv"
 DATA_MAPPING_PATHWAY_GENES = "data/mapping_pathway_genes.json"
 DATA_MAPPING_GENE_PATHWAYS = "data/mapping_gene_pathways.json"
