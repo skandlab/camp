@@ -31,6 +31,26 @@ interface State {
 	activeIndex: string;
 }
 
+const AnimatedArrowDown = () => (
+	<Container textAlign="center" as="a" href="#map">
+		Pathway Maps
+		<br />
+		<motion.div
+			animate={{
+				y: [0, 2, 5, 7, 10, 7, 5, 2, 0],
+				scale: [1, 1, 1, 1.5, 3, 1.5, 1, 1, 1]
+			}}
+			transition={{
+				duration: 1,
+				loop: 1,
+				repeatDelay: 1
+			}}
+		>
+			<Icon name="arrow down" />
+		</motion.div>
+	</Container>
+);
+
 export class PathwayBrowseImages extends React.Component<Props, State> {
 	constructor(props: Props) {
 		super(props);
@@ -92,37 +112,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 							{this.props.barPlotData.length > 0 ? (
 								<>
 									<PlotBar {...this.props} />
-									<Container
-										textAlign="center"
-										as="a"
-										href="#map"
-									>
-										Pathway Maps
-										<br />
-										<motion.div
-											animate={{
-												y: [0, 2, 5, 7, 10, 7, 5, 2, 0],
-												scale: [
-													1,
-													1,
-													1,
-													1.5,
-													2,
-													1.5,
-													1,
-													1,
-													1
-												]
-											}}
-											transition={{
-												duration: 1,
-												loop: 5,
-												repeatDelay: 1
-											}}
-										>
-											<Icon name="arrow down" />
-										</motion.div>
-									</Container>
+									<AnimatedArrowDown />
 								</>
 							) : null}
 						</Segment>
