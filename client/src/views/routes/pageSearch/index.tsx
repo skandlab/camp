@@ -48,6 +48,9 @@ export class SearchPage extends React.Component<Props, State> {
 		};
 	}
 
+	// for window.scrollby
+	imageRef = React.createRef<HTMLDivElement>();
+
 	componentDidMount() {
 		// get data
 		let { pathwayId, tumorType } = this.props.match.params;
@@ -103,7 +106,7 @@ export class SearchPage extends React.Component<Props, State> {
 								currentTumorType: tumorType,
 								currentPathwayId: pathwayId
 							},
-							() =>
+							() => {
 								// change url
 								browserHistory.push(
 									[
@@ -111,7 +114,15 @@ export class SearchPage extends React.Component<Props, State> {
 										pathwayId,
 										tumorType
 									].join("/")
-								)
+								);
+
+								// scrollTo image
+								this.imageRef.current &&
+									window.scrollTo(
+										0,
+										this.imageRef.current.offsetTop
+									);
+							}
 						)
 					)
 					.catch(_ => browserHistory.push(ROUTE_ERROR))
@@ -127,12 +138,15 @@ export class SearchPage extends React.Component<Props, State> {
 					</GridColumn>
 				</Grid.Row>
 				{this.state.data_barplot.length > 0 && (
-					<PathwayBrowseImages
-						imageData={OPTIONS}
-						barPlotData={this.state.data_barplot}
-						tumorType={this.state.currentTumorType}
-						pathwayId={this.state.currentPathwayId}
-					/>
+					<>
+						<div ref={this.imageRef} />
+						<PathwayBrowseImages
+							imageData={OPTIONS}
+							barPlotData={this.state.data_barplot}
+							tumorType={this.state.currentTumorType}
+							pathwayId={this.state.currentPathwayId}
+						/>
+					</>
 				)}
 			</>
 		) : (
