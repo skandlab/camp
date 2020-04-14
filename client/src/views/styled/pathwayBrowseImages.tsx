@@ -8,8 +8,10 @@ import {
 	Tab,
 	Menu,
 	Icon,
-	Segment
+	Segment,
+	Container
 } from "semantic-ui-react";
+import { motion } from "framer-motion";
 
 import { TypeInfoData, TypeComparision } from "../../utils/constants";
 
@@ -88,14 +90,47 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 								Fold Change
 							</Header>
 							{this.props.barPlotData.length > 0 ? (
-								<PlotBar {...this.props} />
+								<>
+									<PlotBar {...this.props} />
+									<Container
+										textAlign="center"
+										as="a"
+										href="#map"
+									>
+										Pathway Maps
+										<br />
+										<motion.div
+											animate={{
+												y: [0, 2, 5, 7, 10, 7, 5, 2, 0],
+												scale: [
+													1,
+													1,
+													1,
+													1.5,
+													2,
+													1.5,
+													1,
+													1,
+													1
+												]
+											}}
+											transition={{
+												duration: 1,
+												loop: 5,
+												repeatDelay: 1
+											}}
+										>
+											<Icon name="arrow down" />
+										</motion.div>
+									</Container>
+								</>
 							) : null}
 						</Segment>
 					</GridColumn>
 				</Grid.Row>
 				<Grid.Row centered>
 					<GridColumn>
-						<Segment padded="very">
+						<Segment id="map" padded="very">
 							<Header as="h3">
 								<Icon name="image" />
 								Pathway Image
