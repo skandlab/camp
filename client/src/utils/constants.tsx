@@ -26,10 +26,10 @@ export const ROUTE_PREFIX = "/ui";
 export const ROUTE_HOME = ROUTE_PREFIX + "/";
 export const ROUTE_ERROR = ROUTE_PREFIX + "/error";
 export const ROUTE_TEAM = ROUTE_PREFIX + "/team";
-export const ROUTE_HEATMAP = ROUTE_PREFIX + "/heatmap";
+export const ROUTE_HEATMAP = ROUTE_PREFIX + "/compare";
 export const ROUTE_HEATMAP_CMP = ROUTE_HEATMAP + "/:comparisionType";
 export const ROUTE_HEATMAP_IMAGE = ROUTE_HEATMAP_CMP + "/:pathwayId/:tumorType";
-export const ROUTE_PATHWAY_SEARCH = ROUTE_PREFIX + "/search";
+export const ROUTE_PATHWAY_SEARCH = ROUTE_PREFIX + "/browse";
 export const ROUTE_PATHWAY_SEARCH_IMAGE =
 	ROUTE_PATHWAY_SEARCH + "/:pathwayId/:tumorType";
 

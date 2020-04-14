@@ -78,11 +78,11 @@ export const Features = () => (
 					examples={[
 						{
 							text: "oxidative phosphorylation in LUAD",
-							href: "/ui/search/00190/LUAD"
+							href: ROUTE_PATHWAY_SEARCH + "/00190/LUAD"
 						},
 						{
 							text: "tryptophan metabolism in CRC",
-							href: "/ui/search/00380/CRC"
+							href: ROUTE_PATHWAY_SEARCH + "/00380/CRC"
 						}
 					]}
 				>
@@ -105,12 +105,12 @@ export const Features = () => (
 						{
 							text:
 								"oxidative phosphorylation in CRC in cancer vs stroma",
-							href: "/ui/heatmap/cs/00190/CRC"
+							href: ROUTE_HEATMAP + "/cs/00190/CRC"
 						},
 						{
 							text:
 								"tryptophan metabolism in LUAD in cancer vs cell-line",
-							href: "/ui/heatmap/cc/00380/LUAD"
+							href: ROUTE_HEATMAP + "/cc/00380/LUAD"
 						}
 					]}
 				>
