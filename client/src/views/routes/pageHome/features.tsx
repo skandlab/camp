@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Fragment } from "react";
 import {
 	Card,
 	Icon,
@@ -55,11 +55,11 @@ const FeatureCard = (props: Props) => (
 			<small>
 				examples: <br />
 				{props.examples.map(val => (
-					<>
+					<Fragment key={val.text}>
 						<Icon name="linkify" />
 						<a href={val.href}>{val.text}</a>
 						<br />
-					</>
+					</Fragment>
 				))}
 			</small>
 		</Card.Content>
