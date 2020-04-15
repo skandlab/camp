@@ -37,12 +37,11 @@ const AnimatedArrowDown = () => (
 		<br />
 		<motion.div
 			animate={{
-				y: [0, 2, 5, 7, 10, 7, 5, 2, 0],
-				scale: [1, 1, 1, 1.5, 3, 1.5, 1, 1, 1]
+				y: [0, 2, 5, 7, 10, 7, 5, 2, 0]
 			}}
 			transition={{
 				duration: 1,
-				loop: 1,
+				loop: 2,
 				repeatDelay: 1
 			}}
 		>
