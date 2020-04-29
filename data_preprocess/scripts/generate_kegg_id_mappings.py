@@ -2,6 +2,9 @@ import pandas as pd
 import requests
 import io
 
+INPUT_FILE_GENESET = "source/genes_set_wise.csv"
+OUTPUT_FILE_MAPPING_ID = "source/id_mapping_db.csv"
+
 ### get required pathways for the web app
 replace_dict = {
     "parkinsons disease": "parkinson disease",
@@ -19,7 +22,7 @@ replace_dict = {
     "o glycan biosynthesis": "other types of oglycan biosynthesis",
 }
 
-df = pd.read_csv("source/genes_set_wise.csv", index_col=0)
+df = pd.read_csv(INPUT_FILE_GENESET, index_col=0)
 required_pathways = (
     df.gs_name.str.split("KEGG_", expand=True)
     .iloc[:, 1]
@@ -64,4 +67,4 @@ kegg_mapper = kegg_mapper.loc[~kegg_mapper.kegg_id.isin(["00514"])]
 
 kegg_mapper = kegg_mapper.sort_values(by="pathway")
 
-kegg_mapper.to_csv("source/id_mapping_db.csv", index=True)
+kegg_mapper.to_csv(OUTPUT_FILE_MAPPING_ID, index=True)

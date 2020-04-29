@@ -24,3 +24,6 @@ with open(settings.DATA_CS_PER_TUMOR, "r") as f:
 
 with open(settings.DATA_CN_PER_TUMOR, "r") as f:
     cn_per_tumor = json.load(f)
+
+with open(settings.DATA_TUMOR_ABBR, "r") as f:
+    data_tumor_abbr = json.load(f)

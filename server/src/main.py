@@ -17,24 +17,7 @@ app = Blueprint(
     "/metadata", methods=["GET"],
 )
 def metadata():
-    return jsonify(
-        {
-            "tumors": [
-                {
-                    "value": tumor,
-                    "text": tumor,
-                    "description": settings.DATA_TUMOR_ABBR[tumor],
-                }
-                for tumor in dao.cc_per_tumor["columns"]
-            ],
-            "pathways": [
-                {"value": kegg_id, "text": pathway}
-                for pathway, kegg_id in zip(
-                    dao.cc_per_tumor["index"], dao.cc_per_tumor["kegg_id"]
-                )
-            ],
-        }
-    )
+    return jsonify(dao.data_tumor_abbr)
 
 
 @app.route("/banner", methods=["GET"])
