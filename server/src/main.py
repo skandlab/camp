@@ -26,17 +26,6 @@ def banner():
         return jsonify(json.load(f))
 
 
-@app.route(
-    "/pathway/image/<string:comparision_type>/<string:pathway_id>/<string:tumor_type>",
-    methods=["GET"],
-)
-def pathway_generate_image(comparision_type, pathway_id, tumor_type):
-    pathviewer.call_pathviewer_server(
-        comparision_type=comparision_type, pathway_id=pathway_id, tumor_type=tumor_type
-    )
-    return jsonify({"image generated": True})
-
-
 @app.route("/pathway/compare/<string:comparision_type>", methods=["GET"])
 def pathway_compare_heatmap(comparision_type):
     if comparision_type == "cc":
