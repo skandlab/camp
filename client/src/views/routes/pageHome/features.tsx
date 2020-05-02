@@ -26,7 +26,7 @@ interface Props {
 }
 
 const FeatureCard = (props: Props) => (
-	<Card style={{ width: "480px" }}>
+	<Card>
 		<Card.Content textAlign="left">
 			<Card.Header as="h3">
 				<Icon name={props.icon} />

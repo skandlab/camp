@@ -16,7 +16,7 @@ export const PlotBar = (props: Props) => {
 
 	return (
 		<Segment>
-			<span style={{ margin: "0 0 14px 14px" }}>
+			<span>
 				sort by{" "}
 				<Dropdown
 					inline
