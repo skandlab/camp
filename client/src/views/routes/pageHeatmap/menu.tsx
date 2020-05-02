@@ -10,40 +10,43 @@ import {
 	Dimmer,
 	Loader
 } from "semantic-ui-react";
-import { OPTIONS, TypeComparisionData } from "../../../utils/constants";
-import { HeatMap } from "../../plots/plot_heatmap";
-import { MappingPathwayGene } from ".";
+import { HeatMap } from "../../plots/plotHeatmap";
+import {
+	InterfaceFoldchangePerComparisiontype,
+	InterfaceMappingGenePathways
+} from "../../../utils/interfaces";
 
 interface Props {
-	data_mapGenePathway: MappingPathwayGene[];
-	currentComparisionOption: DropdownItemProps;
-	is_fetching_data_comparision: boolean;
-	update_comparisionOption: (value: string) => void;
-	data_heatmap: TypeComparisionData;
-	is_loading_heatmap: boolean;
+	data_mapGenePathway: InterfaceMappingGenePathways[];
+	comparisionTypeOptions: DropdownItemProps[];
+	currentComparisionTypeOption: DropdownItemProps;
+	is_fetching_data_foldchangePerComparisiontype: boolean;
+	update_comparisionTypeOption: (value: string) => void;
+	data_heatmap: InterfaceFoldchangePerComparisiontype;
+	is_fetching_data_exp: boolean;
 	handle_heatmapClick: (pathwayId: string, tumorType: string) => void;
 }
 
 export const HeatMapMenu = (props: Props) => {
-	const [to_filter_genes, update_to_filter_genes] = useState(false);
-	const [currentGeneOption, update_currentGeneOption] = useState(
+	const [toFilterGenes, toggleToFilterGenes] = useState(false);
+	const [currentGeneOption, updateCurrentGeneOption] = useState(
 		props.data_mapGenePathway[0]
 	);
 
-	let data = to_filter_genes
+	let data = toFilterGenes
 		? {
-				columns: props.data_heatmap.columns,
-				index: props.data_heatmap.index.filter((_, index) =>
+				pathways: props.data_heatmap.pathways,
+				tumorTypes: props.data_heatmap.tumorTypes.filter((_, index) =>
 					currentGeneOption.data.includes(index)
 				),
-				kegg_id: props.data_heatmap.kegg_id.filter((_, index) =>
+				keggIds: props.data_heatmap.keggIds.filter((_, index) =>
 					currentGeneOption.data.includes(index)
 				),
-				values: props.data_heatmap.values.filter((_, index) =>
-					currentGeneOption.data.includes(index)
+				foldChangeValues: props.data_heatmap.foldChangeValues.filter(
+					(_, index) => currentGeneOption.data.includes(index)
 				),
-				abbr: props.data_heatmap.abbr.filter((_, index) =>
-					currentGeneOption.data.includes(index)
+				tumorTypesAbbr: props.data_heatmap.tumorTypesAbbr.filter(
+					(_, index) => currentGeneOption.data.includes(index)
 				)
 		  }
 		: props.data_heatmap;
@@ -64,25 +67,25 @@ export const HeatMapMenu = (props: Props) => {
 					<label>Select comparision type</label>
 					<Dropdown
 						selection
-						loading={props.is_fetching_data_comparision}
-						options={OPTIONS}
-						value={props.currentComparisionOption.value}
+						loading={
+							props.is_fetching_data_foldchangePerComparisiontype
+						}
+						options={props.comparisionTypeOptions}
+						value={props.currentComparisionTypeOption.value}
 						onChange={(_, data) =>
-							props.update_comparisionOption(data.value as string)
+							props.update_comparisionTypeOption(
+								data.value as string
+							)
 						}
 					/>
 				</Form.Field>
 				<Form.Field>
 					<Checkbox
 						label="Filter pathways in which a gene appears"
-						onChange={() =>
-							to_filter_genes
-								? update_to_filter_genes(false)
-								: update_to_filter_genes(true)
-						}
+						onChange={() => toggleToFilterGenes(!toFilterGenes)}
 					/>
 				</Form.Field>
-				{to_filter_genes ? (
+				{toFilterGenes ? (
 					<Form.Field>
 						<label>Select a gene</label>
 						<Dropdown
@@ -91,7 +94,7 @@ export const HeatMapMenu = (props: Props) => {
 							options={props.data_mapGenePathway}
 							defaultValue={props.data_mapGenePathway[0].value}
 							onChange={(_, { value }) =>
-								update_currentGeneOption(
+								updateCurrentGeneOption(
 									props.data_mapGenePathway.filter(
 										option => option.value === value
 									)[0]
@@ -101,9 +104,12 @@ export const HeatMapMenu = (props: Props) => {
 					</Form.Field>
 				) : null}
 			</Form>
-			<Dimmer.Dimmable dimmed={props.is_loading_heatmap} blurring>
+			<Dimmer.Dimmable dimmed={props.is_fetching_data_exp} blurring>
 				<Segment>
-					<Loader active={props.is_loading_heatmap} size="massive" />
+					<Loader
+						active={props.is_fetching_data_exp}
+						size="massive"
+					/>
 					<HeatMap {...data} {...props} />
 				</Segment>
 			</Dimmer.Dimmable>

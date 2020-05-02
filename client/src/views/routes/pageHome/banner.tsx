@@ -1,15 +1,12 @@
 import React from "react";
 import { Message, Grid, MessageProps } from "semantic-ui-react";
 import { GridColumn } from "../../styled/gridColumn";
-import axios from "axios";
-import { urlBanner } from "../../../utils/api";
+import { requestBannerData } from "../../../utils/backendRequests";
 
 interface State {
 	render: boolean;
 	props?: MessageProps;
 }
-
-const request_banner_dict = () => axios(urlBanner());
 
 export class Banner extends React.Component<{}, State> {
 	constructor(props: {}) {
@@ -21,7 +18,7 @@ export class Banner extends React.Component<{}, State> {
 	}
 
 	componentDidMount() {
-		request_banner_dict().then(resp => this.setState({ ...resp.data }));
+		requestBannerData().then(resp => this.setState({ ...resp.data }));
 	}
 
 	render() {

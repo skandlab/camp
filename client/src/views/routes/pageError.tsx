@@ -1,6 +1,6 @@
 import React from "react";
 import { Grid, Header, Icon, Button } from "semantic-ui-react";
-import { browserHistory } from "../../utils/browser_history";
+import { browserHistory } from "../../utils/browserHistory";
 import { GridColumn } from "../styled/gridColumn";
 import { Members } from "../../utils/constants";
 

@@ -9,9 +9,9 @@ import {
 	Responsive,
 	Divider
 } from "semantic-ui-react";
-import { browserHistory } from "../../../utils/browser_history";
+import { browserHistory } from "../../../utils/browserHistory";
 import { GridColumn } from "../../styled/gridColumn";
-import { ROUTE_PATHWAY_SEARCH, ROUTE_HEATMAP } from "../../../utils/constants";
+import { ROUTES } from "../../../utils/routes";
 
 interface Props {
 	title: string;
@@ -74,15 +74,15 @@ export const Features = () => (
 					title="Browse Pathways"
 					icon="search"
 					buttonText="Let's browse"
-					buttonHref={ROUTE_PATHWAY_SEARCH}
+					buttonHref={ROUTES.Browse.push("", "")}
 					examples={[
 						{
 							text: "oxidative phosphorylation in LUAD",
-							href: ROUTE_PATHWAY_SEARCH + "/00190/LUAD"
+							href: ROUTES.Browse.push("00190", "LUAD")
 						},
 						{
 							text: "tryptophan metabolism in CRC",
-							href: ROUTE_PATHWAY_SEARCH + "/00380/CRC"
+							href: ROUTES.Browse.push("00380", "CRC")
 						}
 					]}
 				>
@@ -100,17 +100,17 @@ export const Features = () => (
 					title="Compare Pathways"
 					icon="th"
 					buttonText="Give it a try"
-					buttonHref={ROUTE_HEATMAP}
+					buttonHref={ROUTES.Compare.push("", "", "")}
 					examples={[
 						{
 							text:
 								"oxidative phosphorylation in CRC in cancer vs stroma",
-							href: ROUTE_HEATMAP + "/cs/00190/CRC"
+							href: ROUTES.Compare.push("cs", "00190", "CRC")
 						},
 						{
 							text:
 								"tryptophan metabolism in LUAD in cancer vs cell-line",
-							href: ROUTE_HEATMAP + "/cc/00380/LUAD"
+							href: ROUTES.Compare.push("cc", "00380", "LUAD")
 						}
 					]}
 				>

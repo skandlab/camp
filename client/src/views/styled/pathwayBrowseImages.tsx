@@ -13,17 +13,17 @@ import {
 } from "semantic-ui-react";
 import { motion } from "framer-motion";
 
-import { TypeInfoData, TypeComparision } from "../../utils/constants";
-
-import { urlPathwayImage } from "../../utils/api";
 import { AppImage } from "./image";
-import { PlotBar } from "../plots/plot_bar";
+import { PlotBar } from "../plots/plotBar";
 import { GridColumn } from "./gridColumn";
+import { InterfaceExpression } from "../../utils/interfaces";
+import { TypeComparision } from "../../utils/constants";
+import { requestImage } from "../../utils/backendRequests";
 
 interface Props {
-	tumorType: string;
-	pathwayId: string;
-	barPlotData: TypeInfoData[];
+	currentPathwayOption: DropdownItemProps;
+	currentTumorOption: DropdownItemProps;
+	data_barplot: InterfaceExpression[];
 	imageData: DropdownItemProps[];
 }
 
@@ -74,24 +74,27 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 							<Label color={val.color1}>{val.arrtext[0]}</Label>{" "}
 							<small>{val.arrtext[1]}</small>
 							<Label color={val.color2}>{val.arrtext[2]}</Label>
-							<Label size="mini">{this.props.tumorType}</Label>
+							<Label size="mini">
+								{this.props.currentTumorOption.text}
+							</Label>
 						</Header>
 					</Menu.Item>
 				),
 				render: () => (
 					<Tab.Pane attached={false}>
 						<AppImage
-							src={urlPathwayImage({
-								comparisionType: val.value as TypeComparision,
-								...this.props
-							})}
+							src={requestImage(
+								val.value as TypeComparision,
+								this.props.currentPathwayOption.value as string,
+								this.props.currentTumorOption.text as string
+							)}
 							alt={
 								"comparision type: " +
 								val.text +
 								", tumor type: " +
-								this.props.tumorType +
+								this.props.currentTumorOption.text +
 								", pathwayId: " +
-								this.props.pathwayId
+								this.props.currentPathwayOption.value
 							}
 						/>
 					</Tab.Pane>
@@ -108,7 +111,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 								<Icon name="chart bar" />
 								Fold Change
 							</Header>
-							{this.props.barPlotData.length > 0 ? (
+							{this.props.data_barplot.length > 0 ? (
 								<>
 									<PlotBar {...this.props} />
 									<AnimatedArrowDown />

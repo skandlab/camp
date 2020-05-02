@@ -4,7 +4,7 @@ import { About } from "./about";
 import { Features } from "./features";
 import { Banner } from "./banner";
 
-export const Home = () => (
+export const HomePage = () => (
 	<>
 		<Banner />
 		<Features />

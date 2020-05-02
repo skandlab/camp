@@ -1,8 +1,8 @@
 import React from "react";
 import { Grid, Segment, Header } from "semantic-ui-react";
 import { AppImage } from "../../styled/image";
-import { URL_IMAGE } from "../../../utils/constants";
 import { GridColumn } from "../../styled/gridColumn";
+import { IMAGE_URL } from "../../../utils/backendRequests";
 
 export const About = () => (
 	<Grid.Row centered>
@@ -52,7 +52,7 @@ export const About = () => (
 					</li>
 				</ul>
 				<AppImage
-					src={URL_IMAGE + "/homepage_banner.png"}
+					src={IMAGE_URL + "/homepage_banner.png"}
 					alt="home page banner"
 				/>
 			</Segment>

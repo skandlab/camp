@@ -2,27 +2,19 @@ import React from "react";
 import { Grid } from "semantic-ui-react";
 import { Router, Switch, Route, Redirect } from "react-router-dom";
 
-import { Home } from "./pageHome";
-import { ErrorPage } from "./pageError";
 import { Navbar } from "../styled/navbar";
 
-import {
-	ROUTE_HOME,
-	ROUTE_HEATMAP_IMAGE,
-	ROUTE_ERROR,
-	ROUTE_PATHWAY_SEARCH,
-	ROUTE_TEAM,
-	ROUTE_HEATMAP,
-	ROUTE_HEATMAP_CMP,
-	ROUTE_PATHWAY_SEARCH_IMAGE
-} from "../../utils/constants";
-import { browserHistory } from "../../utils/browser_history";
+import { HomePage } from "./pageHome";
 import { HeatMapPage } from "./pageHeatmap";
 import { SearchPage } from "./pageSearch";
 import { PageTeam } from "./pageTeam";
+import { ErrorPage } from "./pageError";
+
+import { browserHistory } from "../../utils/browserHistory";
+import { ROUTES } from "../../utils/routes";
 
 interface State {
-	currentUrl: string;
+	currentRoute: string;
 }
 
 export class AppRouter extends React.Component<{}, State> {
@@ -30,14 +22,14 @@ export class AppRouter extends React.Component<{}, State> {
 		super(props);
 
 		this.state = {
-			currentUrl: window.location.pathname
+			currentRoute: window.location.pathname
 		};
 	}
 
 	componentDidMount() {
 		//@ts-ignore
 		this.unlisten = browserHistory.listen(location => {
-			this.setState({ currentUrl: location.pathname });
+			this.setState({ currentRoute: location.pathname });
 		});
 	}
 
@@ -52,28 +44,37 @@ export class AppRouter extends React.Component<{}, State> {
 				<Navbar {...this.state} />
 				<Router history={browserHistory}>
 					<Switch>
-						<Route exact path={ROUTE_HOME} component={Home} />
-						<Route exact path={ROUTE_ERROR} component={ErrorPage} />
 						<Route
 							exact
-							path={[ROUTE_HEATMAP_IMAGE, ROUTE_HEATMAP_CMP]}
+							path={ROUTES.Compare.routes}
 							component={HeatMapPage}
 						/>
 						<Redirect
 							exact
-							from={ROUTE_HEATMAP}
-							to={ROUTE_HEATMAP + "/cs"}
+							from={ROUTES.Compare.routes[0]}
+							to={ROUTES.Compare.push()}
 						/>
 						<Route
 							exact
-							path={[
-								ROUTE_PATHWAY_SEARCH,
-								ROUTE_PATHWAY_SEARCH_IMAGE
-							]}
+							path={ROUTES.Browse.routes}
 							component={SearchPage}
 						/>
-						<Route exact path={ROUTE_TEAM} component={PageTeam} />
-						<Redirect from="*" to="/ui" />
+						<Route
+							exact
+							path={ROUTES.Team.routes}
+							component={PageTeam}
+						/>
+						<Route
+							exact
+							path={ROUTES.Error.routes}
+							component={ErrorPage}
+						/>
+						<Route
+							exact
+							path={ROUTES.Home.routes}
+							component={HomePage}
+						/>
+						{/* <Redirect from="*" to={ROUTES.Home.push()} /> */}
 					</Switch>
 				</Router>
 			</Grid>

@@ -8,38 +8,13 @@ import {
 	Dropdown
 } from "semantic-ui-react";
 
-import {
-	URL_NAVBAR_LOGO,
-	ROUTE_HEATMAP,
-	ROUTE_PATHWAY_SEARCH,
-	ROUTE_HOME,
-	ROUTE_TEAM,
-	ROUTE_ERROR
-} from "../../utils/constants";
-import { browserHistory } from "../../utils/browser_history";
+import { URL_NAVBAR_LOGO } from "../../utils/constants";
+import { browserHistory } from "../../utils/browserHistory";
+import { ROUTES_ARRAY, ROUTES } from "../../utils/routes";
 
 interface Props {
-	currentUrl: string;
+	currentRoute: string;
 }
-
-const MenuItems = [
-	{
-		name: "Home",
-		route: ROUTE_HOME
-	},
-	{
-		name: "Browse Pathways",
-		route: ROUTE_PATHWAY_SEARCH
-	},
-	{
-		name: "Compare Pathways",
-		route: ROUTE_HEATMAP + "/cs"
-	},
-	{
-		name: "Team",
-		route: ROUTE_TEAM
-	}
-];
 
 const CommonMenu = () => (
 	<>
@@ -48,7 +23,7 @@ const CommonMenu = () => (
 				size="mini"
 				src={URL_NAVBAR_LOGO}
 				alt="CaMP-logo"
-				onClick={() => browserHistory.push(ROUTE_HOME)}
+				onClick={() => browserHistory.push(ROUTES.Home.push())}
 			/>
 		</Menu.Item>
 		<Menu.Item>
@@ -71,37 +46,45 @@ const CommonMenu = () => (
 	</>
 );
 
-const ComputerMenu = (props: { activeIndex: number }) => (
+const ComputerMenu = (props: { currentRoute: string }) => (
 	<Menu fluid borderless>
 		<CommonMenu />
 		<Menu.Menu position="right">
-			{MenuItems.map((val, index) => (
-				<Menu.Item
-					key={val.route}
-					name={val.name}
-					active={props.activeIndex === index}
-					onClick={() => browserHistory.push(val.route)}
-				/>
-			))}
+			{ROUTES_ARRAY.map(
+				val =>
+					val.show && (
+						<Menu.Item
+							key={val.name}
+							name={val.name}
+							active={val.match(props.currentRoute)}
+							onClick={() => browserHistory.push(val.push())}
+						/>
+					)
+			)}
 		</Menu.Menu>
 	</Menu>
 );
 
-const MobileMenu = (props: { activeIndex: number }) => (
+const MobileMenu = (props: { currentRoute: string }) => (
 	<Menu fluid borderless>
 		<CommonMenu />
 		<Menu.Menu position="right">
 			<Menu.Item>
 				<Dropdown icon="bars">
 					<Dropdown.Menu>
-						{MenuItems.map((val, index) => (
-							<Dropdown.Item
-								key={val.route}
-								text={val.name}
-								selected={props.activeIndex === index}
-								onClick={() => browserHistory.push(val.route)}
-							/>
-						))}
+						{ROUTES_ARRAY.map(
+							val =>
+								val.show && (
+									<Dropdown.Item
+										key={val.name}
+										text={val.name}
+										selected={val.match(props.currentRoute)}
+										onClick={() =>
+											browserHistory.push(val.push())
+										}
+									/>
+								)
+						)}
 					</Dropdown.Menu>
 				</Dropdown>
 			</Menu.Item>
@@ -109,38 +92,21 @@ const MobileMenu = (props: { activeIndex: number }) => (
 	</Menu>
 );
 
-export const Navbar = (props: Props) => {
-	let activeIndex = 0;
-
-	if (props.currentUrl.startsWith(ROUTE_PATHWAY_SEARCH)) {
-		activeIndex = 1;
-	}
-	if (props.currentUrl.startsWith(ROUTE_HEATMAP)) {
-		activeIndex = 2;
-	}
-	if (props.currentUrl === ROUTE_TEAM) {
-		activeIndex = 3;
-	}
-	if (props.currentUrl === ROUTE_ERROR) {
-		activeIndex = 4;
-	}
-
-	return (
-		<Grid.Row centered className="menuRow">
-			<Grid.Column
-				mobile={16}
-				tablet={16}
-				computer={16}
-				largeScreen={15}
-				widescreen={12}
-			>
-				<Responsive minWidth={Responsive.onlyMobile.maxWidth}>
-					<ComputerMenu activeIndex={activeIndex} />
-				</Responsive>
-				<Responsive maxWidth={Responsive.onlyMobile.maxWidth}>
-					<MobileMenu activeIndex={activeIndex} />
-				</Responsive>
-			</Grid.Column>
-		</Grid.Row>
-	);
-};
+export const Navbar = (props: Props) => (
+	<Grid.Row centered className="menuRow">
+		<Grid.Column
+			mobile={16}
+			tablet={16}
+			computer={16}
+			largeScreen={15}
+			widescreen={12}
+		>
+			<Responsive minWidth={Responsive.onlyMobile.maxWidth}>
+				<ComputerMenu currentRoute={props.currentRoute} />
+			</Responsive>
+			<Responsive maxWidth={Responsive.onlyMobile.maxWidth}>
+				<MobileMenu currentRoute={props.currentRoute} />
+			</Responsive>
+		</Grid.Column>
+	</Grid.Row>
+);

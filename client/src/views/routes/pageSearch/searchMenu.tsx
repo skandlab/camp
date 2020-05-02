@@ -12,15 +12,22 @@ import {
 interface Props {
 	pathwayOptions: DropdownItemProps[];
 	tumorOptions: DropdownItemProps[];
+	currentPathwayOption: DropdownItemProps;
+	currentTumorOption: DropdownItemProps;
 	is_fetching_data: boolean;
-	currentTumorType: string;
-	currentPathwayId: string;
-	handle_submitButton: (pathwayId: string, tumorType: string) => void;
+	handle_submitButton: (
+		currentPathwayOption: DropdownItemProps,
+		currentTumorOption: DropdownItemProps
+	) => void;
 }
 
 export const SearchMenu = (props: Props) => {
-	const [currentPathway, updatePathway] = useState(props.currentPathwayId);
-	const [currentTumor, updateTumor] = useState(props.currentTumorType);
+	const [currentPathwayOption, updatePathwayOption] = useState(
+		props.currentPathwayOption
+	);
+	const [currentTumorOption, updateTumorOption] = useState(
+		props.currentTumorOption
+	);
 
 	return (
 		<Segment padded="very">
@@ -35,10 +42,14 @@ export const SearchMenu = (props: Props) => {
 						fluid
 						search
 						selection
-						value={currentPathway}
+						value={currentPathwayOption.value}
 						options={props.pathwayOptions}
 						onChange={(_, { value }) =>
-							updatePathway(value as string)
+							updatePathwayOption(
+								props.pathwayOptions.filter(
+									option => option.value === value
+								)[0]
+							)
 						}
 					/>
 				</Form.Field>
@@ -47,10 +58,14 @@ export const SearchMenu = (props: Props) => {
 					<Dropdown
 						fluid
 						selection
-						value={currentTumor}
+						value={currentTumorOption.value}
 						options={props.tumorOptions}
-						onChange={(_, { value }) =>
-							updateTumor(value as string)
+						onChange={(_, { options, value }) =>
+							updateTumorOption(
+								props.tumorOptions.filter(
+									option => option.value === value
+								)[0]
+							)
 						}
 					/>
 				</Form.Field>
@@ -58,11 +73,14 @@ export const SearchMenu = (props: Props) => {
 					<Button
 						color="green"
 						loading={props.is_fetching_data}
-						disabled={currentTumor === "" || currentPathway === ""}
+						disabled={
+							currentTumorOption.length === 0 ||
+							currentPathwayOption.length === 0
+						}
 						onClick={() =>
 							props.handle_submitButton(
-								currentPathway,
-								currentTumor
+								currentPathwayOption,
+								currentTumorOption
 							)
 						}
 					>

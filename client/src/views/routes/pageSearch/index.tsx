@@ -2,37 +2,33 @@ import React from "react";
 import { SearchMenu } from "./searchMenu";
 import { PathwayBrowseImages } from "../../styled/pathwayBrowseImages";
 import { DropdownItemProps, Grid, Dimmer, Loader } from "semantic-ui-react";
-import { urlMetadata, urlPathwayInfoData } from "../../../utils/api";
-import {
-	TypeInfoData,
-	ROUTE_ERROR,
-	OPTIONS,
-	ROUTE_PATHWAY_SEARCH
-} from "../../../utils/constants";
-import { browserHistory } from "../../../utils/browser_history";
+import { OPTIONS } from "../../../utils/constants";
+import { browserHistory } from "../../../utils/browserHistory";
 import { GridColumn } from "../../styled/gridColumn";
 
-import axios from "axios";
 import { RouteComponentProps } from "react-router";
+import {
+	InterfaceExpression,
+	InterfaceBrowseOptions
+} from "../../../utils/interfaces";
+import {
+	requestBrowseOptions,
+	requestBarplotExpdata
+} from "../../../utils/backendRequests";
+import { ROUTES } from "../../../utils/routes";
 
 interface Props
 	extends RouteComponentProps<{
-		tumorType: string;
-		pathwayId: string;
+		routeTumorType: string;
+		routePathwayKeggId: string;
 	}> {}
 
-export interface State {
-	pathwayOptions: DropdownItemProps[];
-	tumorOptions: DropdownItemProps[];
-	data_barplot: TypeInfoData[];
+export interface State extends InterfaceBrowseOptions {
+	currentPathwayOption: DropdownItemProps;
+	currentTumorOption: DropdownItemProps;
+	data_barplot: InterfaceExpression[];
 	is_fetching_data: boolean;
-	currentTumorType: string;
-	currentPathwayId: string;
 }
-
-const request_options = () => axios(urlMetadata());
-const request_info = (pathwayId: string, tumorType: string) =>
-	axios(urlPathwayInfoData(pathwayId, tumorType));
 
 export class SearchPage extends React.Component<Props, State> {
 	constructor(props: Props) {
@@ -43,8 +39,8 @@ export class SearchPage extends React.Component<Props, State> {
 			tumorOptions: [],
 			data_barplot: [],
 			is_fetching_data: false,
-			currentTumorType: "",
-			currentPathwayId: ""
+			currentPathwayOption: {},
+			currentTumorOption: {}
 		};
 	}
 
@@ -52,44 +48,65 @@ export class SearchPage extends React.Component<Props, State> {
 	imageRef = React.createRef<HTMLDivElement>();
 
 	componentDidMount() {
-		// get data
-		let { pathwayId, tumorType } = this.props.match.params;
+		requestBrowseOptions()
+			.then(resp => {
+				// get options from backend
+				let {
+					pathwayOptions,
+					tumorOptions
+				} = resp.data as InterfaceBrowseOptions;
 
-		let axios_request_array = [];
-		axios_request_array.push(request_options());
-		if (pathwayId !== undefined && tumorType !== undefined) {
-			axios_request_array.push(request_info(pathwayId, tumorType));
-		} else {
-			pathwayId = "";
-			tumorType = "";
-		}
+				// get params from route
+				let {
+					routePathwayKeggId,
+					routeTumorType
+				} = this.props.match.params;
 
-		axios
-			.all(axios_request_array)
-			.then(resp =>
-				this.setState({
-					pathwayOptions: resp[0].data["pathways"],
-					tumorOptions: resp[0].data["tumors"],
-					is_fetching_data: false,
-					// only if pathwayId and tumorType present on url
-					data_barplot:
-						pathwayId !== "" && tumorType !== ""
-							? resp[1].data
-							: this.state.data_barplot,
-					currentPathwayId:
-						pathwayId !== ""
-							? pathwayId
-							: this.state.currentPathwayId,
-					currentTumorType:
-						pathwayId !== ""
-							? tumorType
-							: this.state.currentTumorType
-				})
-			)
-			.catch(_ => browserHistory.push(ROUTE_ERROR));
+				// only if routePathwayKeggId and tumorTypeText present on url
+				// if present, then get value from tumorOptions data structure
+				if (
+					routePathwayKeggId !== undefined &&
+					routeTumorType !== undefined
+				) {
+					let currentPathwayOption = pathwayOptions.filter(
+						option =>
+							option.value === routePathwayKeggId.toLowerCase()
+					)[0];
+					let currentTumorOption = tumorOptions.filter(
+						option => option.value === routeTumorType.toLowerCase()
+					)[0];
+
+					requestBarplotExpdata(
+						currentPathwayOption.value as string,
+						currentTumorOption.value as string,
+						"all"
+					)
+						.then(response =>
+							this.setState({
+								is_fetching_data: false,
+								data_barplot: response.data,
+								currentPathwayOption: currentPathwayOption,
+								currentTumorOption: currentTumorOption,
+								pathwayOptions: pathwayOptions,
+								tumorOptions: tumorOptions
+							})
+						)
+						.catch(_ => browserHistory.push(ROUTES.Error.push()));
+				} else {
+					this.setState({
+						is_fetching_data: false,
+						pathwayOptions: pathwayOptions,
+						tumorOptions: tumorOptions
+					});
+				}
+			})
+			.catch(_ => browserHistory.push(ROUTES.Error.push()));
 	}
 
-	handle_submitButton = (pathwayId: string, tumorType: string) =>
+	handle_submitButton = (
+		currentPathwayOption: DropdownItemProps,
+		currentTumorOption: DropdownItemProps
+	) =>
 		// turn on loading
 		this.setState(
 			{
@@ -97,23 +114,26 @@ export class SearchPage extends React.Component<Props, State> {
 			},
 			() =>
 				// get data
-				request_info(pathwayId, tumorType)
+				requestBarplotExpdata(
+					currentPathwayOption.value as string,
+					currentTumorOption.value as string,
+					"all"
+				)
 					.then(response =>
 						this.setState(
 							{
 								data_barplot: response.data,
 								is_fetching_data: false,
-								currentTumorType: tumorType,
-								currentPathwayId: pathwayId
+								currentPathwayOption: currentPathwayOption,
+								currentTumorOption: currentTumorOption
 							},
 							() => {
 								// change url
 								browserHistory.push(
-									[
-										ROUTE_PATHWAY_SEARCH,
-										pathwayId,
-										tumorType
-									].join("/")
+									ROUTES.Browse.push(
+										currentPathwayOption.value as string,
+										currentTumorOption.text as string
+									)
 								);
 
 								// scrollTo image
@@ -125,7 +145,7 @@ export class SearchPage extends React.Component<Props, State> {
 							}
 						)
 					)
-					.catch(_ => browserHistory.push(ROUTE_ERROR))
+					.catch(_ => browserHistory.push(ROUTES.Error.push()))
 		);
 
 	render() {
@@ -142,9 +162,7 @@ export class SearchPage extends React.Component<Props, State> {
 						<div ref={this.imageRef} />
 						<PathwayBrowseImages
 							imageData={OPTIONS}
-							barPlotData={this.state.data_barplot}
-							tumorType={this.state.currentTumorType}
-							pathwayId={this.state.currentPathwayId}
+							{...this.state}
 						/>
 					</>
 				)}
