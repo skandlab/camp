@@ -1,6 +1,6 @@
 const ROUTE_PREFIX = "/ui";
 
-const ROUTE_HOME = ROUTE_PREFIX + "/";
+const ROUTE_HOME = ROUTE_PREFIX;
 const ROUTE_BROWSE = ROUTE_PREFIX + "/browse";
 const ROUTE_COMPARE = ROUTE_PREFIX + "/compare";
 const ROUTE_TEAM = ROUTE_PREFIX + "/team";
