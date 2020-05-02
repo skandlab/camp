@@ -20,6 +20,7 @@ OUTFILE_DATA_MAP_COMPARISIONTYPE_COLUMNNAME = (
     "data/mapping_comparisiontype_columnname.json"
 )
 OUTFILE_EXP = "data/exp.csv"
+OUTFILE_BANNER = "data/banner.json"
 
 
 DATA_TUMOR_ABBR = {
@@ -129,11 +130,7 @@ with open(OUTFILE_DATA_TUMOR_ABBR, "w") as f:
     json.dump(
         {
             "tumorOptions": [
-                {
-                    "value": tumor.lower(),
-                    "text": tumor,
-                    "description": DATA_TUMOR_ABBR[tumor],
-                }
+                {"value": tumor, "text": tumor, "description": DATA_TUMOR_ABBR[tumor],}
                 for tumor in DATA_TUMOR_ABBR.keys()
             ],
             "pathwayOptions": [
@@ -150,5 +147,19 @@ with open(OUTFILE_DATA_MAP_COMPARISIONTYPE_COLUMNNAME, "w") as f:
     json.dump(
         DATA_MAP_COMPARISIONTYPE_COLUMNNAME, f,
     )
+
+with open(OUTFILE_BANNER, "w") as f:
+    json.dump(
+        {
+            "render": False,
+            "props": {
+                "warning": True,
+                "header": "Down for maintenance",
+                "content": "The website will be down for maintainance on 24th April, 2020 between 2pm and 4pm Singapore   +++time.",
+            },
+        },
+        f,
+    )
+
 
 shutil.copyfile(INPUT_EXP, OUTFILE_EXP)
