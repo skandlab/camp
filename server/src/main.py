@@ -1,9 +1,10 @@
 from flask import jsonify, Blueprint
-from . import pathviewer
 from . import dao
 from . import settings
+from . import service
 import json
-import numpy as np
+
+# import numpy as np
 from logging import getLogger
 
 LOGGER = getLogger(__name__)
@@ -14,38 +15,54 @@ app = Blueprint(
 
 
 @app.route(
-    "/metadata", methods=["GET"],
+    "/browse/options", methods=["GET"],
 )
-def metadata():
+def browse_options():
+    """
+    returns
+
+    dictionary:
+        - tumors: 
+            - value
+            - text
+            - description: full form of tumor type
+        - pathways:
+            - value: kegg id
+            - text: descriptive text
+    """
     return jsonify(dao.data_tumor_abbr)
 
 
 @app.route("/banner", methods=["GET"])
 def banner():
+    """
+    returns
+
+    - preformatted data to show in home page banner
+    """
     with open(settings.BANNER_FILE_PATH, "r") as f:
         return jsonify(json.load(f))
 
 
-@app.route("/pathway/compare/<string:comparision_type>", methods=["GET"])
-def pathway_compare_heatmap(comparision_type):
-    if comparision_type == "cc":
-        return jsonify(dao.cc_per_tumor)
-    elif comparision_type == "cn":
-        return jsonify(dao.cn_per_tumor)
-    else:
-        return jsonify(dao.cs_per_tumor)
+@app.route("/foldchange/<string:comparision_type>", methods=["GET"])
+def fold_change_per_comparision_type(comparision_type):
+    try:
+        return jsonify(dao.foldchange_per_tumortype[comparision_type])
+    except KeyError:
+        return jsonify("invalid comparision type", 400)
 
 
-@app.route("/pathway/gene", methods=["GET"])
-def pathway_compare_heatmap_gene():
+# TODO doc
+@app.route("/gene/pathway/all", methods=["GET"])
+def map_gene_pathway():
     return jsonify(dao.mapping_gene_pathways)
 
 
 @app.route(
-    "/pathway/info/<string:comparision_type>/<string:pathway_id>/<string:tumor>",
+    "/exp/<string:pathway_id>/<string:tumor>/<string:comparision_type>",
     methods=["GET"],
 )
-def pathway_compare_info(comparision_type, pathway_id, tumor):
+def exp(pathway_id, tumor, comparision_type):
     """
     Return:
     {
@@ -62,211 +79,20 @@ def pathway_compare_info(comparision_type, pathway_id, tumor):
     the key in barplot should be same as value in dropdown
     """
 
-    __df = dao.df_info
-
-    # select required tumor type
-    __df = __df.loc[__df.cancer_type.isin([tumor])]
-
-    # only select required genes
-    __df = __df.loc[
-        np.intersect1d(dao.mapping_pathway_genes[pathway_id], __df.index.tolist()),
-        settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type],
-    ]
-
-    __result = []
-    __result.append(
-        {
-            "text": "alphabetically",
-            "value": "alphabetically",
-            "data": [
-                {
-                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
-                        0
-                    ],
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 0].values.tolist(),
-                },
-                {
-                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
-                        1
-                    ],
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 1].values.tolist(),
-                },
-            ],
-        }
+    return jsonify(
+        service.calculate_exp_barplot_data(tumor, pathway_id, [comparision_type])
     )
-
-    __df["diff"] = (
-        __df[settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][1]]
-        - __df[settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][0]]
-    )
-    __df.sort_values(by="diff", inplace=True)
-    __result.append(
-        {
-            "text": "fold change",
-            "value": "fold_change",
-            "data": [
-                {
-                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
-                        0
-                    ],
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 0].values.tolist(),
-                },
-                {
-                    "name": settings.DATA_MAP_COMPARISIONTYPE_COLUMNS[comparision_type][
-                        1
-                    ],
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 1].values.tolist(),
-                },
-            ],
-        }
-    )
-
-    return jsonify(__result)
 
 
 @app.route(
-    "/pathway/info/<string:pathway_id>/<string:tumor>", methods=["GET"],
+    "/exp/<string:pathway_id>/<string:tumor>/all", methods=["GET"],
 )
-def pathway_all_info(pathway_id, tumor):
-    __df = dao.df_info
-
-    # select required tumor type
-    __df = __df.loc[__df.cancer_type.isin([tumor])]
-
-    # only select required genes
-    __df = __df.loc[
-        np.intersect1d(dao.mapping_pathway_genes[pathway_id], __df.index.tolist()),
-        ["cancer", "stroma", "normal", "ccle"],
-    ]
-
-    __result = []
-    __result.append(
-        {
-            "text": "alphabetically",
-            "value": "alphabetically",
-            "data": [
-                {
-                    "name": "cancer",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 0].values.tolist(),
-                },
-                {
-                    "name": "stroma",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 1].values.tolist(),
-                },
-                {
-                    "name": "normal",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 2].values.tolist(),
-                },
-                {
-                    "name": "ccle",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 3].values.tolist(),
-                },
-            ],
-        }
+def exp_compare_type_all(pathway_id, tumor):
+    return jsonify(
+        service.calculate_exp_barplot_data(
+            tumor, pathway_id, list(dao.mapping_comparisiontype_columnname.keys())
+        )
     )
-
-    __df["diff"] = __df["stroma"] - __df["cancer"]
-    __df.sort_values(by="diff", inplace=True)
-    __result.append(
-        {
-            "text": "fold_change cancer v/s stroma",
-            "value": "fold_change_cs",
-            "data": [
-                {
-                    "name": "cancer",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 0].values.tolist(),
-                },
-                {
-                    "name": "stroma",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 1].values.tolist(),
-                },
-                {
-                    "name": "normal",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 2].values.tolist(),
-                },
-                {
-                    "name": "ccle",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 3].values.tolist(),
-                },
-            ],
-        }
-    )
-
-    __df["diff"] = __df["normal"] - __df["cancer"]
-    __df.sort_values(by="diff", inplace=True)
-    __result.append(
-        {
-            "text": "fold_change cancer v/s normal",
-            "value": "fold_change_cn",
-            "data": [
-                {
-                    "name": "cancer",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 0].values.tolist(),
-                },
-                {
-                    "name": "stroma",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 1].values.tolist(),
-                },
-                {
-                    "name": "normal",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 2].values.tolist(),
-                },
-                {
-                    "name": "ccle",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 3].values.tolist(),
-                },
-            ],
-        }
-    )
-
-    __df["diff"] = __df["ccle"] - __df["cancer"]
-    __df.sort_values(by="diff", inplace=True)
-    __result.append(
-        {
-            "text": "fold_change cancer v/s cell-line",
-            "value": "fold_change_cc",
-            "data": [
-                {
-                    "name": "cancer",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 0].values.tolist(),
-                },
-                {
-                    "name": "stroma",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 1].values.tolist(),
-                },
-                {
-                    "name": "normal",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 2].values.tolist(),
-                },
-                {
-                    "name": "ccle",
-                    "x": __df.index.tolist(),
-                    "y": __df.iloc[:, 3].values.tolist(),
-                },
-            ],
-        }
-    )
-
-    return jsonify(__result)
 
 
 @app.errorhandler

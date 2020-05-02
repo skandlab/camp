@@ -16,14 +16,11 @@ with open(settings.DATA_MAPPING_PATHWAY_GENES, "r") as f:
 with open(settings.DATA_MAPPING_GENE_PATHWAYS, "r") as f:
     mapping_gene_pathways = json.load(f)
 
-with open(settings.DATA_CC_PER_TUMOR, "r") as f:
-    cc_per_tumor = json.load(f)
-
-with open(settings.DATA_CS_PER_TUMOR, "r") as f:
-    cs_per_tumor = json.load(f)
-
-with open(settings.DATA_CN_PER_TUMOR, "r") as f:
-    cn_per_tumor = json.load(f)
+with open(settings.DATA_FOLDCHANGE_PER_TUMORTYPE, "r") as f:
+    foldchange_per_tumortype = json.load(f)
 
 with open(settings.DATA_TUMOR_ABBR, "r") as f:
     data_tumor_abbr = json.load(f)
+
+with open(settings.DATA_MAP_COMPARISIONTYPE_COLUMNNAME, "r") as f:
+    mapping_comparisiontype_columnname = json.load(f)
