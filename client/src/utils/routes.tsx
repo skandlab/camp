@@ -6,6 +6,19 @@ const ROUTE_COMPARE = ROUTE_PREFIX + "/compare";
 const ROUTE_TEAM = ROUTE_PREFIX + "/team";
 const ROUTE_ERROR = ROUTE_PREFIX + "/error";
 
+const PARAMS_BROWSE = {
+	pathwayKeggIdFromRoute: "",
+	tumorTypeFromRoute: ""
+};
+export type ROUTER_PARAMS_BROWSE = typeof PARAMS_BROWSE;
+
+const PARAMS_COMPARE = {
+	comparisionTypeFromRoute: "",
+	pathwayKeggIdFromRoute: "",
+	tumorTypeFromRoute: ""
+};
+export type ROUTER_PARAMS_COMPARE = typeof PARAMS_COMPARE;
+
 export const ROUTES = {
 	Home: {
 		name: "Home",
@@ -20,7 +33,7 @@ export const ROUTES = {
 		show: true,
 		routes: [
 			ROUTE_BROWSE,
-			ROUTE_BROWSE + "/:routePathwayKeggId/:routeTumorType"
+			ROUTE_BROWSE + "/:" + Object.keys(PARAMS_BROWSE).join("/:")
 		],
 		push: (routePathwayKeggId: string = "", routeTumorType: string = "") =>
 			[ROUTE_BROWSE, routePathwayKeggId, routeTumorType]
@@ -34,8 +47,8 @@ export const ROUTES = {
 		show: true,
 		routes: [
 			ROUTE_COMPARE,
-			ROUTE_COMPARE + "/:comparisionType",
-			ROUTE_COMPARE + "/:comparisionType/:pathwayKeggId/:tumorTypeValue"
+			ROUTE_COMPARE + "/:" + Object.keys(PARAMS_COMPARE)[0],
+			ROUTE_COMPARE + "/:" + Object.keys(PARAMS_COMPARE).join("/:")
 		],
 		push: (
 			comparisionType: string = "cs",

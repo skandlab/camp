@@ -4,7 +4,6 @@ import {
 	Header,
 	Label,
 	AccordionTitleProps,
-	DropdownItemProps,
 	Tab,
 	Menu,
 	Icon,
@@ -17,18 +16,18 @@ import { AppImage } from "./image";
 import { PlotBar } from "../plots/plotBar";
 import { GridColumn } from "./gridColumn";
 import { InterfaceExpression } from "../../utils/interfaces";
-import { TypeComparision } from "../../utils/constants";
 import { requestImage } from "../../utils/backendRequests";
+import { TypeComparision, OPTIONS } from "../../utils/constants";
 
 interface Props {
-	currentPathwayOption: DropdownItemProps;
-	currentTumorOption: DropdownItemProps;
-	data_barplot: InterfaceExpression[];
-	imageData: DropdownItemProps[];
+	listComparisionType: string[];
+	currentPathwayKeggId: string;
+	currentTumorType: string;
+	dataBarplot: InterfaceExpression[];
 }
 
 interface State {
-	activeIndex: string;
+	activeComparisionType: string;
 }
 
 const AnimatedArrowDown = () => (
@@ -55,18 +54,22 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 		super(props);
 
 		this.state = {
-			activeIndex: this.props.imageData[0].value as string
+			activeComparisionType: this.props.listComparisionType[0]
 		};
 	}
 
 	handleAccordianClick = (titleProps: AccordionTitleProps) => {
-		titleProps.index === this.state.activeIndex
-			? this.setState({ activeIndex: "" })
-			: this.setState({ activeIndex: titleProps.index as string });
+		titleProps.index === this.state.activeComparisionType
+			? this.setState({ activeComparisionType: "" })
+			: this.setState({
+					activeComparisionType: titleProps.index as string
+			  });
 	};
 
 	render() {
-		const panes = this.props.imageData.map(val => {
+		const panes = OPTIONS.filter(option =>
+			this.props.listComparisionType.includes(option.value as string)
+		).map(val => {
 			return {
 				menuItem: (
 					<Menu.Item key={val.text as string}>
@@ -75,7 +78,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 							<small>{val.arrtext[1]}</small>
 							<Label color={val.color2}>{val.arrtext[2]}</Label>
 							<Label size="mini">
-								{this.props.currentTumorOption.text}
+								{this.props.currentTumorType}
 							</Label>
 						</Header>
 					</Menu.Item>
@@ -85,16 +88,16 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 						<AppImage
 							src={requestImage(
 								val.value as TypeComparision,
-								this.props.currentPathwayOption.value as string,
-								this.props.currentTumorOption.text as string
+								this.props.currentPathwayKeggId,
+								this.props.currentTumorType
 							)}
 							alt={
 								"comparision type: " +
 								val.text +
 								", tumor type: " +
-								this.props.currentTumorOption.text +
+								this.props.currentTumorType +
 								", pathwayId: " +
-								this.props.currentPathwayOption.value
+								this.props.currentPathwayKeggId
 							}
 						/>
 					</Tab.Pane>
@@ -111,7 +114,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 								<Icon name="chart bar" />
 								Fold Change
 							</Header>
-							{this.props.data_barplot.length > 0 ? (
+							{this.props.dataBarplot.length > 0 ? (
 								<>
 									<PlotBar {...this.props} />
 									<AnimatedArrowDown />

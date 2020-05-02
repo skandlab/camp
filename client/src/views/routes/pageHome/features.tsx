@@ -74,7 +74,7 @@ export const Features = () => (
 					title="Browse Pathways"
 					icon="search"
 					buttonText="Let's browse"
-					buttonHref={ROUTES.Browse.push("", "")}
+					buttonHref={ROUTES.Browse.push()}
 					examples={[
 						{
 							text: "oxidative phosphorylation in LUAD",
@@ -100,7 +100,7 @@ export const Features = () => (
 					title="Compare Pathways"
 					icon="th"
 					buttonText="Give it a try"
-					buttonHref={ROUTES.Compare.push("", "", "")}
+					buttonHref={ROUTES.Compare.push()}
 					examples={[
 						{
 							text:
