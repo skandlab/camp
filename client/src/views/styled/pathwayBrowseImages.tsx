@@ -17,7 +17,7 @@ import { PlotBar } from "../plots/plotBar";
 import { GridColumn } from "./gridColumn";
 import { InterfaceExpression } from "../../utils/interfaces";
 import { requestImage } from "../../utils/backendRequests";
-import { TypeComparision, OPTIONS } from "../../utils/constants";
+import { OPTIONS } from "../../utils/constants";
 
 interface Props {
 	listComparisionType: string[];
@@ -87,7 +87,7 @@ export class PathwayBrowseImages extends React.Component<Props, State> {
 					<Tab.Pane attached={false}>
 						<AppImage
 							src={requestImage(
-								val.value as TypeComparision,
+								val.value as string,
 								this.props.currentPathwayKeggId,
 								this.props.currentTumorType
 							)}

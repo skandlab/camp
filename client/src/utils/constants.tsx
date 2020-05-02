@@ -1,7 +1,5 @@
 import { DropdownItemProps } from "semantic-ui-react";
 
-export type TypeComparision = "cs" | "cn" | "cc";
-
 export const URL_NAVBAR_LOGO = require("../assets/logo.svg");
 
 export const OPTIONS: DropdownItemProps[] = [
