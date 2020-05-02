@@ -8,6 +8,6 @@ def __crop_image__(image_path: str):
 
 
 if __name__ == "__main__":
-    for root, _, filenames in os.walk("generated_images/"):
+    for root, _, filenames in os.walk("images/"):
         for filename in filenames:
             __crop_image__(os.path.join(root, filename))

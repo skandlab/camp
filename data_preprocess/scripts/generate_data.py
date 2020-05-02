@@ -1,19 +1,25 @@
 import pandas as pd
 import json
 import numpy as np
+import shutil
 
 INPUT_FILE_GENESET = "source/genes_set_wise.csv"
 INPUT_FILE_MAPPING_ID = "source/id_mapping_db.csv"
-INPUT_CS = "source/CS_ind.csv"
-INPUT_CN = "source/CN_ind.csv"
-INPUT_CC = "source/CC_ind.csv"
+INPUT_COMPARISION_TYPE = {
+    "cs": "source/CS_ind.csv",
+    "cn": "source/CN_ind.csv",
+    "cc": "source/CC_ind.csv",
+}
+INPUT_EXP = "source/exp.csv"
 
-OUTPUT_MAPPING_PATHWAY_GENES = "output/mapping_pathway_genes.json"
-OUTPUT_MAPPING_GENE_PATHWAY = "output/mapping_gene_pathways.json"
-OUTPUT_CS = "output/cs_per_tumor.json"
-OUTPUT_CN = "output/cn_per_tumor.json"
-OUTPUT_CC = "output/cc_per_tumor.json"
-OUTFILE_DATA_TUMOR_ABBR = "output/tumor_abbr.json"
+OUTPUT_MAPPING_PATHWAY_GENES = "data/mapping_pathway_genes.json"
+OUTPUT_MAPPING_GENE_PATHWAY = "data/mapping_gene_pathways.json"
+OUTPUT_COMPARISION_TYPE = "data/fold_change_per_tumortype.json"
+OUTFILE_DATA_TUMOR_ABBR = "data/tumor_abbr.json"
+OUTFILE_DATA_MAP_COMPARISIONTYPE_COLUMNNAME = (
+    "data/mapping_comparisiontype_columnname.json"
+)
+OUTFILE_EXP = "data/exp.csv"
 
 
 DATA_TUMOR_ABBR = {
@@ -40,11 +46,17 @@ DATA_TUMOR_ABBR = {
     "UCEC": "Uterine Corpus Endometrial Carcinoma",
 }
 
+DATA_MAP_COMPARISIONTYPE_COLUMNNAME = {
+    "cc": ["cancer", "ccle"],
+    "cn": ["cancer", "normal"],
+    "cs": ["cancer", "stroma"],
+}
+
 df = pd.read_csv(INPUT_FILE_GENESET, index_col=0).set_index("gs_name")
 mapper = pd.read_csv(INPUT_FILE_MAPPING_ID, dtype={"kegg_id": str}).set_index("neha_id")
 
 
-def func(input_path, output_path):
+def func(input_path):
     df = pd.read_csv(input_path, usecols=["pathway", "NES", "cancer_type"]).pivot(
         index="pathway", columns="cancer_type", values=["NES"]
     )
@@ -57,23 +69,24 @@ def func(input_path, output_path):
         raise Exception("Nulls in {}".format(input_path))
 
     abbr = [DATA_TUMOR_ABBR[item[1]] for item in df.columns.tolist()]
-    df = {
-        "index": df.index.tolist(),
-        "columns": [item[1] for item in df.columns.tolist()],
-        "values": np.round(df.values, 3).tolist(),
-        "kegg_id": mapper.kegg_id.values.tolist(),
-        "abbr": [abbr for _ in range(len(mapper.kegg_id.values.tolist()))],
+    return {
+        "pathways": df.index.tolist(),
+        "tumorTypes": [item[1] for item in df.columns.tolist()],
+        "foldChangeValues": np.round(df.values, 3).tolist(),
+        "keggIds": mapper.kegg_id.values.tolist(),
+        "tumorTypesAbbr": [abbr for _ in range(len(mapper.kegg_id.values.tolist()))],
     }
 
-    with open(output_path, "w") as f:
-        json.dump(df, f)
 
-
-for _in, _out in zip([INPUT_CS, INPUT_CN, INPUT_CC], [OUTPUT_CS, OUTPUT_CN, OUTPUT_CC]):
+dic = {}
+for comparision_type, _input_file in INPUT_COMPARISION_TYPE.items():
     try:
-        func(_in, _out)
+        dic.update({comparision_type: func(_input_file)})
     except Exception as error:
         print(error)
+with open(OUTPUT_COMPARISION_TYPE, "w") as f:
+    json.dump(dic, f)
+
 
 ##################################
 # pathway --> genes mapper
@@ -101,7 +114,7 @@ for gene, pathways in mapping_gene_pathways.items():
         {
             "text": gene,
             "value": gene,
-            "data": [
+            "pathwayIndexes": [
                 index
                 for index, value in enumerate(mapper.kegg_id.values.tolist())
                 if value in pathways
@@ -115,11 +128,15 @@ with open(OUTPUT_MAPPING_GENE_PATHWAY, "w") as f:
 with open(OUTFILE_DATA_TUMOR_ABBR, "w") as f:
     json.dump(
         {
-            "tumors": [
-                {"value": tumor, "text": tumor, "description": DATA_TUMOR_ABBR[tumor]}
+            "tumorOptions": [
+                {
+                    "value": tumor.lower(),
+                    "text": tumor,
+                    "description": DATA_TUMOR_ABBR[tumor],
+                }
                 for tumor in DATA_TUMOR_ABBR.keys()
             ],
-            "pathways": [
+            "pathwayOptions": [
                 {"value": kegg_id, "text": pathway}
                 for pathway, kegg_id in zip(
                     mapper.pathway.values.tolist(), mapper.kegg_id.values.tolist()
@@ -129,3 +146,9 @@ with open(OUTFILE_DATA_TUMOR_ABBR, "w") as f:
         f,
     )
 
+with open(OUTFILE_DATA_MAP_COMPARISIONTYPE_COLUMNNAME, "w") as f:
+    json.dump(
+        DATA_MAP_COMPARISIONTYPE_COLUMNNAME, f,
+    )
+
+shutil.copyfile(INPUT_EXP, OUTFILE_EXP)
