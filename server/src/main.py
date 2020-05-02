@@ -4,7 +4,6 @@ from . import settings
 from . import service
 import json
 
-# import numpy as np
 from logging import getLogger
 
 LOGGER = getLogger(__name__)
@@ -52,9 +51,17 @@ def fold_change_per_comparision_type(comparision_type):
         return jsonify("invalid comparision type", 400)
 
 
-# TODO doc
 @app.route("/gene/pathway/all", methods=["GET"])
 def map_gene_pathway():
+    """
+    returns
+
+        {
+            text: str, 
+            value: str,
+            pathwayIndexes: list of indexes of pathways
+        }[],
+    """
     return jsonify(dao.mapping_gene_pathways)
 
 
@@ -93,8 +100,3 @@ def exp_compare_type_all(pathway_id, tumor):
             tumor, pathway_id, list(dao.mapping_comparisiontype_columnname.keys())
         )
     )
-
-
-@app.errorhandler
-def handle_error(Exception):
-    return jsonify("Internal Server Error")
