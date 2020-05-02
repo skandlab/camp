@@ -1,4 +1,5 @@
 import React, { Fragment } from "react";
+import styled from "@emotion/styled";
 import {
 	Card,
 	Icon,
@@ -25,8 +26,12 @@ interface Props {
 	children: React.ReactNode;
 }
 
+const MoreWidthCard = styled(Card)`
+	width: 480px !important;
+`;
+
 const FeatureCard = (props: Props) => (
-	<Card>
+	<MoreWidthCard>
 		<Card.Content textAlign="left">
 			<Card.Header as="h3">
 				<Icon name={props.icon} />
@@ -63,7 +68,7 @@ const FeatureCard = (props: Props) => (
 				))}
 			</small>
 		</Card.Content>
-	</Card>
+	</MoreWidthCard>
 );
 
 export const Features = () => (
