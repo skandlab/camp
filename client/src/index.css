@@ -102,9 +102,6 @@ body {
 /* 
  *for the grid 
 */
-.ui.grid {
-	min-height: 100vh;
-}
 .row {
 	padding: 4em 0 4em 0 !important;
 }
@@ -115,7 +112,9 @@ body {
 	}
 }
 
-/* two specialiazed classes */
+/*
+* minor customization to elements
+*/
 .barplot {
 	height: 320px;
 	position: relative;
@@ -123,52 +122,6 @@ body {
 	overflow-x: auto;
 	overflow-y: hidden;
 	border-radius: 10px;
-}
-.menuRow {
-	padding: 2em 0 2em 0 !important;
-}
-
-/*
-* minor customization to elements
-*/
-.ui.dimmer {
-	background-color: unset !important;
-}
-.ui.segment.left-padded {
-	padding-left: 3em !important;
-}
-.ui.attached.segment {
-	border: unset !important;
-}
-.ui.menu {
-	padding: 0 2em 0 2em !important;
-}
-
-.ui.divider {
-	letter-spacing: unset !important;
-	font-weight: unset !important;
-	color: unset !important;
-}
-.ui.form .field {
-	margin: 2em 0 2em 0 !important;
-}
-.ui.form .field > label {
-	font-size: unset !important;
-	font-weight: unset !important;
-}
-.ui.vertical.divider {
-	height: 35% !important;
-}
-.ui.centered.cards {
-	justify-content: space-evenly !important;
-}
-.ui.cards:after,
-.ui.card:after {
-	content: unset !important;
-}
-.ui.cards > .card > .content,
-.ui.card > .content {
-	border-top: none !important;
 }
 
 /*
