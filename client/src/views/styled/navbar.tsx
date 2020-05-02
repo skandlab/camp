@@ -11,6 +11,7 @@ import {
 import { URL_NAVBAR_LOGO } from "../../utils/constants";
 import { browserHistory } from "../../utils/browserHistory";
 import { ROUTES_ARRAY, ROUTES } from "../../utils/routes";
+import { GridColumn } from "./gridColumn";
 
 interface Props {
 	currentRoute: string;
@@ -27,12 +28,12 @@ const CommonMenu = () => (
 			/>
 		</Menu.Item>
 		<Menu.Item>
-			<Responsive maxWidth={900}>
+			<Responsive maxWidth={1000}>
 				<Header as="h2">
 					<b>CaMP</b>
 				</Header>
 			</Responsive>
-			<Responsive maxWidth={1200} minWidth={900}>
+			<Responsive maxWidth={1200} minWidth={1000}>
 				<Header as="h3">
 					<b>CaMP</b> -<small> Cancer Metabolic Pathway Viewer</small>
 				</Header>
@@ -94,19 +95,13 @@ const MobileMenu = (props: { currentRoute: string }) => (
 
 export const Navbar = (props: Props) => (
 	<Grid.Row centered className="menuRow">
-		<Grid.Column
-			mobile={16}
-			tablet={16}
-			computer={16}
-			largeScreen={15}
-			widescreen={12}
-		>
+		<GridColumn>
 			<Responsive minWidth={Responsive.onlyMobile.maxWidth}>
 				<ComputerMenu currentRoute={props.currentRoute} />
 			</Responsive>
 			<Responsive maxWidth={Responsive.onlyMobile.maxWidth}>
 				<MobileMenu currentRoute={props.currentRoute} />
 			</Responsive>
-		</Grid.Column>
+		</GridColumn>
 	</Grid.Row>
 );
