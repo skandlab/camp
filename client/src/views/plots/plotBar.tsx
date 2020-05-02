@@ -1,16 +1,21 @@
 import React, { useState } from "react";
 import Plot from "react-plotlyjs-ts";
 
-import { bar } from "./plot.json";
-import { TypeInfoData, BarplotColors } from "../../utils/constants";
+import { bar } from "./plotConfig.json";
+import { BarplotColors } from "../../utils/constants";
 import { Segment, Dropdown } from "semantic-ui-react";
+import { InterfaceExpression } from "../../utils/interfaces";
 
 interface Props {
-	barPlotData: TypeInfoData[];
+	data_barplot: InterfaceExpression[];
 }
 
 export const PlotBar = (props: Props) => {
-	const [currentOption, updateCurrentOption] = useState(props.barPlotData[0]);
+	const [currentOption, updateCurrentOption] = useState<InterfaceExpression>(
+		props.data_barplot[0]
+	);
+
+	console.log(props.data_barplot);
 
 	return (
 		<Segment>
@@ -19,11 +24,11 @@ export const PlotBar = (props: Props) => {
 				<Dropdown
 					inline
 					icon="sort amount up"
-					options={props.barPlotData}
+					options={props.data_barplot}
 					value={currentOption.value}
 					onChange={(_, { value }) =>
 						updateCurrentOption(
-							props.barPlotData.filter(
+							props.data_barplot.filter(
 								_option => _option.value === value
 							)[0]
 						)
@@ -32,7 +37,7 @@ export const PlotBar = (props: Props) => {
 			</span>
 			<div className="barplot">
 				<Plot
-					data={currentOption.data.map(_data => {
+					data={currentOption.expValues.map(_data => {
 						return {
 							..._data,
 							marker: {
@@ -48,9 +53,9 @@ export const PlotBar = (props: Props) => {
 					layout={{
 						...bar.layout,
 						width:
-							currentOption.data[0].x.length *
+							currentOption.expValues[0].x.length *
 							24 *
-							currentOption.data.length
+							currentOption.expValues.length
 					}}
 					config={bar.config}
 				/>
