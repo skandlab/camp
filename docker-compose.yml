@@ -27,7 +27,7 @@ services:
             - "80:80"
             - "443:443"
         volumes:
-            - $PWD/static:/home/camp_user/static/image
+            - $PWD/images:/home/camp_user/images
         networks:
             camp_network:
         container_name: camp_nginx
@@ -39,4 +39,4 @@ networks:
         name: camp_network
 volumes:
     data:
-    static:
+    images:

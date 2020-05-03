@@ -32,7 +32,7 @@
 
 -   certs: valid https certs
 -   data: files that contain expression and fold-change data
--   static: folder that contains all images including homepage help-image
+-   images: folder that contains all images including homepage help-image
 
 #### process
 
@@ -40,7 +40,7 @@
 git clone https://github.com/bigfoot31/camp
 cp -r certs camp
 cp -r data camp
-cp -r static camp
+cp -r images camp
 cd camp
 docker-compose build
 docker-compose up -d
