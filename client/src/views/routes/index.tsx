@@ -74,7 +74,7 @@ export class AppRouter extends React.Component<{}, State> {
 							path={ROUTES.Home.routes}
 							component={HomePage}
 						/>
-						{/* <Redirect from="*" to={ROUTES.Home.push()} /> */}
+						<Redirect from="*" to={ROUTES.Home.push()} />
 					</Switch>
 				</Router>
 			</Grid>
