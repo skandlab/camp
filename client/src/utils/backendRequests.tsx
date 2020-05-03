@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const API_URL = "/server/";
-export const IMAGE_URL = "/image";
+export const IMAGE_URL = "/images";
 
 export const requestBannerData = () =>
 	axios({
