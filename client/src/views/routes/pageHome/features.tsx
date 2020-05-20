@@ -78,7 +78,7 @@ export const Features = () => (
 				<FeatureCard
 					title="Browse Pathways"
 					icon="search"
-					buttonText="Let's browse"
+					buttonText="Browse"
 					buttonHref={ROUTES.Browse.push()}
 					examples={[
 						{
@@ -104,7 +104,7 @@ export const Features = () => (
 				<FeatureCard
 					title="Compare Pathways"
 					icon="th"
-					buttonText="Give it a try"
+					buttonText="Compare"
 					buttonHref={ROUTES.Compare.push()}
 					examples={[
 						{
