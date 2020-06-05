@@ -1,4 +1,5 @@
 import React from "react";
+import styled from "@emotion/styled";
 import {
 	Grid,
 	Menu,
@@ -19,14 +20,14 @@ interface Props {
 
 const CommonMenu = () => (
 	<>
-		<Menu.Item>
+		<StyledFirstMenuItem>
 			<Image
 				size="mini"
 				src={URL_NAVBAR_LOGO}
 				alt="CaMP-logo"
 				onClick={() => browserHistory.push(ROUTES.Home.push())}
 			/>
-		</Menu.Item>
+		</StyledFirstMenuItem>
 		<Menu.Item>
 			<Responsive maxWidth={1000}>
 				<Header as="h2">
@@ -105,3 +106,7 @@ export const Navbar = (props: Props) => (
 		</GridColumn>
 	</Grid.Row>
 );
+
+const StyledFirstMenuItem = styled(Menu.Item)`
+	padding-left: 0 !important;
+`;

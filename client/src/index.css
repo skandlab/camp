@@ -122,3 +122,11 @@ ul + img {
 i {
 	margin-top: -0.4rem !important;
 }
+
+.right.menu > .item:last-child {
+	padding-right: 0 !important;
+}
+
+.menuRow .item {
+	padding-top: 2em !important;
+}
