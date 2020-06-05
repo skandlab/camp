@@ -35,8 +35,8 @@ export class SearchMenu extends Component<Props, State> {
 		this.state = {
 			pathwayOptions: [],
 			tumorOptions: [],
-			currentPathway: this.props.pathwayKeggIdFromRoute,
-			currentTumorType: this.props.tumorTypeFromRoute
+			currentPathway: "",
+			currentTumorType: ""
 		};
 	}
 
@@ -52,7 +52,7 @@ export class SearchMenu extends Component<Props, State> {
 									(option: DropdownItemProps) =>
 										option.value ===
 										this.props.pathwayKeggIdFromRoute
-							  )!,
+							  ).value,
 					currentTumorType:
 						this.props.tumorTypeFromRoute === ""
 							? this.state.currentTumorType
@@ -60,7 +60,7 @@ export class SearchMenu extends Component<Props, State> {
 									(option: DropdownItemProps) =>
 										option.value ===
 										this.props.tumorTypeFromRoute
-							  )!
+							  ).value
 				})
 			)
 			.catch(_ => browserHistory.push(ROUTES.Error.push()));
