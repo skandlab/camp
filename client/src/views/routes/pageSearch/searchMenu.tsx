@@ -24,8 +24,8 @@ interface Props {
 interface State {
 	pathwayOptions: DropdownItemProps[];
 	tumorOptions: DropdownItemProps[];
-	currentPathwayOption: DropdownItemProps;
-	currentTumorOption: DropdownItemProps;
+	currentPathway: string;
+	currentTumorType: string;
 }
 
 export class SearchMenu extends Component<Props, State> {
@@ -35,8 +35,8 @@ export class SearchMenu extends Component<Props, State> {
 		this.state = {
 			pathwayOptions: [],
 			tumorOptions: [],
-			currentPathwayOption: { text: "", value: "" },
-			currentTumorOption: { text: "", value: "" }
+			currentPathway: this.props.pathwayKeggIdFromRoute,
+			currentTumorType: this.props.tumorTypeFromRoute
 		};
 	}
 
@@ -45,17 +45,17 @@ export class SearchMenu extends Component<Props, State> {
 			.then(resp =>
 				this.setState({
 					...resp.data,
-					currentPathwayOption:
+					currentPathway:
 						this.props.pathwayKeggIdFromRoute === ""
-							? this.state.currentPathwayOption
+							? this.state.currentPathway
 							: resp.data["pathwayOptions"].find(
 									(option: DropdownItemProps) =>
 										option.value ===
 										this.props.pathwayKeggIdFromRoute
 							  )!,
-					currentTumorOption:
+					currentTumorType:
 						this.props.tumorTypeFromRoute === ""
-							? this.state.currentTumorOption
+							? this.state.currentTumorType
 							: resp.data["tumorOptions"].find(
 									(option: DropdownItemProps) =>
 										option.value ===
@@ -81,18 +81,12 @@ export class SearchMenu extends Component<Props, State> {
 							fluid
 							search
 							selection
-							value={this.state.currentPathwayOption.value}
-							options={this.state.pathwayOptions.map(val => {
-								return {
-									text: val.text,
-									value: val.value
-								};
-							})}
+							upward={false}
+							value={this.state.currentPathway}
+							options={this.state.pathwayOptions}
 							onChange={(_, { value }) =>
 								this.setState({
-									currentPathwayOption: this.state.pathwayOptions.find(
-										option => option.value === value
-									)!
+									currentPathway: value as string
 								})
 							}
 						/>
@@ -102,18 +96,12 @@ export class SearchMenu extends Component<Props, State> {
 						<Dropdown
 							fluid
 							selection
-							value={this.state.currentTumorOption.value}
-							options={this.state.tumorOptions.map(val => {
-								return {
-									text: val.text,
-									value: val.value
-								};
-							})}
+							upward={false}
+							value={this.state.currentTumorType}
+							options={this.state.tumorOptions}
 							onChange={(_, { value }) =>
 								this.setState({
-									currentTumorOption: this.state.tumorOptions.find(
-										option => option.value === value
-									)!
+									currentTumorType: value as string
 								})
 							}
 						/>
@@ -123,15 +111,13 @@ export class SearchMenu extends Component<Props, State> {
 							color="green"
 							loading={this.props.isFetchingDataBarPlot}
 							disabled={
-								this.state.currentTumorOption.value === "" ||
-								this.state.currentPathwayOption.value === ""
+								this.state.currentTumorType === "" ||
+								this.state.currentPathway === ""
 							}
 							onClick={() =>
 								this.props.handleSubmitButton(
-									this.state.currentPathwayOption
-										.value as string,
-									this.state.currentTumorOption
-										.value as string
+									this.state.currentPathway,
+									this.state.currentTumorType
 								)
 							}
 						>
