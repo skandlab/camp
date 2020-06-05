@@ -123,10 +123,11 @@ i {
 	margin-top: -0.4rem !important;
 }
 
-.right.menu > .item:last-child {
-	padding-right: 0 !important;
+.menuRow .item {
+	margin-top: 2em !important;
 }
 
-.menuRow .item {
-	padding-top: 2em !important;
+.menuRow .column {
+	padding-left: 0 !important;
+	padding-right: 0 !important;
 }
