@@ -123,8 +123,8 @@ export class SearchMenu extends Component<Props, State> {
 							color="green"
 							loading={this.props.isFetchingDataBarPlot}
 							disabled={
-								this.state.currentTumorOption.length === 0 ||
-								this.state.currentPathwayOption.length === 0
+								this.state.currentTumorOption.value === "" ||
+								this.state.currentPathwayOption.value === ""
 							}
 							onClick={() =>
 								this.props.handleSubmitButton(
