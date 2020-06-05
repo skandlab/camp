@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Plot from "react-plotlyjs-ts";
 import { Segment, Dropdown } from "semantic-ui-react";
 import { InterfaceExpression } from "../../utils/interfaces";
@@ -10,9 +10,14 @@ interface Props {
 }
 
 export const PlotBar = (props: Props) => {
+	let { dataBarplot } = props;
 	const [currentOption, updateCurrentOption] = useState<InterfaceExpression>(
 		props.dataBarplot[0]
 	);
+
+	useEffect(() => {
+		updateCurrentOption(dataBarplot[0]);
+	}, [dataBarplot]);
 
 	return (
 		<Segment>
