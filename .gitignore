@@ -1,8 +1,9 @@
 .venv
 
-data_preprocess/*
 .ipynb_checkpoints
-!data_preprocess/scripts
+data_preprocess/source
+data_preprocess/data
+data_preprocess/images
 
 node_modules
 
