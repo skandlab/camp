@@ -3,7 +3,7 @@ import requests
 import io
 
 INPUT_FILE_GENESET = "source/genes_set_wise.csv"
-OUTPUT_FILE_MAPPING_ID = "source/id_mapping_db.csv"
+OUTPUT_FILE_MAPPING_ID = "source/id_mapping_db_copy.csv"
 
 ### get required pathways for the web app
 replace_dict = {

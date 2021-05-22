@@ -22,7 +22,7 @@ INPUT_EXP_IND = "source/downloaded/exp_ind.csv"
 INPUT_EXP_ALL1 = "source/downloaded/exp_all_cns.csv"
 INPUT_EXP_ALL2 = "source/downloaded/exp_all_ccle.csv"
 
-OUTFILE_EXP = "source/exp.csv"
+OUTFILE_EXP = "source/exp_cp.csv"
 
 for input_file_ind, input_file_all, outfile in LIST_FILES:
     df = pd.read_csv(input_file_ind, usecols=["pathway", "NES", "cancer_type"])
@@ -36,7 +36,7 @@ df1.columns = ["gene", "normal", "cancer", "stroma"]
 
 df2 = pd.read_csv(INPUT_EXP_ALL2, index_col=0)
 
-print(df1.shape[0] == df2.shape[0])
+assert df1.shape[0] == df2.shape[0]
 
 df1["ccle"] = df2["ccle.m"]
 df1["cancer_type"] = ["All"] * df1.shape[0]

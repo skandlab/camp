@@ -4,8 +4,8 @@ library(KEGGREST)
 library(rjson)
 
 
-DATA_PATH = '../output/exp.csv'
-JSON_PATH = "../output/tumor_abbr.json"
+DATA_PATH = './data/exp.csv'
+JSON_PATH = "./data/tumor_abbr.json"
 
 json_data <- fromJSON(file=JSON_PATH)
 ExprMetabolic = read.table(file = DATA_PATH, sep = ',', header = TRUE, stringsAsFactors = FALSE)
@@ -29,9 +29,10 @@ ExprMetabolic$ReconGeneName = NULL
 ExprMetabolic$entrezgene = NULL
 ExprMetabolic = ExprMetabolic[!duplicated(ExprMetabolic),]
 
-for (tumor in json_data$tumors) {
+setwd("./images/")
+for (tumor in json_data$tumorOptions) {
     tumor = tumor$value
-    for (pathway in json_data$pathways) {
+    for (pathway in json_data$pathwayOptions) {
         pathway = pathway$value
             for (type in c("cs", "cn", "cc")) {
                 temp = ExprMetabolic[which(ExprMetabolic$cancer_type == tumor),]
