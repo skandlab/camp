@@ -9,5 +9,6 @@ DATA_TUMOR_ABBR = "data/tumor_abbr.json"
 API_VERSION = "/v1"
 API_NAME = "/server"
 
-API_STATIC = "/image"
-API_STATIC_FOLDER = "images"
+# for developemnt
+# API_STATIC = "/images"
+# API_STATIC_FOLDER = "images"

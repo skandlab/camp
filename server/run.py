@@ -1,7 +1,7 @@
 import os
 from flask import Flask, jsonify
 
-from src import settings
+# from src import settings
 from src import main
 
 from logging import getLogger
