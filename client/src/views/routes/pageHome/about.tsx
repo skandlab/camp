@@ -27,7 +27,7 @@ export const About = () => (
 						20 solid tumor types is estimated using a data
 						deconvolution approach (
 						<a
-							href="https://www.biorxiv.org/content/10.1101/835512v1"
+							href="https://cancerres.aacrjournals.org/content/81/7/1802"
 							target="_blank"
 							rel="noopener noreferrer"
 						>
