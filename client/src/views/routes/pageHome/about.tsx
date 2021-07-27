@@ -31,7 +31,7 @@ export const About = () => (
 							target="_blank"
 							rel="noopener noreferrer"
 						>
-							Ghoshdastider, 2019
+							Ghoshdastider, 2021
 						</a>
 						) based on transcriptomes of 7865 tumors obtained from
 						the cancer genome atlas (TCGA).
