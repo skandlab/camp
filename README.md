@@ -1,17 +1,33 @@
     /$$$$$$            /$$      /$$ /$$$$$$$
-    /$$__  $$          | $$$    /$$$| $$__  $$
-    | $$  \__/  /$$$$$$ | $$$$  /$$$$| $$  \ $$
-    | $$       |____  $$| $$ $$/$$ $$| $$$$$$$/
-    | $$        /$$$$$$$| $$  $$$| $$| $$____/
-    | $$    $$ /$$__  $$| $$\  $ | $$| $$
-    |  $$$$$$/|  $$$$$$$| $$ \/  | $$| $$
-    \______/  \_______/|__/     |__/|__/
+   /$$__  $$          | $$$    /$$$| $$__  $$
+  | $$  \__/  /$$$$$$ | $$$$  /$$$$| $$  \ $$
+  | $$       |____  $$| $$ $$/$$ $$| $$$$$$$/
+  | $$        /$$$$$$$| $$  $$$| $$| $$____/
+  | $$    $$ /$$__  $$| $$\  $ | $$| $$
+  |  $$$$$$/|  $$$$$$$| $$ \/  | $$| $$
+   \______/  \_______/|__/     |__/|__/
 
-# Cancer Metabolic Pathway Viewer [![Generic badge](https://img.shields.io/badge/Made%20with-React-blue)](https://shields.io/) [![Generic badge](https://img.shields.io/badge/Made%20with-Flask-red)](https://shields.io/)
+# Cancer Metabolic Pathway Viewer
+
+[![Generic badge](https://img.shields.io/badge/Made%20with-React-blue)](https://shields.io/)
+[![Generic badge](https://img.shields.io/badge/Made%20with-Flask-red)](https://shields.io/)
+
+---
+
+## 🧬 Overview
+
+**Cancer Metabolic Pathway Viewer (CaMP)** is an interactive offline tool that allows researchers to explore and compare metabolic pathway activity in cancer. The application presents **log₂ fold change data** alongside curated pathway diagrams for easy visualization.
+
+It supports:
+- **Single-pathway exploration** in selected tumor types
+- **Cross-pathway heatmap comparison** across conditions
+
+---
 
 ### Authors
 
 -   **Probhonjon Baruah** - [bigfoot31](https://github.com/bigfoot31)
+-   **Tanmay Kulshrestha** - [tanmay2893](https://github.com/tanmay2893)
 
 ### Repo structure
 
@@ -21,7 +37,7 @@
     -   scripts: files to generate images and json files
 -   nginx: nginx web server to host frontend production code
 
-### Deployment
+### Deployment (Local only)
 
 #### deployment is done through docker
 
@@ -30,7 +46,6 @@
 
 #### requirements
 
--   certs: valid https certs
 -   data: files that contain expression and fold-change data
 -   images: folder that contains all images including homepage help-image
 
@@ -38,24 +53,25 @@
 
 ```bash
 git clone https://github.com/bigfoot31/camp
-cp -r certs camp
-cp -r data camp
-cp -r images camp
 cd camp
-docker-compose build
-docker-compose up -d
+pip install server/requirments.txt
+python server/run.py
+cd client
+npm install  (# Only required for the first time)
+npm run start
 ```
+
+### Screenshots
+
+![Homepage 1](./screenshots/1.png)
+![Homepage 2](./screenshots/2.png)
+![Homepage 3](./screenshots/3.png)
+![Homepage 4](./screenshots/4.png)
+![Homepage 5](./screenshots/5.png)
+![Homepage 6](./screenshots/6.png)
+![Homepage 7](./screenshots/7.png)
+
 
 #### additional info
 
 -   download fonts from https://google-webfonts-helper.herokuapp.com/fonts/noto-sans-sc?subsets=latin
--   virus scan
-    ```bash
-    sudo freshclam
-    sudo clamscan --infected -r /
-    ```
--   if clamscan not installed
-    ```bash
-    sudo yum install -y epel-release
-    sudo yum install -y clamav
-    ```
