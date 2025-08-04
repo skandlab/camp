@@ -1,18 +1,11 @@
-    /$$$$$$            /$$      /$$ /$$$$$$$
-   /$$__  $$          | $$$    /$$$| $$__  $$
-  | $$  \__/  /$$$$$$ | $$$$  /$$$$| $$  \ $$
-  | $$       |____  $$| $$ $$/$$ $$| $$$$$$$/
-  | $$        /$$$$$$$| $$  $$$| $$| $$____/
-  | $$    $$ /$$__  $$| $$\  $ | $$| $$
-  |  $$$$$$/|  $$$$$$$| $$ \/  | $$| $$
-   \______/  \_______/|__/     |__/|__/
-
 # Cancer Metabolic Pathway Viewer
 
 [![Generic badge](https://img.shields.io/badge/Made%20with-React-blue)](https://shields.io/)
 [![Generic badge](https://img.shields.io/badge/Made%20with-Flask-red)](https://shields.io/)
 
 ---
+
+> An interactive platform to visualize and explore metabolic pathways involved in cancer. Built with a React frontend and Flask backend.
 
 ## 🧬 Overview
 
