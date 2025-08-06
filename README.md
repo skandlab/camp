@@ -11,8 +11,6 @@
 
 **Cancer Metabolic Pathway Viewer (CaMP)** is an interactive offline tool that allows researchers to explore and compare metabolic pathway activity in cancer. The application presents **log₂ fold change data** alongside curated pathway diagrams for easy visualization.
 
-See [Rohatgi et al., A pan-cancer metabolic atlas of the tumor microenvironment, bioRxiv, 2020.] (https://www.biorxiv.org/content/10.1101/2020.10.16.342519v1)
-
 It supports:
 - **Single-pathway exploration** in selected tumor types
 - **Cross-pathway heatmap comparison** across conditions
@@ -70,3 +68,7 @@ npm run start
 #### additional info
 
 -   download fonts from https://google-webfonts-helper.herokuapp.com/fonts/noto-sans-sc?subsets=latin
+
+
+If you use CAMP in your work, please cite this paper: 
+Neha Rohatgi, Umesh Ghoshdastider, et al. A pan-cancer metabolic atlas of the tumor microenvironment. Cell Reports 2022. (https://doi.org/10.1101/2020.10.16.342519)
